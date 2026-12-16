@@ -5,6 +5,7 @@ import Footer from '../components/layout/Footer';
 import CohortSection from '../components/sections/CohortSection';
 import FinalCTA from '../components/sections/FinalCTA';
 import { allGuidesById } from '../data/examsAndScholarshipsData';
+import usePageMeta from '../utils/usePageMeta';
 import {
   ArrowLeft,
   Calendar,
@@ -67,14 +68,17 @@ export default function GuideDetailPage({ onRequestInvite }) {
   const { id } = useParams();
   const guide = allGuidesById[id];
 
+  usePageMeta({
+    title: guide ? `${guide.title} 2027 Guide | Growtopper` : 'Guide Not Found | Growtopper',
+    description: guide?.tagline || 'Verified 2026–2027 entrance exam & scholarship guide on Growtopper.',
+    canonicalPath: guide?.link || '/exams-scholarships',
+    ogImage: '/images/exams-preview.jpg',
+    robots: guide ? undefined : 'noindex, nofollow'
+  });
+
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (guide) {
-      document.title = `${guide.title} 2027 Guide | Growtopper`;
-    } else {
-      document.title = 'Guide Not Found | Growtopper';
-    }
-  }, [id, guide]);
+  }, [id]);
 
   if (!guide) {
     return (

@@ -4,6 +4,7 @@ import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import CohortSection from '../components/sections/CohortSection';
 import FinalCTA from '../components/sections/FinalCTA';
+import usePageMeta from '../utils/usePageMeta';
 import { 
   ArrowLeft,
   Calendar, Shield, Users, BookOpen, GraduationCap, Clock, 
@@ -56,9 +57,15 @@ const TimelineItem = ({ title, date, isExpected }) => (
 const Oav2027Page = ({ onRequestInvite }) => {
   const [activeTab, setActiveTab] = useState('class6');
 
+  usePageMeta({
+    title: 'OAV Admission 2027: Complete Guide | Growtopper',
+    description: 'Everything you need to know about the Odisha Adarsha Vidyalaya Entrance Test (OAVET) 2027. Official guidelines, dates, and eligibility.',
+    canonicalPath: '/oav2027',
+    ogImage: '/images/oav2027-preview.jpg'
+  });
+
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'Odisha Adarsha Vidyalaya (OAV) Entrance 2027 Guide | Growtopper';
   }, []);
 
   return (

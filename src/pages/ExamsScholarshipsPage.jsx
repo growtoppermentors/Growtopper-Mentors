@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import { examsData, scholarshipsData } from '../data/examsAndScholarshipsData';
+import usePageMeta from '../utils/usePageMeta';
 import {
   GraduationCap,
   Award,
@@ -38,9 +39,15 @@ const ExamsScholarshipsPage = ({ onRequestInvite }) => {
   const [scholarshipFilter, setScholarshipFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
+  usePageMeta({
+    title: 'Top Exams & Scholarships 2027 | Growtopper',
+    description: 'Discover and track the best school-level entrance exams (OAV, JNV, Sainik School) and government scholarships (NMMS, PMST, NTSE).',
+    canonicalPath: '/exams-scholarships',
+    ogImage: '/images/exams-preview.jpg'
+  });
+
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'Exams & Scholarships 2027 | Growtopper';
   }, []);
 
   const examFilters = ['All', 'National Level', 'Defence School', 'State (Odisha)', 'State (AP/TS)', 'State (Others)'];

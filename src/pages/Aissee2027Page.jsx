@@ -4,6 +4,7 @@ import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import CohortSection from '../components/sections/CohortSection';
 import FinalCTA from '../components/sections/FinalCTA';
+import usePageMeta from '../utils/usePageMeta';
 import { 
   ArrowLeft,
   Calendar, Shield, Users, BookOpen, GraduationCap, Clock, 
@@ -56,9 +57,15 @@ const TimelineItem = ({ title, date, isExpected }) => (
 const Aissee2027Page = ({ onRequestInvite }) => {
   const [activeTab, setActiveTab] = useState('class6');
 
+  usePageMeta({
+    title: 'Sainik School Entrance Exam (AISSEE) 2027 Guide | Growtopper',
+    description: 'Complete research playbook for All India Sainik School Entrance Exam (AISSEE) 2027. Get eligibility, exam pattern, dates, and syllabus for Class 6 & 9.',
+    canonicalPath: '/aissee2027',
+    ogImage: '/images/aissee2027-preview.jpg'
+  });
+
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'Sainik School Entrance Exam (AISSEE) 2027 Guide | Growtopper';
   }, []);
 
   return (

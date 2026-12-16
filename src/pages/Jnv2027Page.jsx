@@ -4,6 +4,7 @@ import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import CohortSection from '../components/sections/CohortSection';
 import FinalCTA from '../components/sections/FinalCTA';
+import usePageMeta from '../utils/usePageMeta';
 import { 
   ArrowLeft,
   Calendar, Shield, Users, BookOpen, GraduationCap, Clock, 
@@ -42,9 +43,15 @@ const TimelineItem = ({ title, date, isExpected }) => (
 const Jnv2027Page = ({ onRequestInvite }) => {
   const [activeTab, setActiveTab] = useState('class6');
 
+  usePageMeta({
+    title: 'JNV Admission 2027: Class 9 & 11 Guide | Growtopper',
+    description: 'Everything you need to know about Jawahar Navodaya Vidyalaya lateral entry for Class IX & XI 2027. Official guidelines, dates, and eligibility.',
+    canonicalPath: '/jnv2027',
+    ogImage: '/images/jnv2027-preview.jpg'
+  });
+
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = 'JNV Selection Test (JNVST) 2027 Guide | Growtopper';
   }, []);
 
   return (
