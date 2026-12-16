@@ -9,7 +9,8 @@ export default function Navbar({ onRequestInvite }) {
   const menuRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10);
+    const handleScroll = () => setScrolled(window.scrollY > 4);
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -82,10 +83,10 @@ export default function Navbar({ onRequestInvite }) {
 
       {/* 🔮 Navbar Bar 🔮 */}
       <header
-        className={`site-navbar transition-all duration-300 ${
+        className={`site-navbar transition-all duration-200 ${
           scrolled || mobileMenuOpen
-            ? 'bg-white/90 backdrop-blur-xl shadow-[0_6px_28px_rgba(29,30,28,0.06)] border-b border-[#1D1E1C]/8 py-3'
-            : 'bg-transparent py-5'
+            ? 'bg-white shadow-[0_6px_28px_rgba(29,30,28,0.06)] border-b border-[#1D1E1C]/8 py-3'
+            : 'bg-[#F6FBFA]/95 border-b border-[#1D1E1C]/5 py-4'
         }`}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">

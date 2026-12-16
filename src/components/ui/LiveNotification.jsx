@@ -89,17 +89,17 @@ export default function LiveNotification() {
         isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
       }`}
     >
-      <div className="bg-white/95 backdrop-blur-md border border-gray-200/60 shadow-[0_12px_40px_rgba(0,0,0,0.08)] rounded-[20px] p-3 sm:p-4 flex items-center gap-3.5 sm:gap-4 max-w-[340px] sm:max-w-[380px] w-full pointer-events-auto">
+      <div className="bg-white border border-gray-200/80 shadow-[0_12px_40px_rgba(0,0,0,0.08)] rounded-[20px] p-3 sm:p-4 flex items-center gap-3.5 sm:gap-4 max-w-[340px] sm:max-w-[380px] w-full pointer-events-auto">
         <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-green-400 to-green-500 flex items-center justify-center shrink-0 shadow-inner shadow-white/20">
           <svg className="w-5 h-5 sm:w-5 sm:h-5 text-white drop-shadow-sm" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
         <div className="flex flex-col">
-          <p className="text-[13px] sm:text-[14px] text-[#111115] font-black leading-tight tracking-tight">
+          <p className="text-[13px] sm:text-[14px] text-[#1D1E1C] font-black leading-tight tracking-tight">
             {current?.name} <span className="text-gray-500 font-medium">from {current?.city}</span>
           </p>
-          <p className="text-[12px] sm:text-[13px] text-brand-purple font-bold tracking-tight mt-0.5">
+          <p className="text-[12px] sm:text-[13px] text-[#138F36] font-bold tracking-tight mt-0.5">
             {current?.action}
           </p>
         </div>
