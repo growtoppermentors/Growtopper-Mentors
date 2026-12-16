@@ -865,32 +865,32 @@ export default function Home({ openModal }) {
           </div>
         </div>
 
-        {/* CTA Banner — Seafoam Mint & Lemon Bento */}
-        <div className="bg-gradient-to-br from-[#FFFFFF] via-[#E9F8F5] to-[#D5EFEA] rounded-[32px] p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 border border-[#B4E0D8] shadow-sm relative overflow-hidden">
+        {/* CTA Banner — Seafoam Mint & Lemon Bento (Balanced across Mobile, Tablet & Desktop) */}
+        <div className="bg-gradient-to-br from-[#FFFFFF] via-[#E9F8F5] to-[#D5EFEA] rounded-[32px] p-8 md:p-10 lg:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 border border-[#B4E0D8] shadow-sm relative overflow-hidden">
           <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#F7FAD4]/80 rounded-full blur-2xl pointer-events-none"></div>
           
-          <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10 relative z-10 text-center md:text-left">
-            <div className="flex -space-x-3">
+          <div className="flex flex-col lg:flex-row items-center gap-6 lg:gap-8 relative z-10 text-center lg:text-left">
+            <div className="flex -space-x-3 shrink-0">
               {['A', 'B', 'C', 'D'].map((seed, i) => (
-                <img key={i} src={`https://api.dicebear.com/9.x/notionists/svg?lips=&seed=${seed}&backgroundColor=transparent`} className="w-12 h-12 rounded-full border-2 border-white bg-white shadow-sm" alt="Student avatar" />
+                <img key={i} src={`https://api.dicebear.com/9.x/notionists/svg?lips=&seed=${seed}&backgroundColor=transparent`} className="w-12 h-12 rounded-full border-2 border-white bg-white shadow-sm shrink-0" alt="Student avatar" />
               ))}
-              <div className="w-12 h-12 rounded-full border-2 border-white bg-[#F7FAD4] shadow-sm flex items-center justify-center text-[11px] font-black text-[#1D1E1C]">+500</div>
+              <div className="w-12 h-12 rounded-full border-2 border-white bg-[#F7FAD4] shadow-sm flex items-center justify-center text-[11px] font-black text-[#1D1E1C] shrink-0">+500</div>
             </div>
             
             <div>
-              <h3 className="font-display text-[24px] md:text-[28px] font-black text-[#1D1E1C] leading-tight mb-1">Your Child's Growth Story Could Be Next.</h3>
+              <h3 className="font-display text-[24px] md:text-[28px] font-black text-[#1D1E1C] leading-tight mb-1.5">Your Child's Growth Story Could Be Next.</h3>
               <p className="text-[14px] text-[#4B504C] font-medium">Join 500+ families who trust Growtopper.</p>
             </div>
           </div>
           
-          <div className="relative z-10 flex flex-col items-center md:items-end">
+          <div className="relative z-10 flex flex-col items-center lg:items-end shrink-0 w-full sm:w-auto">
             <button 
               onClick={() => window.open('https://pages.razorpay.com/setupcall', '_blank')}
-              className="pill-btn-ink px-8 py-3.5 rounded-full font-bold text-[14px] flex items-center gap-2 mb-3 w-full md:w-auto justify-center active:scale-95"
+              className="pill-btn-ink px-8 py-3.5 rounded-full font-bold text-[14px] flex items-center gap-2 mb-3 w-full sm:w-auto justify-center whitespace-nowrap shrink-0 active:scale-95"
             >
-              Start Today <ChevronRight className="w-4 h-4" />
+              Start Today <ChevronRight className="w-4 h-4 shrink-0" />
             </button>
-            <p className="text-[10.5px] text-[#4B504C] font-medium text-center md:text-right">Not a Coaching Class. Not an App.<br/>A Mentor for Everything.</p>
+            <p className="text-[10.5px] text-[#4B504C] font-medium text-center lg:text-right">Not a Coaching Class. Not an App.<br/>A Mentor for Everything.</p>
           </div>
         </div>
       </section>
