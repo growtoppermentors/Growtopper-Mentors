@@ -800,8 +800,8 @@ export default function AiMentorPage({ onRequestInvite }) {
           <div className="rounded-[28px] sm:rounded-[34px] border border-emerald-200 bg-gradient-to-br from-[#ECFDF5] via-white to-[#F3EEFF] p-6 sm:p-10 shadow-[0_18px_48px_rgba(17,24,39,0.06)]">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-7">
               <div className="max-w-xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-emerald-200 text-[#065F46] text-[11px] font-extrabold uppercase tracking-[0.14em] mb-3 shadow-xs">
-                  <span className="w-2 h-2 rounded-full bg-[#1CC84C]" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-emerald-200 text-[#065F46] text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.08em] sm:tracking-[0.14em] mb-3 shadow-xs whitespace-nowrap">
+                  <span className="w-2 h-2 rounded-full bg-[#1CC84C] shrink-0" />
                   3-Day Free Trial • No Card Needed
                 </div>
                 <h2 className="font-['Outfit',sans-serif] text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111827] leading-tight">
