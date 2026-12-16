@@ -1340,11 +1340,11 @@ const ExamsScholarshipsPage = ({ onRequestInvite }) => {
 
   const getColorStyles = (color) => {
     switch (color) {
-      case 'purple': return { bg: 'bg-gradient-to-b from-[#F9F7FF] to-white', iconBg: 'bg-[#F4F1FF]', text: 'text-[#5B10FF]', border: 'border-[#5B10FF]/15', hoverBorder: 'hover:border-[#5B10FF]/30' };
-      case 'blue': return { bg: 'bg-gradient-to-b from-[#F5FAFF] to-white', iconBg: 'bg-[#EBF4FF]', text: 'text-blue-600', border: 'border-blue-500/15', hoverBorder: 'hover:border-blue-500/30' };
-      case 'green': return { bg: 'bg-gradient-to-b from-[#F4FCF7] to-white', iconBg: 'bg-[#E6F8EC]', text: 'text-green-600', border: 'border-green-500/15', hoverBorder: 'hover:border-green-500/30' };
-      case 'orange': return { bg: 'bg-gradient-to-b from-[#FFF8F4] to-white', iconBg: 'bg-[#FFEDE1]', text: 'text-orange-600', border: 'border-orange-500/15', hoverBorder: 'hover:border-orange-500/30' };
-      default: return { bg: 'bg-gradient-to-b from-[#F9F9F9] to-white', iconBg: 'bg-gray-100', text: 'text-gray-600', border: 'border-gray-200', hoverBorder: 'hover:border-gray-300' };
+      case 'purple': return { bg: 'bg-gradient-to-b from-[#E8ECFA] to-white', iconBg: 'bg-white', text: 'text-[#3B5BDB]', border: 'border-[#CCD4F3]', hoverBorder: 'hover:border-[#3B5BDB]/50' };
+      case 'blue': return { bg: 'bg-gradient-to-b from-[#D6F8F3] to-white', iconBg: 'bg-white', text: 'text-[#0D9488]', border: 'border-[#ACECE2]', hoverBorder: 'hover:border-[#0D9488]/50' };
+      case 'green': return { bg: 'bg-gradient-to-b from-[#D5EFEA] to-white', iconBg: 'bg-white', text: 'text-[#138F36]', border: 'border-[#B4E0D8]', hoverBorder: 'hover:border-[#1CC84C]/60' };
+      case 'orange': return { bg: 'bg-gradient-to-b from-[#F2EAD0] to-white', iconBg: 'bg-white', text: 'text-[#B45309]', border: 'border-[#E3D6AD]', hoverBorder: 'hover:border-[#B45309]/50' };
+      default: return { bg: 'bg-gradient-to-b from-[#F3DCE7] to-white', iconBg: 'bg-white', text: 'text-[#BE185D]', border: 'border-[#E4C0D1]', hoverBorder: 'hover:border-[#BE185D]/40' };
     }
   };
 
@@ -1362,50 +1362,46 @@ const ExamsScholarshipsPage = ({ onRequestInvite }) => {
   };
 
   return (
-    <div className="min-h-[100dvh] bg-[#FDFBF7] font-sans allow-select">
+    <div className="min-h-[100dvh] bg-transparent font-sans allow-select">
       <Navbar onRequestInvite={onRequestInvite} />
 
       {/* Hero Section */}
       <section className="pt-28 pb-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
-        <div className="hero-showcase-card bg-gradient-to-br from-[#FFF9F2] via-white to-[#FFF4E6] rounded-[24px] sm:rounded-[32px] border border-orange-100/50 shadow-[0_8px_30px_rgba(249,115,22,0.04)] p-6 sm:p-10 relative overflow-hidden text-center max-w-4xl mx-auto">
-          {/* Decorative Blobs */}
-          <div className="absolute -top-20 -left-20 w-48 h-48 bg-orange-400/10 rounded-full blur-3xl pointer-events-none"></div>
-          <div className="absolute -bottom-20 -right-20 w-48 h-48 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
-          
+        <div className="bg-gradient-to-br from-[#FFFFFF] via-[#F6FBFA] to-[#D5EFEA] rounded-[28px] sm:rounded-[34px] border border-[#B4E0D8] shadow-[0_14px_40px_rgba(29,30,28,0.06)] p-6 sm:p-10 relative overflow-hidden text-center max-w-4xl mx-auto">
           <div className="relative z-10">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 text-orange-600 font-bold text-[11px] uppercase tracking-wider mb-5 border border-orange-200/50 shadow-sm">
-              <Sparkles className="w-3.5 h-3.5" /> Hub 2026-2027
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bubble-prompt font-black text-[11px] uppercase tracking-wider mb-5">
+              <Sparkles className="w-3.5 h-3.5 text-[#138F36]" /> Hub 2026-2027
             </div>
             
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-brand-dark tracking-tight mb-4 leading-tight">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-[#1D1E1C] tracking-tight mb-4 leading-tight">
               Exam & Scholarship <br className="hidden sm:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-500">for Student Growth</span>
+              <span className="brand-shimmer-hero font-black">for Student Growth</span>
             </h1>
             
-            <p className="text-[14px] sm:text-[15px] text-gray-600 max-w-xl mx-auto mb-8 font-medium leading-relaxed">
+            <p className="text-[14px] sm:text-[15px] text-[#4B504C] max-w-xl mx-auto mb-8 font-medium leading-relaxed">
               Discover highly curated school-level entrance exams and prestigious private scholarships designed for student growth. Well-researched, structured, and updated.
             </p>
 
             {/* Premium Sliding Toggle */}
-            <div className="relative w-full max-w-[340px] mx-auto bg-white/80 backdrop-blur-md p-1.5 rounded-xl sm:rounded-full flex items-center justify-between border border-orange-200/60 shadow-sm">
+            <div className="relative w-full max-w-[340px] mx-auto bg-white p-1.5 rounded-full flex items-center justify-between border border-[#1D1E1C]/12 shadow-sm">
               {/* Sliding Indicator */}
               <div 
-                className={`absolute top-1.5 bottom-1.5 w-[calc(50%-6px)] bg-[#5B10FF] rounded-lg sm:rounded-full shadow-sm transition-all duration-300 cubic-bezier(0.4, 0, 0.2, 1) ${activeTab === 'exams' ? 'left-1.5' : 'left-[calc(50%+4.5px)]'}`}
+                className={`absolute top-1.5 bottom-1.5 w-[calc(50%-6px)] bg-[#242422] rounded-full shadow-sm transition-all duration-300 cubic-bezier(0.4, 0, 0.2, 1) ${activeTab === 'exams' ? 'left-1.5' : 'left-[calc(50%+4.5px)]'}`}
               />
               <button 
                 onClick={() => { setActiveTab('exams'); setExamFilter('All'); }}
-                className={`relative z-10 flex-1 py-2.5 text-[13px] font-black transition-colors flex justify-center items-center gap-1.5 whitespace-nowrap ${activeTab === 'exams' ? 'text-white' : 'text-gray-500 hover:text-gray-900'}`}
+                className={`relative z-10 flex-1 py-2.5 text-[13px] font-black transition-colors flex justify-center items-center gap-1.5 whitespace-nowrap ${activeTab === 'exams' ? 'text-white' : 'text-[#4B504C] hover:text-[#1D1E1C]'}`}
               >
-                <BookOpen className={`w-3.5 h-3.5 ${activeTab === 'exams' ? 'text-white' : 'text-gray-500'}`} /> 
+                <BookOpen className={`w-3.5 h-3.5 ${activeTab === 'exams' ? 'text-white' : 'text-[#4B504C]'}`} /> 
                 Exams
               </button>
               <button 
                 onClick={() => { setActiveTab('scholarships'); setScholarshipFilter('Private Scholarship'); }}
-                className={`relative z-10 flex-1 py-2.5 text-[13px] font-black transition-colors flex justify-center items-center gap-1 whitespace-nowrap ${activeTab === 'scholarships' ? 'text-white' : 'text-gray-500 hover:text-gray-900'}`}
+                className={`relative z-10 flex-1 py-2.5 text-[13px] font-black transition-colors flex justify-center items-center gap-1 whitespace-nowrap ${activeTab === 'scholarships' ? 'text-white' : 'text-[#4B504C] hover:text-[#1D1E1C]'}`}
               >
-                <Award className={`w-3.5 h-3.5 ${activeTab === 'scholarships' ? 'text-white' : 'text-gray-500'}`} /> 
+                <Award className={`w-3.5 h-3.5 ${activeTab === 'scholarships' ? 'text-white' : 'text-[#4B504C]'}`} /> 
                 Scholarships 
-                <Zap className={`w-3 h-3 ${activeTab === 'scholarships' ? 'text-amber-300 fill-amber-300' : 'text-amber-400 fill-amber-400'}`} />
+                <Zap className={`w-3 h-3 ${activeTab === 'scholarships' ? 'text-[#1CC84C] fill-[#1CC84C]' : 'text-[#1CC84C] fill-[#1CC84C]'}`} />
               </button>
             </div>
           </div>
@@ -1523,7 +1519,7 @@ const ExamsScholarshipsPage = ({ onRequestInvite }) => {
                       <Clock className="w-4 h-4" /> Coming Soon
                     </button>
                   ) : (
-                    <Link to={item.link} className="w-full py-3.5 rounded-xl bg-white border border-gray-200 text-brand-purple hover:bg-brand-purple hover:text-white hover:border-brand-purple font-black text-[14px] transition-all duration-300 flex items-center justify-center gap-2 group/btn shadow-sm">
+                    <Link to={item.link} className="w-full py-3.5 rounded-full bg-white border border-[#1D1E1C]/15 text-[#1D1E1C] hover:bg-[#242422] hover:text-white hover:border-[#242422] font-black text-[13.5px] transition-all duration-300 flex items-center justify-center gap-2 group/btn shadow-sm">
                       View Full Guide
                       <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                     </Link>

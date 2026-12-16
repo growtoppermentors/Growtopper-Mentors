@@ -16,175 +16,144 @@ export default function Pillars() {
       key: 'math',
       title: 'Mathematics & Science',
       desc: 'Real-world problem solving over rote learning. Concepts that click and stay.',
-      grad: 'from-[#4E14F9] to-[#875BFB]',
-      iconBg: 'bg-[#4E14F9]/10',
-      iconColor: 'text-[#4E14F9]',
-      hoverGrad: 'from-[#4E14F9]/5 to-transparent',
-      borderHover: 'hover:from-[#4E14F9]/40 hover:via-[#4E14F9]/15 hover:to-[#4E14F9]/40',
+      box: 'bento-mint',
+      iconColor: 'text-[#138F36]',
+      badgeBg: 'bg-white text-[#138F36] border-[#B4E0D8]',
     },
     {
       key: 'tech',
       title: 'Technology & AI',
       desc: 'Coding, AI tools, and digital skills that set students apart in the next decade.',
-      grad: 'from-[#0EA5E9] to-[#38BDF8]',
-      iconBg: 'bg-[#0EA5E9]/10',
-      iconColor: 'text-[#0EA5E9]',
-      hoverGrad: 'from-[#0EA5E9]/5 to-transparent',
-      borderHover: 'hover:from-[#0EA5E9]/40 hover:via-[#0EA5E9]/15 hover:to-[#0EA5E9]/40',
+      box: 'bento-lavender',
+      iconColor: 'text-[#3B5BDB]',
+      badgeBg: 'bg-white text-[#3B5BDB] border-[#CCD4F3]',
     },
     {
       key: 'biz',
       title: 'Business & Strategy',
       desc: 'Entrepreneurial thinking, market understanding, and how to build real value.',
-      grad: 'from-[#E96614] to-[#F69748]',
-      iconBg: 'bg-[#E96614]/10',
-      iconColor: 'text-[#E96614]',
-      hoverGrad: 'from-[#E96614]/5 to-transparent',
-      borderHover: 'hover:from-[#E96614]/40 hover:via-[#E96614]/15 hover:to-[#E96614]/40',
+      box: 'bento-sand',
+      iconColor: 'text-[#B45309]',
+      badgeBg: 'bg-white text-[#B45309] border-[#E3D6AD]',
     },
     {
       key: 'finance',
       title: 'Financial Literacy',
       desc: 'Saving, investing, budgeting — the money skills schools forget to teach.',
-      grad: 'from-[#F59E0B] to-[#FBBF24]',
-      iconBg: 'bg-[#F59E0B]/10',
-      iconColor: 'text-[#F59E0B]',
-      hoverGrad: 'from-[#F59E0B]/5 to-transparent',
-      borderHover: 'hover:from-[#F59E0B]/40 hover:via-[#F59E0B]/15 hover:to-[#F59E0B]/40',
+      box: 'bento-lemon',
+      iconColor: 'text-[#15803D]',
+      badgeBg: 'bg-white text-[#15803D] border-[#C7EA56]',
     },
     {
       key: 'comm',
       title: 'Communication',
       desc: 'Speak clearly, listen deeply, and lead every room they walk into.',
-      grad: 'from-[#74AB55] to-[#9DC67F]',
-      iconBg: 'bg-[#74AB55]/10',
-      iconColor: 'text-[#74AB55]',
-      hoverGrad: 'from-[#74AB55]/5 to-transparent',
-      borderHover: 'hover:from-[#74AB55]/40 hover:via-[#74AB55]/15 hover:to-[#74AB55]/40',
+      box: 'bento-rose',
+      iconColor: 'text-[#BE185D]',
+      badgeBg: 'bg-white text-[#BE185D] border-[#E4C0D1]',
     },
     {
       key: 'growth',
       title: 'Personal Growth',
       desc: 'Habits, mindset, routine, and the clarity to know where they\'re going.',
-      grad: 'from-[#9D68A1] to-[#C49EC8]',
-      iconBg: 'bg-[#9D68A1]/10',
-      iconColor: 'text-[#9D68A1]',
-      hoverGrad: 'from-[#9D68A1]/5 to-transparent',
-      borderHover: 'hover:from-[#9D68A1]/40 hover:via-[#9D68A1]/15 hover:to-[#9D68A1]/40',
+      box: 'bento-aqua',
+      iconColor: 'text-[#0D9488]',
+      badgeBg: 'bg-white text-[#0D9488] border-[#ACECE2]',
     },
   ];
 
   return (
-    <section className="pt-10 md:pt-14 pb-8 md:pb-12 bg-white" id="program">
+    <section className="pt-10 md:pt-14 pb-10 md:pb-14 bg-transparent" id="program">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* --- Indian Student Facts Card --- */}
-        <div className="relative mb-20 lg:mb-28 rounded-[32px] p-[2px] bg-gradient-to-r from-[#F69748] via-[#FFC085] to-[#F69748] bg-[length:200%_100%] shadow-[0_20px_40px_rgba(233,102,20,0.1)] hover:shadow-[0_20px_50px_rgba(233,102,20,0.15)] transition-shadow group">
-          
-          <div className="relative rounded-[30px] overflow-hidden bg-white bg-gradient-to-br from-[#E96614]/10 via-[#E96614]/5 to-transparent h-full w-full p-8 md:p-10 lg:p-12 z-10">
+        {/* --- Indian Student Facts Card (Warm Sand + White Split Bento) --- */}
+        <div className="relative mb-20 lg:mb-24 rounded-[32px] bg-gradient-to-br from-[#FFFFFF] via-[#FBF7EB] to-[#F2EAD0] border border-[#E3D6AD] shadow-[0_18px_45px_rgba(29,30,28,0.06)] overflow-hidden p-8 md:p-10 lg:p-12">
+          <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10 lg:gap-14">
             
-            {/* Soft Glow Decor — desktop only */}
-            <div className="hidden md:block absolute top-0 right-0 w-[500px] h-[500px] bg-[#E96614]/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
-
-            <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10 lg:gap-16">
-              
-              {/* Left: Copy */}
-              <div className="max-w-md">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E96614]/10 border border-[#E96614]/20 text-[#E96614] text-[11px] font-bold uppercase tracking-widest mb-6 backdrop-blur-sm">
-                  The Reality Check
-                </div>
-                <h3 className="text-[28px] md:text-[36px] font-black text-brand-dark leading-[1.15] tracking-tight mb-4 text-balance">
-                  Why traditional schooling isn't enough anymore.
-                </h3>
-                <p className="text-gray-600 font-medium text-[15px] md:text-[16px] leading-relaxed text-balance">
-                  India has the world's largest student population, yet the gap between academic scores and real-world employability is widening. Growtopper exists to bridge this exact gap early on.
-                </p>
+            {/* Left: Copy */}
+            <div className="max-w-md">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bubble-prompt text-[10.5px] font-black uppercase tracking-widest mb-5">
+                The Reality Check
               </div>
-
-              {/* Right: Data Grid */}
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 w-full lg:w-auto shrink-0 mt-2 lg:mt-0">
-                <div className="bg-white/60 border border-[#E96614]/20 hover:bg-white transition-colors rounded-2xl sm:rounded-[24px] p-4 sm:p-6 backdrop-blur-sm shadow-sm">
-                  <div className="text-[22px] sm:text-[32px] font-black text-brand-dark mb-1 leading-none">300M+</div>
-                  <div className="text-[11px] sm:text-[13px] text-gray-600 font-semibold leading-tight sm:leading-snug mt-1.5">Total students<br className="hidden sm:block"/>in India</div>
-                </div>
-                <div className="bg-white/60 border border-[#E96614]/20 hover:bg-white transition-colors rounded-2xl sm:rounded-[24px] p-4 sm:p-6 backdrop-blur-sm shadow-sm">
-                  <div className="text-[22px] sm:text-[32px] font-black text-[#E96614] mb-1 leading-none">&lt; 10%</div>
-                  <div className="text-[11px] sm:text-[13px] text-gray-600 font-semibold leading-tight sm:leading-snug mt-1.5">Possess real-world<br className="hidden sm:block"/>21st-century skills</div>
-                </div>
-                <div className="bg-white/60 border border-[#E96614]/20 hover:bg-white transition-colors rounded-2xl sm:rounded-[24px] p-4 sm:p-6 backdrop-blur-sm shadow-sm">
-                  <div className="text-[22px] sm:text-[32px] font-black text-brand-dark mb-1 leading-none">51.2%</div>
-                  <div className="text-[11px] sm:text-[13px] text-gray-600 font-semibold leading-tight sm:leading-snug mt-1.5">Current graduate<br className="hidden sm:block"/>employability rate</div>
-                </div>
-                <div className="bg-white/60 border border-[#E96614]/20 hover:bg-white transition-colors rounded-2xl sm:rounded-[24px] p-4 sm:p-6 backdrop-blur-sm shadow-sm">
-                  <div className="text-[22px] sm:text-[32px] font-black text-[#E96614] mb-1 leading-none">93%</div>
-                  <div className="text-[11px] sm:text-[13px] text-gray-600 font-semibold leading-tight sm:leading-snug mt-1.5">Students aware of only<br className="hidden sm:block"/>7 conventional careers</div>
-                </div>
-              </div>
-              
+              <h3 className="font-display text-[28px] md:text-[36px] font-black text-[#1D1E1C] leading-[1.15] tracking-tight mb-4 text-balance">
+                Why traditional schooling isn't enough anymore.
+              </h3>
+              <p className="text-[#4B504C] font-medium text-[15px] md:text-[16px] leading-relaxed text-balance">
+                India has the world's largest student population, yet the gap between academic scores and real-world employability is widening. Growtopper exists to bridge this exact gap early on.
+              </p>
             </div>
+
+            {/* Right: Squared 2x2 Pastel Bento Data Grid */}
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 w-full lg:w-auto shrink-0 mt-2 lg:mt-0">
+              <div className="bento-lavender border rounded-2xl sm:rounded-[24px] p-4 sm:p-6 shadow-sm">
+                <div className="font-display text-[24px] sm:text-[32px] font-black text-[#1D1E1C] mb-1 leading-none">300M+</div>
+                <div className="text-[11px] sm:text-[13px] text-[#4B504C] font-semibold leading-tight sm:leading-snug mt-1.5">Total students<br className="hidden sm:block"/>in India</div>
+              </div>
+              <div className="bento-rose border rounded-2xl sm:rounded-[24px] p-4 sm:p-6 shadow-sm">
+                <div className="font-display text-[24px] sm:text-[32px] font-black text-[#BE185D] mb-1 leading-none">&lt; 10%</div>
+                <div className="text-[11px] sm:text-[13px] text-[#4B504C] font-semibold leading-tight sm:leading-snug mt-1.5">Possess real-world<br className="hidden sm:block"/>21st-century skills</div>
+              </div>
+              <div className="bento-mint border rounded-2xl sm:rounded-[24px] p-4 sm:p-6 shadow-sm">
+                <div className="font-display text-[24px] sm:text-[32px] font-black text-[#138F36] mb-1 leading-none">51.2%</div>
+                <div className="text-[11px] sm:text-[13px] text-[#4B504C] font-semibold leading-tight sm:leading-snug mt-1.5">Current graduate<br className="hidden sm:block"/>employability rate</div>
+              </div>
+              <div className="bg-white border border-[#E3D6AD] rounded-2xl sm:rounded-[24px] p-4 sm:p-6 shadow-sm">
+                <div className="font-display text-[24px] sm:text-[32px] font-black text-[#B45309] mb-1 leading-none">93%</div>
+                <div className="text-[11px] sm:text-[13px] text-[#4B504C] font-semibold leading-tight sm:leading-snug mt-1.5">Students aware of only<br className="hidden sm:block"/>7 conventional careers</div>
+              </div>
+            </div>
+            
           </div>
         </div>
         {/* --- End of Facts Card --- */}
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-14 gap-6">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-purple/5 border border-brand-purple/10 text-brand-purple text-xs font-bold uppercase tracking-widest mb-6">
-              <span className="w-2 h-2 rounded-full bg-brand-purple animate-pulse"></span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bento-mint border text-[#1D1E1C] text-xs font-black uppercase tracking-widest mb-5">
+              <span className="w-2 h-2 rounded-full bg-[#1CC84C] animate-pulse"></span>
               The Core Curriculum
             </div>
-            <h2 className="text-[36px] md:text-[48px] font-black text-brand-dark mb-4 leading-[1.15] tracking-tight text-balance">
-              6 Future-Ready <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-purple to-purple-400">Skills.</span>
+            <h2 className="font-display text-[34px] md:text-[46px] font-black text-[#1D1E1C] mb-4 leading-[1.15] tracking-tight text-balance">
+              6 Future-Ready <span className="brand-shimmer-hero font-black">Skills.</span>
             </h2>
-            <p className="text-[17px] md:text-[19px] text-gray-500 font-medium leading-relaxed max-w-xl text-balance">
+            <p className="text-[16px] md:text-[18px] text-[#5A5E5B] font-medium leading-relaxed max-w-xl text-balance">
               We go far beyond textbooks. Skills that make students stand out — in classrooms, boardrooms, and beyond.
             </p>
           </div>
 
-          {/* Highlighted CTA Button */}
           <a
             href="/syllabus"
-            className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-green-500/10 to-green-500/20 border border-green-500/30 text-green-700 font-bold text-[15px] transition-all shrink-0 self-start md:self-auto hover:from-green-500/15 hover:to-green-500/25 hover:border-green-500/40 hover:scale-[1.02] active:scale-95"
+            className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white border border-[#B4E0D8] text-[#138F36] font-bold text-[15px] transition-all shrink-0 self-start md:self-auto hover:bg-[#D5EFEA] shadow-sm active:scale-95"
           >
             Explore Full Syllabus
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </a>
         </div>
 
-        {/* Premium Grid */}
+        {/* Squared 6-Tile Pastel Bento Grid (Directly inspired by Screen 2!) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {skills.map((skill) => (
+          {skills.map((skill, idx) => (
             <div
               key={skill.key}
-              className={`group relative p-[1.5px] rounded-[28px] bg-gradient-to-br from-gray-150 via-gray-100 to-gray-150 ${skill.borderHover} transition-all duration-500`}
+              className={`group relative rounded-[28px] border ${skill.box} p-7 lg:p-8 flex flex-col items-start text-left shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300`}
             >
-              <div className="relative h-full bg-white rounded-[26.5px] p-7 lg:p-8 flex flex-col items-start text-left overflow-hidden">
-
-                {/* Hover glow */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${skill.hoverGrad} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
-
-                {/* Icon */}
-                <div className={`relative z-10 w-12 h-12 rounded-xl flex items-center justify-center mb-6 ${skill.iconBg}`}>
-                  <span className={skill.iconColor}>
-                    {skillIcons[skill.key]}
-                  </span>
-                </div>
-
-                {/* Number tag */}
-                <div className={`absolute top-7 right-7 w-6 h-6 rounded-full bg-gradient-to-br ${skill.grad} flex items-center justify-center`}>
-                  <span className="text-white text-[10px] font-black">
-                    {String(Object.keys(skillIcons).indexOf(skill.key) + 1).padStart(2, '0')}
-                  </span>
-                </div>
-
-                <h3 className="font-black text-brand-dark mb-2.5 text-[18px] leading-tight relative z-10 group-hover:text-brand-dark transition-colors duration-300">
-                  {skill.title}
-                </h3>
-
-                <p className="text-gray-500 text-[14px] font-medium leading-relaxed relative z-10">
-                  {skill.desc}
-                </p>
-
+              {/* Icon */}
+              <div className={`w-12 h-12 rounded-2xl bg-white border border-black/5 flex items-center justify-center mb-6 shadow-sm ${skill.iconColor}`}>
+                {skillIcons[skill.key]}
               </div>
+
+              {/* Number tag */}
+              <div className={`absolute top-7 right-7 px-2.5 py-1 rounded-full border text-[11px] font-black shadow-sm ${skill.badgeBg}`}>
+                {String(idx + 1).padStart(2, '0')}
+              </div>
+
+              <h3 className="font-display font-black text-[#1D1E1C] mb-2 text-[19px] leading-tight">
+                {skill.title}
+              </h3>
+
+              <p className="text-[#4B504C] text-[14px] font-medium leading-relaxed">
+                {skill.desc}
+              </p>
             </div>
           ))}
         </div>

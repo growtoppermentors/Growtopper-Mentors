@@ -1,4 +1,3 @@
-
 @font-face {
   font-family: 'Satoshi';
   src: url('/fonts/satoshi/Satoshi-Regular.otf') format('opentype');
@@ -35,19 +34,46 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light;
+  --gt-canvas: #F6FBFA;
+  --gt-ink: #1D1E1C;
+  --gt-ink-soft: #4B504C;
+  --gt-ink-muted: #6C726E;
+  --gt-green: #1CC84C;
+  --gt-green-deep: #138F36;
+  --gt-mint: #D5EFEA;
+  --gt-sand: #F2EAD0;
+  --gt-rose: #F3DCE7;
+  --gt-lavender: #E8ECFA;
+  --gt-lemon: #F7FAD4;
+  --gt-aqua: #D6F8F3;
+}
+
 @layer base {
   html {
-    font-family: 'Satoshi', system-ui, sans-serif;
-    scroll-padding-top: 80px;
-    color: #111115;
-    background-color: #ffffff;
+    font-family: 'Satoshi', 'Outfit', system-ui, sans-serif;
+    scroll-padding-top: 84px;
+    color: #1D1E1C;
+    background-color: #F6FBFA;
   }
-  
+
   body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     user-select: none;
     -webkit-user-select: none;
+    color: #1D1E1C;
+    /* Airy Pastel-Aura Educational Backdrop (Aqua Mint -> Snow White -> Periwinkle Lavender -> Blush Rose) */
+    background-color: #F6FBFA;
+    background-image:
+      radial-gradient(circle at 8% 6%, rgba(167, 243, 231, 0.58) 0%, rgba(167, 243, 231, 0) 42%),
+      radial-gradient(circle at 92% 10%, rgba(219, 215, 239, 0.62) 0%, rgba(219, 215, 239, 0) 44%),
+      radial-gradient(circle at 86% 62%, rgba(240, 216, 229, 0.52) 0%, rgba(240, 216, 229, 0) 48%),
+      radial-gradient(circle at 14% 78%, rgba(213, 239, 234, 0.55) 0%, rgba(213, 239, 234, 0) 46%),
+      linear-gradient(135deg, #EEFAF7 0%, #F9FCFC 45%, #F4F4FC 75%, #FAF2F6 100%);
+    background-attachment: fixed;
+    min-height: 100dvh;
   }
 
   .allow-select, .allow-select * {
@@ -55,8 +81,10 @@
     -webkit-user-select: text !important;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    letter-spacing: -0.01em;
+  /* Outfit geometric typography for headings, numbers, and interactive pills */
+  h1, h2, h3, h4, h5, h6, button {
+    font-family: 'Outfit', 'Satoshi', system-ui, sans-serif;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -72,16 +100,75 @@
     scrollbar-width: none;
   }
   .shadow-card {
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 10px 30px rgba(29, 30, 28, 0.05), 0 1px 3px rgba(29, 30, 28, 0.03);
   }
 }
 
+/* ==========================================================
+   SQUARED PASTEL BENTO SYSTEM (Reference Chart Palette)
+   ========================================================== */
+.bento-mint {
+  background-color: #D5EFEA;
+  border-color: #B4E0D8;
+}
+.bento-sand {
+  background-color: #F2EAD0;
+  border-color: #E3D6AD;
+}
+.bento-rose {
+  background-color: #F3DCE7;
+  border-color: #E4C0D1;
+}
+.bento-lavender {
+  background-color: #E8ECFA;
+  border-color: #CCD4F3;
+}
+.bento-lemon {
+  background-color: #F7FAD4;
+  border-color: #C7EA56;
+}
+.bento-aqua {
+  background-color: #D6F8F3;
+  border-color: #ACECE2;
+}
 
+/* Matte Charcoal Ink Pill Button (Signature CTA from reference) */
+.pill-btn-ink {
+  background-color: #242422;
+  color: #FFFFFF;
+  font-family: 'Outfit', 'Satoshi', system-ui, sans-serif;
+  box-shadow: 0 10px 24px -6px rgba(29, 30, 28, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.pill-btn-ink:hover {
+  background-color: #141413;
+  box-shadow: 0 14px 30px -6px rgba(29, 30, 28, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Vibrant Mascot Green Accent Pill */
+.pill-btn-green {
+  background-color: #159A3B;
+  color: #FFFFFF;
+  font-family: 'Outfit', 'Satoshi', system-ui, sans-serif;
+  box-shadow: 0 10px 24px -6px rgba(21, 154, 60, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.pill-btn-green:hover {
+  background-color: #118231;
+  box-shadow: 0 14px 30px -6px rgba(21, 154, 60, 0.42);
+}
+
+/* Speech Bubble Prompt Pill */
+.bubble-prompt {
+  background-color: #F7FAD4;
+  border: 1.5px solid #C7EA56;
+  color: #1D1E1C;
+  box-shadow: 0 6px 18px rgba(199, 234, 86, 0.22);
+}
 
 /* ==========================================================
-   AESTHETIC ORGANIC TEXT SHIMMER (Zero Bounding Box Glitch)
-   Animates the background position of the text's own gradient.
-   Clipped 100% strictly to letterforms — no unclipped overlays.
+   LUMINOUS EDUCATIONAL TEXT SHIMMER
+   Crisp deep emerald-teal-cobalt glow on bright surfaces
    ========================================================== */
 @keyframes text-shimmer-flow {
   0% {
@@ -95,79 +182,79 @@
 .text-shimmer-premium,
 .brand-shimmer-hero {
   display: inline-block;
-  line-height: 1.25;
-  padding-bottom: 0.25em;
-  padding-top: 0.05em;
-  margin-bottom: -0.25em;
+  line-height: 1.2;
+  padding-bottom: 0.2em;
+  padding-top: 0.04em;
+  margin-bottom: -0.2em;
   overflow: visible;
+  font-family: 'Outfit', 'Satoshi', system-ui, sans-serif;
   background: linear-gradient(
     110deg,
-    #5B10FF 0%,
-    #5B10FF 20%,
-    #7B2BF9 35%,
-    #A78BFA 48%,
-    #E9D5FF 50%,
-    #A78BFA 52%,
-    #7B2BF9 65%,
-    #5B10FF 80%,
-    #5B10FF 100%
+    #118A34 0%,
+    #149E44 25%,
+    #0E9F8B 44%,
+    #34D399 50%,
+    #0E9F8B 56%,
+    #149E44 75%,
+    #118A34 100%
   );
   background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent !important;
-  animation: text-shimmer-flow 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: text-shimmer-flow 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   vertical-align: baseline;
-  text-shadow: none !important;
-  filter: drop-shadow(0 2px 14px rgba(91, 16, 255, 0.4));
+  filter: drop-shadow(0 2px 10px rgba(20, 158, 68, 0.18));
   transition: filter 0.3s ease;
 }
 
 .text-shimmer-premium:hover,
 .brand-shimmer-hero:hover {
-  filter: drop-shadow(0 4px 22px rgba(91, 16, 255, 0.65));
+  filter: drop-shadow(0 4px 16px rgba(20, 158, 68, 0.28));
 }
 
 @keyframes brand-glow-breath {
   0%, 100% {
-    filter: drop-shadow(0 4px 16px rgba(91, 16, 255, 0.45));
+    filter: drop-shadow(0 4px 14px rgba(28, 200, 76, 0.22));
     transform: scale(1);
   }
   50% {
-    filter: drop-shadow(0 6px 26px rgba(91, 16, 255, 0.75));
+    filter: drop-shadow(0 6px 20px rgba(14, 159, 139, 0.35));
     transform: scale(1.02);
   }
 }
 
 .brand-hero-1on1 {
-  background: linear-gradient(135deg, #5B10FF 0%, #681AEC 45%, #8B5CF6 70%, #5B10FF 100%);
+  font-family: 'Outfit', 'Satoshi', system-ui, sans-serif;
+  background: linear-gradient(135deg, #1D1E1C 0%, #138F36 55%, #0D9488 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent !important;
-  animation: brand-glow-breath 4s ease-in-out infinite;
+  animation: brand-glow-breath 4.5s ease-in-out infinite;
   transition: transform 0.3s ease, filter 0.3s ease;
 }
 
-/* ── HERO TOP PILL BADGE & COMPARISON BADGES (Light Mode) ── */
+/* ── HERO TOP PILL BADGE & COMPARISON BADGES ── */
 .hero-pill-badge {
-  background: #FFFFFF;
-  border: 1px solid #E5E7EB;
+  background: #F7FAD4;
+  border: 1.5px solid #C7EA56;
   border-radius: 9999px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 4px 14px rgba(199, 234, 86, 0.25);
   transition: all 0.25s ease;
 }
 
 .hero-pill-dot {
-  background-color: #5B10FF;
-  box-shadow: 0 0 8px rgba(91, 16, 255, 0.6);
+  background-color: #1CC84C;
+  box-shadow: 0 0 8px rgba(28, 200, 76, 0.65);
 }
 
 .hero-pill-text {
-  color: #5B10FF;
+  font-family: 'Outfit', 'Satoshi', system-ui, sans-serif;
+  color: #1D1E1C;
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
@@ -177,957 +264,11 @@
   flex-shrink: 0 !important;
 }
 
-/* ── COMPARISON & PRICING HERO HIGHLIGHTS (Light Mode) ── */
+/* ── COMPARISON & PRICING HERO HIGHLIGHTS ── */
 .growtopper-column-highlight {
-  background: linear-gradient(180deg, #F3EBFF 0%, #FAF6FF 100%);
+  background: linear-gradient(180deg, #D5EFEA 0%, #EDF8F6 100%);
 }
 
 .pro-column-highlight {
-  background: linear-gradient(180deg, #F6F0FF 0%, #FAF7FF 100%);
-}
-
-/* ==========================================================
-   PREMIUM DARK MODE ADAPTATION (prefers-color-scheme: dark)
-   Keeps light mode 100% original by default.
-   When the user's OS or device enables Dark Mode, adapts
-   all text, surfaces, menus, modals, and design elements
-   with high contrast, crisp branding, and zero visual bugs.
-   ========================================================== */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-  }
-
-  /* Root canvas & smooth backgrounds */
-  html, body, #root {
-    background-color: #0A0B10 !important;
-    color: #F3F4F6 !important;
-  }
-
-  /* Section containers with light backgrounds */
-  .bg-\[\#FAFAFA\], 
-  .bg-\[\#F8F9FE\], 
-  .bg-\[\#FDFBF7\],
-  .bg-gray-50, 
-  .bg-slate-50 {
-    background-color: #0A0B10 !important;
-  }
-
-  /* Generic Cards, Modals, Dropdowns & Elevated surfaces */
-  .bg-white {
-    background-color: #111520 !important;
-    border-color: #1E2335 !important;
-  }
-
-  /* Translucent frosted glass (Navbar / Drawers) */
-  .bg-white\/98,
-  .bg-white\/95,
-  .bg-white\/90,
-  .bg-white\/80 {
-    background-color: rgba(13, 15, 23, 0.95) !important;
-    backdrop-filter: blur(16px) !important;
-    -webkit-backdrop-filter: blur(16px) !important;
-    border-color: #1E2335 !important;
-  }
-
-  /* Inner glass boxes (e.g. data grids inside cards) */
-  .bg-white\/70,
-  .bg-white\/60,
-  .bg-white\/50,
-  .bg-white\/40 {
-    background-color: rgba(255, 255, 255, 0.05) !important;
-    border-color: rgba(255, 255, 255, 0.08) !important;
-  }
-
-  /* Primary text headings & brand dark */
-  h1, h2, h3, h4, h5, h6,
-  .text-brand-dark,
-  .text-gray-900,
-  .text-gray-800,
-  .text-\[\#111115\],
-  .text-\[\#111827\],
-  .text-\[\#222222\],
-  .text-black {
-    color: #F9FAFB !important;
-  }
-
-  /* Secondary body text */
-  .text-gray-700,
-  .text-gray-600,
-  .text-\[\#4B5563\],
-  .text-\[\#374151\] {
-    color: #D1D5DB !important;
-  }
-
-  /* Muted & metadata text (enhanced for WCAG AA readability on dark) */
-  .text-gray-500,
-  .text-brand-gray {
-    color: #9CA3AF !important;
-  }
-
-  .text-gray-400 {
-    color: #828B9E !important;
-  }
-
-  /* Subtle borders & dividers */
-  .border-gray-100,
-  .border-gray-200,
-  .border-gray-300 {
-    border-color: #202538 !important;
-  }
-
-  .divide-gray-100 > :not([hidden]) ~ :not([hidden]),
-  .divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
-    border-color: #202538 !important;
-  }
-
-  /* Elevated Shadow adjustments for dark surfaces */
-  .shadow-sm,
-  .shadow-md,
-  .shadow-lg,
-  .shadow-xl,
-  .shadow-2xl,
-  .shadow-card {
-    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
-  }
-
-  /* Specific hero card depth in dark mode */
-  .shadow-\[0_20px_60px_rgba\(0\,0\,0\,0\.06\)\] {
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 0 1px #252B3E !important;
-    border-color: #252B3E !important;
-  }
-
-  /* Brand purple highlights: boost luminescence for optimal dark contrast */
-  .text-brand-purple,
-  .text-\[\#5B10FF\],
-  .text-\[\#4E14F9\] {
-    color: #B49BFF !important;
-  }
-
-  /* Any heading accent span with brand purple gets radiant brand shimmer */
-  h1 span.text-\[\#5B10FF\],
-  h2 span.text-\[\#5B10FF\],
-  h1 span.text-brand-purple,
-  h2 span.text-brand-purple,
-  h1 span.text-\[\#4E14F9\],
-  h2 span.text-\[\#4E14F9\] {
-    background: linear-gradient(
-      110deg,
-      #8B5CF6 0%,
-      #A855F7 25%,
-      #E9D5FF 48%,
-      #FFFFFF 50%,
-      #E9D5FF 52%,
-      #A855F7 75%,
-      #8B5CF6 100%
-    ) !important;
-    background-size: 250% 100% !important;
-    -webkit-background-clip: text !important;
-    background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    color: transparent !important;
-    animation: text-shimmer-flow 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
-    filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.7)) drop-shadow(0 0 6px rgba(168, 85, 247, 0.45)) !important;
-  }
-
-  /* Elite Hero Top Pill Badge in Dark Mode */
-  .hero-pill-badge {
-    background: linear-gradient(180deg, rgba(32, 25, 62, 0.9) 0%, rgba(18, 20, 36, 0.95) 100%) !important;
-    border: 1px solid rgba(168, 85, 247, 0.4) !important;
-    box-shadow: 0 4px 24px -2px rgba(91, 16, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
-    backdrop-filter: blur(12px) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
-  }
-
-  .hero-pill-dot {
-    background-color: #A855F7 !important;
-    box-shadow: 0 0 12px #A855F7, 0 0 4px #FFFFFF !important;
-  }
-
-  .hero-pill-text {
-    color: #FFFFFF !important;
-    font-weight: 900 !important;
-    letter-spacing: 0.22em !important;
-    background: linear-gradient(90deg, #FFFFFF 0%, #F5EEFF 45%, #DDD6FE 100%) !important;
-    -webkit-background-clip: text !important;
-    background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.5)) !important;
-  }
-
-  /* Pricing Pro Plan Yellow Pill Safeguard */
-  .pro-column-highlight .bg-\[\#FBBF24\],
-  .bg-\[\#FBBF24\] {
-    background-color: #FBBF24 !important;
-    color: #090A0F !important;
-  }
-
-  /* Comparison Table Mobile ALL-IN-ONE single line safeguard */
-  .badge-all-in-one {
-    white-space: nowrap !important;
-    display: inline-flex !important;
-    flex-shrink: 0 !important;
-  }
-
-  /* 4-Bar Color Palette for High Contrast on Dark Surfaces */
-  .text-\[\#22C55E\], .dark\:text-\[\#22C55E\] {
-    color: #22C55E !important;
-  }
-  .text-\[\#F87171\], .dark\:text-\[\#F87171\] {
-    color: #F87171 !important;
-  }
-  .text-\[\#A78BFA\], .dark\:text-\[\#A78BFA\] {
-    color: #A78BFA !important;
-  }
-  .text-\[\#FBBF24\], .dark\:text-\[\#FBBF24\] {
-    color: #FBBF24 !important;
-  }
-
-  .bg-brand-purple\/8,
-  .bg-brand-purple\/10,
-  .bg-brand-purple\/15,
-  .bg-\[\#5B10FF\]\/8 {
-    background-color: rgba(157, 123, 255, 0.12) !important;
-    border-color: rgba(157, 123, 255, 0.25) !important;
-  }
-
-  /* Badges & pill tags */
-  .bg-brand-purple {
-    background-color: #5B10FF !important;
-  }
-
-  /* Form inputs (ApplicationModal & contact forms) */
-  input, select, textarea {
-    background-color: #181C2B !important;
-    border-color: #283048 !important;
-    color: #F9FAFB !important;
-  }
-
-  input::placeholder, textarea::placeholder {
-    color: #6B7280 !important;
-  }
-
-  /* Table zebra striping & comparison rows */
-  .bg-gray-50\/50,
-  .hover\:bg-gray-50:hover,
-  .hover\:bg-gray-100:hover {
-    background-color: #181C2B !important;
-  }
-
-  /* Aesthetic Organic Text Shimmer (Dark Mode) - Saturated Electric Brand Purple */
-  .text-shimmer-premium,
-  .brand-shimmer-hero {
-    line-height: 1.25 !important;
-    padding-bottom: 0.25em !important;
-    padding-top: 0.05em !important;
-    margin-bottom: -0.25em !important;
-    overflow: visible !important;
-    background: linear-gradient(
-      110deg,
-      #5B10FF 0%,
-      #5B10FF 20%,
-      #7B2BF9 35%,
-      #B49BFF 48%,
-      #FFFFFF 50%,
-      #B49BFF 52%,
-      #7B2BF9 65%,
-      #5B10FF 80%,
-      #5B10FF 100%
-    ) !important;
-    background-size: 250% 100% !important;
-    -webkit-background-clip: text !important;
-    background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    color: transparent !important;
-    filter: drop-shadow(0 0 24px rgba(91, 16, 255, 0.65)) !important;
-    transition: filter 0.3s ease !important;
-  }
-
-  .text-shimmer-premium:hover,
-  .brand-shimmer-hero:hover {
-    filter: drop-shadow(0 0 32px rgba(91, 16, 255, 0.85)) !important;
-  }
-
-  /* 1on1 Brand Text Hero (Dark Mode) */
-  .brand-hero-1on1 {
-    background: linear-gradient(135deg, #5B10FF 0%, #7B2BF9 45%, #9D68FF 75%, #5B10FF 100%) !important;
-    -webkit-background-clip: text !important;
-    background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    color: transparent !important;
-    filter: drop-shadow(0 0 24px rgba(91, 16, 255, 0.7)) !important;
-  }
-
-  .hero-start-card {
-    background: linear-gradient(145deg, #131728 0%, #101422 50%, #0D101C 100%) !important;
-    border-color: #222940 !important;
-  }
-
-  /* Tinted cards & badges on dark background */
-  .bg-\[\#F9F4FF\],
-  .bg-purple-50,
-  .bg-purple-100 {
-    background-color: rgba(91, 16, 255, 0.12) !important;
-    border-color: rgba(157, 123, 255, 0.25) !important;
-  }
-
-  .bg-\[\#EBF4FF\],
-  .bg-blue-50,
-  .bg-blue-100 {
-    background-color: rgba(37, 99, 235, 0.12) !important;
-    border-color: rgba(59, 130, 246, 0.25) !important;
-  }
-
-  .bg-green-50,
-  .bg-green-100 {
-    background-color: rgba(16, 185, 129, 0.12) !important;
-    border-color: rgba(16, 185, 129, 0.25) !important;
-  }
-
-  .bg-yellow-50,
-  .bg-yellow-100 {
-    background-color: rgba(234, 179, 8, 0.12) !important;
-    border-color: rgba(234, 179, 8, 0.25) !important;
-  }
-
-  .bg-orange-50,
-  .bg-orange-50\/50,
-  .bg-orange-100 {
-    background-color: rgba(249, 115, 22, 0.12) !important;
-    border-color: rgba(249, 115, 22, 0.25) !important;
-  }
-
-  .bg-red-50,
-  .bg-red-100 {
-    background-color: rgba(239, 68, 68, 0.12) !important;
-    border-color: rgba(239, 68, 68, 0.25) !important;
-  }
-
-  .bg-indigo-50,
-  .bg-indigo-100 {
-    background-color: rgba(99, 102, 241, 0.12) !important;
-    border-color: rgba(99, 102, 241, 0.25) !important;
-  }
-
-  /* High-contrast pastel accents for text on dark backgrounds */
-  .text-purple-600 {
-    color: #A78BFA !important;
-  }
-  .text-blue-600,
-  .text-blue-500,
-  .text-\[\#0055DD\] {
-    color: #60A5FA !important;
-  }
-  .text-green-600,
-  .text-green-700 {
-    color: #34D399 !important;
-  }
-  .text-yellow-600 {
-    color: #FBBF24 !important;
-  }
-  .text-orange-600,
-  .text-\[\#E96614\] {
-    color: #FB923C !important;
-  }
-  .text-red-600 {
-    color: #F87171 !important;
-  }
-  .text-indigo-600 {
-    color: #818CF8 !important;
-  }
-
-  /* Dark pill "START HERE" badge */
-  .bg-\[\#222222\] {
-    background-color: #1A1E2E !important;
-    border-color: #333C57 !important;
-    color: #FFFFFF !important;
-  }
-
-  /* Neutralize white gradient stops on dark mode */
-  .from-white {
-    --tw-gradient-from: #131622 !important;
-  }
-  .via-white {
-    --tw-gradient-stops: var(--tw-gradient-from), #131726, var(--tw-gradient-to) !important;
-  }
-  .to-white {
-    --tw-gradient-to: #131622 !important;
-  }
-
-  /* Gray backgrounds in dark mode (pills, badges, tables) */
-  .bg-gray-100,
-  .bg-gray-200 {
-    background-color: rgba(255, 255, 255, 0.06) !important;
-    border-color: rgba(255, 255, 255, 0.1) !important;
-  }
-
-  .bg-gray-50\/60,
-  .bg-gray-100\/60 {
-    background-color: rgba(255, 255, 255, 0.04) !important;
-    border-color: rgba(255, 255, 255, 0.08) !important;
-  }
-
-  /* Table cells & comparison tables: eliminate ugly opaque gray blocks */
-  th.bg-gray-50\/30,
-  td.bg-gray-50\/30,
-  .bg-gray-50\/30 {
-    background-color: transparent !important;
-    border-color: #202538 !important;
-  }
-
-  tr.bg-gray-50,
-  th.bg-gray-50,
-  td.bg-gray-50 {
-    background-color: rgba(255, 255, 255, 0.03) !important;
-    border-color: #202538 !important;
-  }
-
-  /* Locked button pills & disabled states */
-  button[disabled].bg-gray-100\/50,
-  div.bg-gray-100\/80,
-  .bg-gray-100\/50,
-  .bg-gray-100\/80 {
-    background-color: rgba(255, 255, 255, 0.06) !important;
-    border-color: rgba(255, 255, 255, 0.12) !important;
-    color: #9CA3AF !important;
-  }
-
-  button[disabled] span,
-  button[disabled] svg {
-    color: inherit !important;
-  }
-
-  /* Center Radial Glows in Dark Mode (Hero & Sections) */
-  .bg-\[\#E8E2FF\]\/60 {
-    background-color: rgba(91, 16, 255, 0.08) !important;
-  }
-
-  /* ── LOW GRADIENT COLOR ACCENT CARDS (Journey Style) ──
-     Mentor cards, quota boxes, and soft gradient blocks in dark mode.
-     Replaces flat chalky gray with subtle luminous color gradients. */
-  .bg-purple-50,
-  .bg-purple-50\/50 {
-    background: linear-gradient(145deg, rgba(168, 85, 247, 0.14) 0%, rgba(91, 16, 255, 0.04) 100%) !important;
-    border-color: rgba(168, 85, 247, 0.22) !important;
-  }
-  .bg-blue-50,
-  .bg-blue-50\/50 {
-    background: linear-gradient(145deg, rgba(59, 130, 246, 0.14) 0%, rgba(37, 99, 235, 0.04) 100%) !important;
-    border-color: rgba(59, 130, 246, 0.22) !important;
-  }
-  .bg-green-50,
-  .bg-emerald-50,
-  .bg-green-50\/50,
-  .bg-emerald-50\/50 {
-    background: linear-gradient(145deg, rgba(16, 185, 129, 0.14) 0%, rgba(5, 150, 105, 0.04) 100%) !important;
-    border-color: rgba(16, 185, 129, 0.22) !important;
-  }
-  .bg-indigo-50,
-  .bg-indigo-50\/50 {
-    background: linear-gradient(145deg, rgba(99, 102, 241, 0.14) 0%, rgba(79, 70, 229, 0.04) 100%) !important;
-    border-color: rgba(99, 102, 241, 0.22) !important;
-  }
-  .bg-orange-50,
-  .bg-orange-50\/50 {
-    background: linear-gradient(145deg, rgba(249, 115, 22, 0.14) 0%, rgba(234, 88, 12, 0.04) 100%) !important;
-    border-color: rgba(249, 115, 22, 0.22) !important;
-  }
-  .bg-sky-50,
-  .bg-sky-50\/50 {
-    background: linear-gradient(145deg, rgba(56, 189, 248, 0.14) 0%, rgba(14, 165, 233, 0.04) 100%) !important;
-    border-color: rgba(56, 189, 248, 0.22) !important;
-  }
-  .bg-teal-50,
-  .bg-teal-50\/50 {
-    background: linear-gradient(145deg, rgba(45, 212, 191, 0.14) 0%, rgba(20, 184, 166, 0.04) 100%) !important;
-    border-color: rgba(45, 212, 191, 0.22) !important;
-  }
-  .bg-pink-50,
-  .bg-pink-50\/50 {
-    background: linear-gradient(145deg, rgba(244, 114, 182, 0.14) 0%, rgba(236, 72, 153, 0.04) 100%) !important;
-    border-color: rgba(244, 114, 182, 0.22) !important;
-  }
-  .bg-amber-50,
-  .bg-amber-50\/50 {
-    background: linear-gradient(145deg, rgba(251, 191, 36, 0.14) 0%, rgba(245, 158, 11, 0.04) 100%) !important;
-    border-color: rgba(251, 191, 36, 0.22) !important;
-  }
-  .bg-rose-50,
-  .bg-red-50,
-  .bg-rose-50\/50,
-  .bg-red-50\/50 {
-    background: linear-gradient(145deg, rgba(244, 63, 94, 0.14) 0%, rgba(225, 29, 72, 0.04) 100%) !important;
-    border-color: rgba(244, 63, 94, 0.22) !important;
-  }
-
-  /* Translucent badges and chips */
-  .bg-purple-100 { background-color: rgba(168, 85, 247, 0.16) !important; border-color: rgba(168, 85, 247, 0.28) !important; }
-  .bg-blue-100   { background-color: rgba(59, 130, 246, 0.16) !important; border-color: rgba(59, 130, 246, 0.28) !important; }
-  .bg-green-100,
-  .bg-emerald-100 { background-color: rgba(16, 185, 129, 0.16) !important; border-color: rgba(16, 185, 129, 0.28) !important; }
-  .bg-indigo-100 { background-color: rgba(99, 102, 241, 0.16) !important; border-color: rgba(99, 102, 241, 0.28) !important; }
-  .bg-orange-100 { background-color: rgba(249, 115, 22, 0.16) !important; border-color: rgba(249, 115, 22, 0.28) !important; }
-  .bg-sky-100    { background-color: rgba(56, 189, 248, 0.16) !important; border-color: rgba(56, 189, 248, 0.28) !important; }
-  .bg-teal-100   { background-color: rgba(45, 212, 191, 0.16) !important; border-color: rgba(45, 212, 191, 0.28) !important; }
-  .bg-pink-100   { background-color: rgba(244, 114, 182, 0.16) !important; border-color: rgba(244, 114, 182, 0.28) !important; }
-  .bg-amber-100  { background-color: rgba(251, 191, 36, 0.16) !important; border-color: rgba(251, 191, 36, 0.28) !important; }
-  .bg-rose-100,
-  .bg-red-100    { background-color: rgba(244, 63, 94, 0.16) !important; border-color: rgba(244, 63, 94, 0.28) !important; }
-
-  /* Subtle borders in dark mode */
-  .border-purple-100, .border-purple-200 { border-color: rgba(168, 85, 247, 0.25) !important; }
-  .border-blue-100, .border-blue-200     { border-color: rgba(59, 130, 246, 0.25) !important; }
-  .border-green-100, .border-green-200,
-  .border-emerald-100, .border-emerald-200 { border-color: rgba(16, 185, 129, 0.25) !important; }
-  .border-indigo-100, .border-indigo-200 { border-color: rgba(99, 102, 241, 0.25) !important; }
-  .border-orange-100, .border-orange-200 { border-color: rgba(249, 115, 22, 0.25) !important; }
-  .border-sky-100, .border-sky-200       { border-color: rgba(56, 189, 248, 0.25) !important; }
-  .border-teal-100, .border-teal-200     { border-color: rgba(45, 212, 191, 0.25) !important; }
-  .border-pink-100, .border-pink-200     { border-color: rgba(244, 114, 182, 0.25) !important; }
-  .border-amber-100, .border-amber-200   { border-color: rgba(251, 191, 36, 0.25) !important; }
-  .border-rose-100, .border-rose-200,
-  .border-red-100, .border-red-200       { border-color: rgba(244, 63, 94, 0.25) !important; }
-
-  /* ── HERO SHOWCASE, COMPARISON & PRICING CARDS ── 
-     Low-gradient premium color background (replaces heavy dark obsidian). */
-  .hero-showcase-card,
-  .pricing-setup-card,
-  .pricing-tier-card,
-  .comparison-card {
-    background: linear-gradient(145deg, #131728 0%, #101422 50%, #0D101C 100%) !important;
-    border: 1px solid #222940 !important;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
-  }
-
-  .growtopper-column-highlight {
-    background: linear-gradient(180deg, rgba(91, 16, 255, 0.22) 0%, rgba(91, 16, 255, 0.12) 50%, rgba(91, 16, 255, 0.06) 100%) !important;
-    border-color: rgba(91, 16, 255, 0.35) !important;
-  }
-
-  .pro-column-highlight {
-    background: linear-gradient(180deg, rgba(91, 16, 255, 0.18) 0%, rgba(91, 16, 255, 0.10) 50%, rgba(91, 16, 255, 0.05) 100%) !important;
-    border-color: rgba(91, 16, 255, 0.30) !important;
-  }
-
-  /* ── 10-PARAMETER SWOT CARDS & LOW-GRADIENT COLOR TILES ──
-     Each parameter card gets an ultra-sleek, premium dark low-gradient 
-     matching its unique accent color, inspired by the Journey section. */
-  div[class*="from-purple-50"] {
-    background: linear-gradient(145deg, rgba(168, 85, 247, 0.12) 0%, #101420 100%) !important;
-    border-color: rgba(168, 85, 247, 0.22) !important;
-  }
-  div[class*="from-blue-50"] {
-    background: linear-gradient(145deg, rgba(59, 130, 246, 0.12) 0%, #101420 100%) !important;
-    border-color: rgba(59, 130, 246, 0.22) !important;
-  }
-  div[class*="from-indigo-50"] {
-    background: linear-gradient(145deg, rgba(99, 102, 241, 0.12) 0%, #101420 100%) !important;
-    border-color: rgba(99, 102, 241, 0.22) !important;
-  }
-  div[class*="from-green-50"],
-  div[class*="from-emerald-50"] {
-    background: linear-gradient(145deg, rgba(16, 185, 129, 0.12) 0%, #101420 100%) !important;
-    border-color: rgba(16, 185, 129, 0.22) !important;
-  }
-  div[class*="from-sky-50"] {
-    background: linear-gradient(145deg, rgba(56, 189, 248, 0.12) 0%, #101420 100%) !important;
-    border-color: rgba(56, 189, 248, 0.22) !important;
-  }
-  div[class*="from-orange-50"] {
-    background: linear-gradient(145deg, rgba(249, 115, 22, 0.12) 0%, #101420 100%) !important;
-    border-color: rgba(249, 115, 22, 0.22) !important;
-  }
-  div[class*="from-pink-50"] {
-    background: linear-gradient(145deg, rgba(244, 114, 182, 0.12) 0%, #101420 100%) !important;
-    border-color: rgba(244, 114, 182, 0.22) !important;
-  }
-  div[class*="from-teal-50"] {
-    background: linear-gradient(145deg, rgba(45, 212, 191, 0.12) 0%, #101420 100%) !important;
-    border-color: rgba(45, 212, 191, 0.22) !important;
-  }
-  div[class*="from-amber-50"] {
-    background: linear-gradient(145deg, rgba(251, 191, 36, 0.12) 0%, #101420 100%) !important;
-    border-color: rgba(251, 191, 36, 0.22) !important;
-  }
-  div[class*="from-rose-50"],
-  div[class*="from-red-50"] {
-    background: linear-gradient(145deg, rgba(244, 63, 94, 0.12) 0%, #101420 100%) !important;
-    border-color: rgba(244, 63, 94, 0.22) !important;
-  }
-  div[class*="from-slate-50"] {
-    background: linear-gradient(145deg, rgba(148, 163, 184, 0.10) 0%, #101420 100%) !important;
-    border-color: rgba(148, 163, 184, 0.20) !important;
-  }
-
-  /* Inner icon boxes inside SWOT & colored parameter cards */
-  div[class*="from-purple-50"] .w-10.h-10,
-  div[class*="from-blue-50"] .w-10.h-10,
-  div[class*="from-indigo-50"] .w-10.h-10,
-  div[class*="from-green-50"] .w-10.h-10,
-  div[class*="from-sky-50"] .w-10.h-10,
-  div[class*="from-orange-50"] .w-10.h-10,
-  div[class*="from-pink-50"] .w-10.h-10,
-  div[class*="from-teal-50"] .w-10.h-10,
-  div[class*="from-amber-50"] .w-10.h-10,
-  div[class*="from-rose-50"] .w-10.h-10 {
-    background-color: rgba(255, 255, 255, 0.06) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  }
-
-  /* ── GUIDE SECTION GRADIENT CARDS ──
-     GradientCard components and pastel gradient cards get a
-     subtle, sleek translucent treatment with clean borders. */
-  div[class*="from-[#FFF4ED]"],
-  div[class*="from-[#FFF8F4]"],
-  div[class*="from-[#FFF9F5]"],
-  div[class*="from-[#FFF9F2]"] {
-    background: linear-gradient(145deg, rgba(249, 115, 22, 0.08) 0%, #101420 100%) !important;
-    border-color: rgba(249, 115, 22, 0.20) !important;
-  }
-
-  div[class*="from-[#F4F1FF]"],
-  div[class*="from-[#F9F7FF]"] {
-    background: linear-gradient(145deg, rgba(168, 85, 247, 0.08) 0%, #101420 100%) !important;
-    border-color: rgba(168, 85, 247, 0.20) !important;
-  }
-
-  div[class*="from-[#F0FDF4]"],
-  div[class*="from-[#F4FCF7]"] {
-    background: linear-gradient(145deg, rgba(16, 185, 129, 0.08) 0%, #101420 100%) !important;
-    border-color: rgba(16, 185, 129, 0.20) !important;
-  }
-
-  div[class*="from-[#F0F4F8]"],
-  div[class*="from-[#F5FAFF]"] {
-    background: linear-gradient(145deg, rgba(59, 130, 246, 0.08) 0%, #101420 100%) !important;
-    border-color: rgba(59, 130, 246, 0.20) !important;
-  }
-
-  div[class*="from-[#FFF0E5]"] {
-    background: linear-gradient(145deg, rgba(139, 92, 246, 0.08) 0%, #101420 100%) !important;
-    border-color: rgba(139, 92, 246, 0.20) !important;
-  }
-
-  /* Premium subtle hover — cards lift slightly with soft brand glow */
-  .hero-showcase-card:hover,
-  .pricing-setup-card:hover {
-    border-color: rgba(157, 123, 255, 0.35) !important;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 25px rgba(91, 16, 255, 0.12) !important;
-  }
-
-  /* Interactive hover backgrounds in Dark Mode */
-  .hover\:bg-gray-50:hover,
-  .hover\:bg-gray-100:hover,
-  .hover\:bg-gray-200:hover,
-  .hover\:bg-gray-50\/50:hover,
-  .hover\:bg-indigo-50:hover,
-  .hover\:bg-blue-50:hover,
-  .hover\:bg-purple-50:hover,
-  .hover\:bg-orange-50:hover {
-    background-color: #1A1F32 !important;
-  }
-
-  /* Table row hover in dark mode */
-  tr.hover\:bg-gray-50\/50:hover,
-  tr.hover\:bg-gray-50:hover {
-    background-color: #161A2B !important;
-  }
-
-  /* Text hover states */
-  .hover\:text-gray-900:hover,
-  .hover\:text-gray-800:hover,
-  .hover\:text-brand-dark:hover {
-    color: #FFFFFF !important;
-  }
-
-  .hover\:text-brand-purple:hover,
-  .hover\:text-blue-600:hover,
-  .hover\:text-indigo-600:hover {
-    color: #B49BFF !important;
-  }
-
-  /* Step circle borders & dividers */
-  .border-\[\#FAFAFA\],
-  .border-\[\#F8F9FE\],
-  .border-\[\#FDFBF7\] {
-    border-color: #0A0B10 !important;
-  }
-
-  /* High-contrast tab, badge, and accent text */
-  .text-purple-600 { color: #C084FC !important; }
-  .text-purple-700, .text-purple-800 { color: #DDD6FE !important; }
-  .text-blue-600   { color: #60A5FA !important; }
-  .text-blue-700, .text-blue-800   { color: #93C5FD !important; }
-  .text-indigo-600 { color: #818CF8 !important; }
-  .text-indigo-700, .text-indigo-800 { color: #C7D2FE !important; }
-  .text-green-600, .text-emerald-600 { color: #34D399 !important; }
-  .text-green-700, .text-emerald-700,
-  .text-green-800, .text-emerald-800 { color: #A7F3D0 !important; }
-  .text-orange-600 { color: #FB923C !important; }
-  .text-orange-700, .text-orange-800 { color: #FDBA74 !important; }
-  .text-sky-600    { color: #38BDF8 !important; }
-  .text-sky-700, .text-sky-800    { color: #BAE6FD !important; }
-  .text-teal-600   { color: #2DD4BF !important; }
-  .text-teal-700, .text-teal-800   { color: #99F6E4 !important; }
-  .text-pink-600   { color: #F472B6 !important; }
-  .text-pink-700, .text-pink-800   { color: #FBCFE8 !important; }
-  .text-amber-600  { color: #FBBF24 !important; }
-  .text-amber-700, .text-amber-800  { color: #FDE047 !important; }
-  .text-rose-600, .text-red-600    { color: #FB7185 !important; }
-  .text-rose-700, .text-rose-800,
-  .text-red-700, .text-red-800    { color: #FECDD3 !important; }
-
-  .hero-showcase-card h1,
-  .hero-showcase-card h2,
-  .hero-showcase-card h3,
-  .pricing-setup-card h1,
-  .pricing-setup-card h2,
-  .pricing-setup-card h3 {
-    color: #FFFFFF !important;
-  }
-
-  .hero-showcase-card p,
-  .pricing-setup-card p {
-    color: #D1D5DB !important;
-  }
-
-  /* Hero toggle buttons and actions in dark mode */
-  .hero-showcase-card button:not(.text-white) {
-    color: #9CA3AF !important;
-  }
-  .hero-showcase-card button:not(.text-white):hover {
-    color: #FFFFFF !important;
-  }
-
-  /* Sliding toggle container on dark mode */
-  .hero-showcase-card .bg-white\/80 {
-    background-color: #101322 !important;
-    border-color: #252C44 !important;
-  }
-
-  /* Pastel badges in dark mode */
-  .bg-\[\#F4F1FF\],
-  .bg-\[\#E6F8EC\],
-  .bg-\[\#FFEDE1\],
-  .bg-\[\#FFF4ED\] {
-    background-color: rgba(91, 16, 255, 0.12) !important;
-    border-color: rgba(157, 123, 255, 0.25) !important;
-  }
-
-  /* Blog article prose typography in dark mode */
-  .prose-custom {
-    color: #D1D5DB !important;
-  }
-  .prose-custom h1,
-  .prose-custom h2,
-  .prose-custom h3,
-  .prose-custom h4 {
-    color: #F9FAFB !important;
-  }
-  .prose-custom p,
-  .prose-custom ul,
-  .prose-custom ol,
-  .prose-custom li {
-    color: #D1D5DB !important;
-  }
-  .prose-custom strong {
-    color: #FFFFFF !important;
-  }
-  .prose-custom a {
-    color: #9D7BFF !important;
-  }
-  .prose-custom blockquote {
-    color: #E5E7EB !important;
-    border-left-color: #5B10FF !important;
-  }
-
-  /* ==========================================================
-     AUTHENTIC CERTIFICATE PROTECTION (PRESERVES DIPLOMA LOOK)
-     The physical diploma replica must NEVER turn dark paper
-     or white text on white parchment.
-     ========================================================== */
-  .authentic-certificate {
-    background: #111420 !important;
-    border-color: #222738 !important;
-  }
-
-  .certificate-frame {
-    background-color: #FCFBF8 !important;
-    border-color: #1C2033 !important;
-  }
-
-  .certificate-frame * {
-    text-shadow: none !important;
-  }
-
-  .certificate-frame h3,
-  .certificate-frame .certificate-title {
-    color: #1C2033 !important;
-  }
-
-  .certificate-frame .certificate-sub {
-    color: #D97706 !important;
-  }
-
-  .certificate-frame .text-brand-dark,
-  .certificate-frame .text-gray-900,
-  .certificate-frame .text-gray-800,
-  .certificate-frame .text-gray-700,
-  .certificate-frame strong,
-  .certificate-frame .certificate-signature,
-  .certificate-frame .certificate-signer-name {
-    color: #1C2033 !important;
-  }
-
-  .certificate-frame p,
-  .certificate-frame .text-gray-600 {
-    color: #4B5563 !important;
-  }
-
-  .certificate-frame .text-gray-500 {
-    color: #6B7280 !important;
-  }
-
-  .certificate-frame .text-brand-purple {
-    color: #5B10FF !important;
-  }
-
-  .certificate-frame .bg-brand-purple {
-    background-color: #5B10FF !important;
-  }
-
-  .certificate-frame .text-white {
-    color: #FFFFFF !important;
-  }
-
-  .certificate-seal {
-    mix-blend-mode: multiply !important;
-    opacity: 0.9 !important;
-  }
-
-  .certificate-seal * {
-    color: #2563EB !important;
-    border-color: #2563EB !important;
-  }
-
-  .certificate-quote-box {
-    background-color: #131622 !important;
-    border-color: #222738 !important;
-  }
-
-  .certificate-quote-box span {
-    color: #9D7BFF !important;
-  }
-
-  .certificate-quote-box p {
-    color: #9CA3AF !important;
-  }
-
-  /* ==========================================================
-     NAVBAR, DROPDOWN & MOBILE MENU ADAPTATION
-     ========================================================== */
-  .navbar-logo-text {
-    color: #FFFFFF !important;
-  }
-
-  .site-navbar.bg-white\/98 {
-    background-color: rgba(10, 11, 16, 0.95) !important;
-    border-color: #1E2335 !important;
-  }
-
-  .navbar-toggle-btn {
-    background-color: #1A1E2E !important;
-    border: 1px solid #283048 !important;
-  }
-
-  .navbar-toggle-btn svg {
-    color: #FFFFFF !important;
-  }
-
-  /* Desktop Dropdown Menu */
-  .navbar-desktop-dropdown {
-    background-color: #131622 !important;
-    border-color: #222738 !important;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 0 1px #222738 !important;
-  }
-
-  .navbar-desktop-dropdown a:hover {
-    background-color: #1A1F30 !important;
-  }
-
-  .navbar-desktop-dropdown .w-10.h-10 {
-    background-color: #1A1F30 !important;
-    border-color: #283048 !important;
-    color: #9D7BFF !important;
-  }
-
-  .navbar-desktop-dropdown .text-brand-dark {
-    color: #FFFFFF !important;
-  }
-
-  .navbar-desktop-dropdown .text-gray-500 {
-    color: #9CA3AF !important;
-  }
-
-  /* Mobile Drawer */
-  .navbar-mobile-drawer {
-    background-color: rgba(13, 16, 25, 0.98) !important;
-    border-color: #1E2335 !important;
-  }
-
-  .navbar-mobile-drawer button,
-  .navbar-mobile-drawer a {
-    background-color: #161926 !important;
-    border-color: #222738 !important;
-  }
-
-  .navbar-mobile-drawer .w-9.h-9.rounded-\[10px\].bg-white,
-  .navbar-mobile-drawer .w-8.h-8.rounded-lg.bg-gray-50 {
-    background-color: #1F2438 !important;
-    border-color: #2A324B !important;
-  }
-
-  .navbar-mobile-drawer .text-brand-dark {
-    color: #FFFFFF !important;
-  }
-
-  .navbar-mobile-drawer .text-gray-700 {
-    color: #E5E7EB !important;
-  }
-
-  .navbar-mobile-drawer .text-gray-400,
-  .navbar-mobile-drawer .text-gray-300 {
-    color: #9CA3AF !important;
-  }
-
-  /* Application Modal */
-  .modal-surface {
-    background: #131622 !important;
-    border-color: #252B3E !important;
-  }
-
-  .modal-surface .text-brand-dark {
-    color: #FFFFFF !important;
-  }
-
-  .modal-surface button.bg-white {
-    background-color: #1A1E2E !important;
-    border-color: #283048 !important;
-    color: #FFFFFF !important;
-  }
-
-  /* Pricing Blurred Reveal in Dark Mode */
-  #pricing .backdrop-blur-\[6px\].bg-white\/40 {
-    background-color: rgba(19, 22, 34, 0.8) !important;
-  }
-
-  /* Hero Student Avatar Border */
-  .border-white {
-    border-color: #131622 !important;
-  }
-
-  /* Footer */
-  footer {
-    background-color: #07080C !important;
-  }
+  background: linear-gradient(180deg, #D5EFEA 0%, #F1FAF8 100%);
 }

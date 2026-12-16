@@ -48,21 +48,18 @@ const Jnv2027Page = ({ onRequestInvite }) => {
   }, []);
 
   return (
-    <div className="min-h-[100dvh] bg-[#FDFBF7] font-sans allow-select">
+    <div className="min-h-[100dvh] bg-transparent font-sans allow-select">
       <Navbar onRequestInvite={onRequestInvite} />
 
       {/* Responsive Mobile Hero Section */}
-      <section className="pt-24 sm:pt-20 pb-8 sm:pb-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div className="hero-showcase-card bg-gradient-to-br from-[#F0F4F8] via-white to-[#E6EDF5] rounded-[24px] sm:rounded-[32px] border border-blue-100 shadow-sm p-5 sm:p-8 text-center relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-48 h-48 sm:w-64 sm:h-64 bg-blue-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-          <div className="absolute bottom-0 left-0 w-48 h-48 sm:w-64 sm:h-64 bg-indigo-500/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
-          
+      <section className="pt-28 pb-8 sm:pb-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div className="bg-gradient-to-br from-white via-[#F2FAF8] to-[#D5EFEA] rounded-[24px] sm:rounded-[32px] border border-[#B4E0D8] shadow-[0_14px_40px_rgba(29,30,28,0.06)] p-6 sm:p-10 text-center relative overflow-hidden">
           <div className="relative z-10 max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-blue-50 text-blue-700 font-bold text-xs sm:text-sm uppercase tracking-widest mb-4 border border-blue-200/50">
-              <Shield className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Official Guide 2027
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bubble-prompt font-black text-xs sm:text-sm uppercase tracking-widest mb-4">
+              <Shield className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#138F36]" /> Official Guide 2027
             </div>
-            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-brand-dark mb-3 sm:mb-4 leading-tight tracking-tight">
-              Jawahar Navodaya Vidyalaya <br className="hidden lg:block"/> Selection Test <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">(JNVST)</span> 2027
+            <h1 className="font-display text-2xl sm:text-4xl lg:text-5xl font-black text-[#1D1E1C] mb-3 sm:mb-4 leading-tight tracking-tight">
+              Jawahar Navodaya Vidyalaya <br className="hidden lg:block"/> Selection Test <span className="brand-shimmer-hero font-black">(JNVST)</span> 2027
             </h1>
             <p className="text-sm sm:text-base text-gray-600 mb-6 max-w-2xl mx-auto font-medium px-2">
               The complete research playbook for admission into 650+ JNVs across India. Prepare for Class VI & IX lateral entry with verified eligibility, syllabi, and strategies.

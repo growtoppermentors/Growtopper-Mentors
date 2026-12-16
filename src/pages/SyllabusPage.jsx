@@ -229,18 +229,18 @@ export default function SyllabusPage({ onRequestInvite }) {
   return (
     <>
 
-    <div className="min-h-[100dvh] bg-[#F8F9FE]">
+    <div className="min-h-[100dvh] bg-transparent">
 
       {/* Sticky nav */}
-      <div className="bg-white border-b border-gray-100 sticky top-0 z-50 shadow-sm">
+      <div className="bg-white/90 backdrop-blur-xl border-b border-[#1D1E1C]/8 sticky top-0 z-50 shadow-sm">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <a href="/" className="flex items-center gap-2 text-brand-dark font-black text-[17px]">
-            <div className="w-8 h-8 rounded-lg bg-brand-purple flex items-center justify-center text-white shadow-md shadow-brand-purple/30">
+          <a href="/" className="flex items-center gap-2 text-[#1D1E1C] font-display font-black text-[18px]">
+            <div className="w-8 h-8 rounded-xl bg-[#1CC84C] flex items-center justify-center text-white shadow-sm">
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             </div>
             growtopper
           </a>
-          <a href="/" className="flex items-center gap-1.5 text-gray-500 hover:text-brand-purple text-[14px] font-bold transition-colors">
+          <a href="/" className="flex items-center gap-1.5 text-[#4B504C] hover:text-[#138F36] text-[14px] font-bold transition-colors">
             <ArrowLeft className="w-4 h-4" /> Back to Home
           </a>
         </div>
@@ -250,24 +250,24 @@ export default function SyllabusPage({ onRequestInvite }) {
 
         {/* Header */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-purple/5 border border-brand-purple/10 text-brand-purple text-xs font-bold uppercase tracking-widest mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bubble-prompt text-xs font-black uppercase tracking-widest mb-4">
             30-Day Full Curriculum
           </div>
-          <h1 className="text-[34px] md:text-[50px] font-black text-brand-dark leading-[1.1] tracking-tight mb-4 text-balance">
-            The 6-Skill <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-purple to-purple-400">Growth Syllabus.</span>
+          <h1 className="font-display text-[34px] md:text-[50px] font-black text-[#1D1E1C] leading-[1.1] tracking-tight mb-4 text-balance">
+            The 6-Skill <span className="brand-shimmer-hero font-black">Growth Syllabus.</span>
           </h1>
-          <p className="text-gray-500 text-[15px] md:text-[17px] font-medium max-w-xl mx-auto text-balance">
+          <p className="text-[#5A5E5B] text-[15px] md:text-[17px] font-medium max-w-xl mx-auto text-balance">
             Quality over quantity. 2 focused sessions per skill per week. Final evaluation on Day 29–30.
           </p>
         </div>
 
         {/* Grade Toggle */}
         <div className="flex justify-center mb-10">
-          <div className="inline-flex bg-white border border-gray-200 rounded-2xl p-1.5 shadow-sm gap-1">
+          <div className="inline-flex bg-white border border-[#1D1E1C]/10 rounded-full p-1.5 shadow-sm gap-1">
             {[{ key: 'junior', label: 'Grade 6–8' }, { key: 'senior', label: 'Grade 9–12' }].map(t => (
               <button key={t.key} onClick={() => setActiveTab(t.key)}
-                className={`px-7 py-3 rounded-xl font-bold text-[14px] sm:text-[15px] transition-all duration-200 ${
-                  activeTab === t.key ? 'bg-brand-purple text-white shadow-md shadow-brand-purple/25' : 'text-gray-500 hover:text-brand-dark'
+                className={`px-7 py-3 rounded-full font-bold text-[14px] sm:text-[15px] transition-all duration-200 ${
+                  activeTab === t.key ? 'bg-[#242422] text-white shadow-md' : 'text-[#5A5E5B] hover:text-[#1D1E1C]'
                 }`}>
                 {t.label}
               </button>
@@ -410,10 +410,10 @@ export default function SyllabusPage({ onRequestInvite }) {
         </div>
 
         {/* ── FINAL EVALUATION ── */}
-        <div className="bg-white rounded-[28px] border border-brand-purple/15 overflow-hidden shadow-sm mb-10">
-          <div className="bg-gradient-to-r from-[#1a0533] via-[#2d1060] to-[#4E14F9] p-6 sm:p-8">
-            <h2 className="text-white font-black text-[20px] sm:text-[24px] mb-2">Final Growth Evaluation — Day 29 & 30</h2>
-            <p className="text-white/65 font-medium text-[14px] max-w-2xl">
+        <div className="bg-white rounded-[28px] border border-[#B4E0D8] overflow-hidden shadow-sm mb-10">
+          <div className="bg-gradient-to-r from-[#D5EFEA] via-[#E8ECFA] to-[#F7FAD4] border-b border-[#B4E0D8] p-6 sm:p-8">
+            <h2 className="font-display text-[#1D1E1C] font-black text-[22px] sm:text-[26px] mb-2">Final Growth Evaluation — Day 29 & 30</h2>
+            <p className="text-[#4B504C] font-medium text-[14px] max-w-2xl">
               Comprehensive assessment across all 6 skills. Top performers are rewarded, recognised, and offered continued growth.
             </p>
           </div>
@@ -490,15 +490,11 @@ export default function SyllabusPage({ onRequestInvite }) {
 
         {/* Bottom CTA */}
         <div className="text-center">
-          <div className="relative overflow-hidden bg-white border border-gray-200 rounded-[32px] px-8 md:px-16 py-12 shadow-sm">
-            {/* Subtle light background elements */}
-            <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-brand-purple/5 rounded-full blur-[80px] pointer-events-none translate-x-1/3 -translate-y-1/3"></div>
-            <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-blue-500/5 rounded-full blur-[60px] pointer-events-none -translate-x-1/3 translate-y-1/3"></div>
-
+          <div className="relative overflow-hidden bg-gradient-to-br from-white via-[#F2FAF8] to-[#D5EFEA] border border-[#B4E0D8] rounded-[32px] px-8 md:px-16 py-12 shadow-sm">
             <div className="relative z-10">
-              <p className="text-[26px] md:text-[32px] font-black text-brand-dark mb-2">Ready to begin?</p>
-              <p className="text-gray-500 font-medium mb-8 text-[15px] sm:text-[16px]">Limited seats per cohort. Invite-only.</p>
-              <button onClick={onRequestInvite} className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brand-purple text-white font-bold text-[15px] hover:opacity-90 transition-opacity shadow-[0_8px_20px_rgba(78,20,249,0.25)]">
+              <p className="font-display text-[26px] md:text-[32px] font-black text-[#1D1E1C] mb-2">Ready to begin?</p>
+              <p className="text-[#4B504C] font-medium mb-8 text-[15px] sm:text-[16px]">Limited seats per cohort. Invite-only.</p>
+              <button onClick={onRequestInvite} className="inline-flex items-center gap-2 px-8 py-4 rounded-full pill-btn-ink font-bold text-[15px] active:scale-95">
                 Request Invite Only Access →
               </button>
             </div>

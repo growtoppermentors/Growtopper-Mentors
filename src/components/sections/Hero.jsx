@@ -1,19 +1,16 @@
 import React, { useMemo } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Zap } from 'lucide-react';
 
 // Base: 500 students as of Sep 8 2026. Compounds at 0.2% per day exactly at 4:15 AM.
 function getDynamicStudentCount() {
   const BASE_COUNT = 500;
-  // 4:15 AM IST is 22:45 UTC. We use the ISO string with +05:30 timezone offset.
   const BASE_DATE = new Date('2026-09-08T04:15:00+05:30');
   const now = new Date();
   let daysPassed = Math.floor((now - BASE_DATE) / (1000 * 60 * 60 * 24));
   if (daysPassed < 0) daysPassed = 0;
-  // 0.2% compound daily: count = base × (1.002)^days
   return Math.floor(BASE_COUNT * Math.pow(1.002, daysPassed));
 }
 
-// Subtle smiling school student avatars — notionists style (natural, gentle expressions)
 const STUDENT_AVATARS = [
   'https://api.dicebear.com/9.x/notionists/svg?lips=&seed=Aanya&backgroundColor=b6e3f4',
   'https://api.dicebear.com/9.x/notionists/svg?lips=&seed=Rohan&backgroundColor=c0aede',
@@ -27,47 +24,49 @@ const STUDENT_AVATARS = [
 export default function Hero({ onRequestInvite }) {
   const studentCount = useMemo(() => getDynamicStudentCount(), []);
   return (
-    <section className="pt-20 lg:pt-24 pb-10 lg:pb-16 bg-[#F8F9FE] relative overflow-hidden flex flex-col justify-center items-center">
+    <section className="pt-28 lg:pt-32 pb-12 lg:pb-16 bg-transparent relative overflow-hidden flex flex-col justify-center items-center">
       
-      {/* Soft Center Radial Glow — gentle ambient purple */}
-      <div className="hidden md:block absolute top-[-10%] left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-brand-purple/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
-
       <div className="max-w-[1200px] mx-auto w-full px-4 sm:px-8 flex flex-col items-center relative z-10">
         
-        {/* Top Pill Badge */}
-        <div className="hero-pill-badge bg-white border border-gray-200 rounded-full px-5 py-2 flex items-center gap-2.5 shadow-[0_2px_10px_rgba(0,0,0,0.04)] mb-5 mt-2 lg:mt-0 select-none">
-          <div className="hero-pill-dot w-2 h-2 rounded-full bg-[#5B10FF] animate-pulse"></div>
-          <span className="hero-pill-text text-[11px] font-black tracking-[0.2em] uppercase text-[#5B10FF]">
-            Grades 6–12 • Invite Only
-          </span>
+        {/* Top Speech-Bubble Pill Badge */}
+        <div className="inline-flex items-center gap-2.5 mb-6 mt-2 lg:mt-0 select-none">
+          <div className="w-8 h-8 rounded-xl bg-[#1CC84C] flex items-center justify-center text-white shadow-[0_6px_16px_rgba(28,200,76,0.35)] rotate-[-4deg]">
+            <Zap className="w-4 h-4 fill-current" />
+          </div>
+          <div className="hero-pill-badge px-4 py-1.5 flex items-center gap-2">
+            <div className="hero-pill-dot w-2 h-2 rounded-full animate-pulse"></div>
+            <span className="hero-pill-text text-[11px] font-black tracking-[0.18em] uppercase">
+              Grades 6–12 • Invite Only
+            </span>
+          </div>
         </div>
 
         {/* Headline */}
-        <h1 className="text-center font-black text-[38px] md:text-[48px] lg:text-[56px] leading-[1.1] tracking-[-0.02em] text-[#111115] mb-5 max-w-[850px]">
+        <h1 className="font-display text-center font-black text-[38px] md:text-[48px] lg:text-[56px] leading-[1.1] tracking-[-0.02em] text-[#1D1E1C] mb-5 max-w-[850px]">
           30 Days. One Mentor.<br/>
           A Structured System for <span className="brand-shimmer-hero font-black">Student Growth.</span>
         </h1>
 
         {/* Subtitle */}
-        <p className="text-center text-[16px] md:text-[18px] text-[#4B5563] font-medium max-w-[750px] mb-8 leading-relaxed text-balance">
+        <p className="text-center text-[16px] md:text-[18px] text-[#4B504C] font-medium max-w-[750px] mb-8 leading-relaxed text-balance">
           We help students turn learning into consistent action through structured planning, daily accountability, and practical growth.
         </p>
 
-        {/* CTA Button */}
-        <div className="flex justify-center mb-12 lg:mb-16">
+        {/* CTA Button — Matte Charcoal Ink Pill */}
+        <div className="flex justify-center mb-12 lg:mb-14">
           <button 
             onClick={onRequestInvite}
-            className="px-10 py-4 lg:px-12 lg:py-5 rounded-full bg-brand-purple text-white font-bold text-[16px] lg:text-[17px] hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-[0_8px_20px_rgba(78,20,249,0.25)]"
+            className="px-10 py-4 lg:px-12 lg:py-4.5 rounded-full pill-btn-ink font-bold text-[16px] lg:text-[17px] flex items-center justify-center gap-2 active:scale-95"
           >
             Request Invite Only Access
             <ArrowRight className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Video Player — 10% narrower on desktop */}
-        <div className="w-full max-w-[765px] lg:max-w-[765px] mx-auto px-2 sm:px-0">
-          <div className="relative p-[2px] sm:p-[3px] rounded-[24px] sm:rounded-[32px] bg-[linear-gradient(110deg,#4E14F9,45%,#B28BFF,55%,#4E14F9)] bg-[length:200%_auto] animate-shimmer shadow-[0_20px_60px_rgba(78,20,249,0.2)]">
-            <div className="relative w-full aspect-video rounded-[22px] sm:rounded-[29px] overflow-hidden bg-black">
+        {/* Video Player Frame — Framed in Crisp Seafoam Mint & White */}
+        <div className="w-full max-w-[780px] mx-auto px-2 sm:px-0">
+          <div className="relative p-2 sm:p-3 rounded-[28px] sm:rounded-[36px] bg-white border border-[#B4E0D8] shadow-[0_20px_55px_rgba(29,30,28,0.08)]">
+            <div className="relative w-full aspect-video rounded-[20px] sm:rounded-[26px] overflow-hidden bg-black">
               <iframe 
                 className="absolute inset-0 w-full h-full"
                 src="https://www.youtube.com/embed/uTZyyhW5zk4?rel=0&modestbranding=1" 
@@ -82,54 +81,49 @@ export default function Hero({ onRequestInvite }) {
           </div>
         </div>
 
-        {/* Bottom Trust & Stats Bar */}
-        <div className="w-full max-w-[1000px] mx-auto mt-12 lg:mt-20">
-          <div className="p-[1px] rounded-[25px] sm:rounded-[33px] bg-gradient-to-r from-brand-purple/20 via-brand-purple/50 to-brand-purple/20 shadow-[0_8px_30px_rgba(78,20,249,0.06)]">
-            <div className="bg-white rounded-[24px] sm:rounded-[32px] px-6 py-5 lg:px-8 lg:py-6 flex flex-col lg:flex-row items-center justify-between gap-5 lg:gap-0">
+        {/* Bottom Trust & Squared Pastel Stats Bar */}
+        <div className="w-full max-w-[1000px] mx-auto mt-12 lg:mt-16">
+          <div className="bg-white/95 backdrop-blur-md border border-[#1D1E1C]/10 shadow-[0_12px_36px_rgba(29,30,28,0.05)] rounded-[28px] sm:rounded-[32px] px-5 py-5 lg:px-7 lg:py-6 flex flex-col lg:flex-row items-center justify-between gap-5 lg:gap-4">
 
-              {/* Stats row — all in one line on desktop, wraps on mobile */}
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 sm:gap-x-8 gap-y-4 flex-1">
-                {[
-                  { val: '30',  label: 'Days' },
-                  { val: '25',  label: 'Active' },
-                  { val: '6',   label: 'Skills' },
-                  { val: '1:1', label: 'Mentor' },
-                  { val: '1',   label: 'Parent Meet' },
-                ].map((s, i) => (
-                  <React.Fragment key={i}>
-                    {i > 0 && <div className="hidden sm:block w-px h-7 bg-gray-100 shrink-0" />}
-                    <div className="flex flex-col items-center shrink-0">
-                      <div className="text-[22px] sm:text-[26px] font-black text-brand-dark leading-none">{s.val}</div>
-                      <div className="text-[10px] sm:text-[11px] font-bold text-brand-purple uppercase tracking-widest mt-1.5">{s.label}</div>
-                    </div>
-                  </React.Fragment>
+            {/* 5 Squared Pastel Stat Tiles */}
+            <div className="grid grid-cols-3 sm:grid-cols-5 gap-2.5 sm:gap-3 flex-1 w-full">
+              {[
+                { val: '30',  label: 'Days', box: 'bento-mint' },
+                { val: '25',  label: 'Active', box: 'bento-lavender' },
+                { val: '6',   label: 'Skills', box: 'bento-sand' },
+                { val: '1:1', label: 'Mentor', box: 'bento-rose' },
+                { val: '1',   label: 'Parent Meet', box: 'bento-lemon' },
+              ].map((s, i) => (
+                <div key={i} className={`${s.box} border rounded-2xl px-3 py-3 flex flex-col items-center justify-center text-center shadow-sm`}>
+                  <div className="font-display text-[20px] sm:text-[24px] font-black text-[#1D1E1C] leading-none">{s.val}</div>
+                  <div className="text-[9.5px] sm:text-[10.5px] font-extrabold text-[#4B504C] uppercase tracking-wider mt-1">{s.label}</div>
+                </div>
+              ))}
+            </div>
+
+            {/* Divider */}
+            <div className="w-full h-px bg-[#1D1E1C]/10 lg:hidden" />
+            <div className="hidden lg:block w-px h-12 bg-[#1D1E1C]/10 mx-4 shrink-0" />
+
+            {/* Avatars + count */}
+            <div className="flex flex-row items-center gap-3 shrink-0 bg-[#F6FBFA] border border-[#B4E0D8] rounded-2xl px-4 py-2.5">
+              <div className="flex -space-x-3">
+                {STUDENT_AVATARS.map((src, i) => (
+                  <img
+                    key={i}
+                    src={src}
+                    className="w-8 sm:w-9 h-8 sm:h-9 rounded-full border-2 border-white shadow-sm bg-gray-100"
+                    style={{ zIndex: 20 - i }}
+                    alt="Student"
+                  />
                 ))}
               </div>
-
-              {/* Divider */}
-              <div className="w-full h-px bg-gray-100 lg:hidden" />
-              <div className="hidden lg:block w-px h-12 bg-gray-100 mx-6 shrink-0" />
-
-              {/* Avatars + count — pinned right on desktop */}
-              <div className="flex flex-row items-center gap-3 shrink-0">
-                <div className="flex -space-x-3">
-                  {STUDENT_AVATARS.map((src, i) => (
-                    <img
-                      key={i}
-                      src={src}
-                      className="w-9 sm:w-10 h-9 sm:h-10 rounded-full border-2 border-white shadow-sm bg-gray-100"
-                      style={{ zIndex: 20 - i }}
-                      alt="Student"
-                    />
-                  ))}
-                </div>
-                <p className="text-[13px] sm:text-[14px] font-medium text-gray-600 text-left leading-tight whitespace-nowrap">
-                  <strong className="text-brand-dark font-black block">{studentCount}+ students</strong>
-                  growing
-                </p>
-              </div>
-
+              <p className="text-[12.5px] sm:text-[13.5px] font-medium text-[#4B504C] text-left leading-tight whitespace-nowrap">
+                <strong className="font-display text-[#1D1E1C] font-black block">{studentCount}+ students</strong>
+                growing
+              </p>
             </div>
+
           </div>
         </div>
 
@@ -137,4 +131,3 @@ export default function Hero({ onRequestInvite }) {
     </section>
   );
 }
-
