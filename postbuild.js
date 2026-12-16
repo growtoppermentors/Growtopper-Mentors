@@ -42,6 +42,7 @@ const generateHtml = (meta) => {
   if (absoluteImage) {
     html = html.replace(/<meta\s+property="og:image"\s+content=".*?"\s*\/?>/gi, `<meta property="og:image" content="${absoluteImage}" />`);
   }
+  html = html.replace(/<meta\s+property="og:image:alt"\s+content=".*?"\s*\/?>/gi, `<meta property="og:image:alt" content="${meta.title.replace(/"/g, '&quot;')}" />`);
   html = html.replace(/<meta\s+property="og:url"\s+content=".*?"\s*\/?>/gi, `<meta property="og:url" content="https://growtopper.app${meta.urlPath}" />`);
   
   // Replace Twitter Tags

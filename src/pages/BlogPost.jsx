@@ -13,7 +13,10 @@ export default function BlogPost({ onRequestInvite }) {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [slug]);
+    if (blog) {
+      document.title = `${blog.title} | Growtopper Mentors`;
+    }
+  }, [slug, blog]);
 
   if (!blog) {
     return (
