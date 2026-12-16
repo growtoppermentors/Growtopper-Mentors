@@ -87,19 +87,19 @@ export default function Pillars() {
             <div className="grid grid-cols-2 gap-3 sm:gap-4 w-full lg:w-auto shrink-0 mt-2 lg:mt-0">
               <div className="bento-lavender border rounded-2xl sm:rounded-[24px] p-4 sm:p-6 shadow-sm">
                 <div className="font-display text-[24px] sm:text-[32px] font-black text-[#1D1E1C] mb-1 leading-none">300M+</div>
-                <div className="text-[11px] sm:text-[13px] text-[#4B504C] font-semibold leading-tight sm:leading-snug mt-1.5">Total students<br className="hidden sm:block"/>in India</div>
+                <div className="text-[11px] sm:text-[13px] text-[#4B504C] font-semibold leading-tight sm:leading-snug mt-1.5">Total students{' '}<br className="hidden sm:block"/>in India</div>
               </div>
               <div className="bento-rose border rounded-2xl sm:rounded-[24px] p-4 sm:p-6 shadow-sm">
                 <div className="font-display text-[24px] sm:text-[32px] font-black text-[#BE185D] mb-1 leading-none">&lt; 10%</div>
-                <div className="text-[11px] sm:text-[13px] text-[#4B504C] font-semibold leading-tight sm:leading-snug mt-1.5">Possess real-world<br className="hidden sm:block"/>21st-century skills</div>
+                <div className="text-[11px] sm:text-[13px] text-[#4B504C] font-semibold leading-tight sm:leading-snug mt-1.5">Possess real-world{' '}<br className="hidden sm:block"/>21st-century skills</div>
               </div>
               <div className="bento-mint border rounded-2xl sm:rounded-[24px] p-4 sm:p-6 shadow-sm">
                 <div className="font-display text-[24px] sm:text-[32px] font-black text-[#138F36] mb-1 leading-none">51.2%</div>
-                <div className="text-[11px] sm:text-[13px] text-[#4B504C] font-semibold leading-tight sm:leading-snug mt-1.5">Current graduate<br className="hidden sm:block"/>employability rate</div>
+                <div className="text-[11px] sm:text-[13px] text-[#4B504C] font-semibold leading-tight sm:leading-snug mt-1.5">Current graduate{' '}<br className="hidden sm:block"/>employability rate</div>
               </div>
               <div className="bg-white border border-[#E3D6AD] rounded-2xl sm:rounded-[24px] p-4 sm:p-6 shadow-sm">
                 <div className="font-display text-[24px] sm:text-[32px] font-black text-[#B45309] mb-1 leading-none">93%</div>
-                <div className="text-[11px] sm:text-[13px] text-[#4B504C] font-semibold leading-tight sm:leading-snug mt-1.5">Students aware of only<br className="hidden sm:block"/>7 conventional careers</div>
+                <div className="text-[11px] sm:text-[13px] text-[#4B504C] font-semibold leading-tight sm:leading-snug mt-1.5">Students aware of only{' '}<br className="hidden sm:block"/>7 conventional careers</div>
               </div>
             </div>
             

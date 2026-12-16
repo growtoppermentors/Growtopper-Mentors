@@ -108,7 +108,7 @@ export default function CohortSection({ onRequestInvite }) {
                     "Early bird pricing locked before public reveal.",
                   ].map((text, i) => (
                     <li key={i} className="flex items-start gap-3">
-                      <div className="w-5.5 h-5.5 rounded-full bento-mint border flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                      <div className="w-6 h-6 rounded-full bento-mint border flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                         <span className="text-[10px] text-[#138F36] font-black">{i + 1}</span>
                       </div>
                       <span className="text-[#4B504C] font-semibold text-[14px] leading-snug">{text}</span>

@@ -268,7 +268,7 @@ export default function Home({ openModal }) {
                 <div className="md:mt-3 md:text-center bg-white/80 backdrop-blur-sm rounded-xl px-2.5 py-1.5 border border-[#1D1E1C]/8 relative z-20 shadow-sm">
                   <div className="text-[9px] font-black text-[#138F36] uppercase tracking-widest mb-0.5">STEP 1</div>
                   <div className="text-[14px] md:text-[15px] font-bold text-[#1D1E1C] leading-tight mb-0.5">Get Clarity</div>
-                  <div className="text-[11px] font-medium text-[#5A5E5B] leading-snug">Know where<br className="hidden md:block"/>you stand</div>
+                  <div className="text-[11px] font-medium text-[#5A5E5B] leading-snug">Know where{' '}<br className="hidden md:block"/>you stand</div>
                 </div>
               </div>
 
@@ -340,7 +340,7 @@ export default function Home({ openModal }) {
                 <div className="md:mt-3 md:text-center bg-white/80 backdrop-blur-sm rounded-xl px-2.5 py-1.5 border border-[#1D1E1C]/8 relative z-20 shadow-sm">
                   <div className="text-[9px] font-black text-[#138F36] uppercase tracking-widest mb-0.5">STEP 2</div>
                   <div className="text-[14px] md:text-[15px] font-bold text-[#1D1E1C] leading-tight mb-0.5">Take Action</div>
-                  <div className="text-[11px] font-medium text-[#5A5E5B] leading-snug">Turn insights<br className="hidden md:block"/>into progress</div>
+                  <div className="text-[11px] font-medium text-[#5A5E5B] leading-snug">Turn insights{' '}<br className="hidden md:block"/>into progress</div>
                 </div>
               </div>
 
@@ -408,7 +408,7 @@ export default function Home({ openModal }) {
                 <div className="md:mt-3 md:text-center bg-white/80 backdrop-blur-sm rounded-xl px-2.5 py-1.5 border border-[#1D1E1C]/8 relative z-20 shadow-sm">
                   <div className="text-[9px] font-black text-[#138F36] uppercase tracking-widest mb-0.5">STEP 3</div>
                   <div className="text-[14px] md:text-[15px] font-bold text-[#1D1E1C] leading-tight mb-0.5">Stay Ahead</div>
-                  <div className="text-[11px] font-medium text-[#5A5E5B] leading-snug">Continuous <br className="hidden md:block"/>growth</div>
+                  <div className="text-[11px] font-medium text-[#5A5E5B] leading-snug">Continuous{' '}<br className="hidden md:block"/>growth</div>
                 </div>
               </div>
 

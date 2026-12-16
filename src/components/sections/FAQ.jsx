@@ -52,7 +52,7 @@ export default function FAQ() {
             <button
               key={cat}
               onClick={() => { setActiveCategory(cat); setOpenIdx(null); }}
-              className={`px-4.5 py-2 rounded-full text-[13px] font-bold transition-all border ${
+              className={`px-5 py-2 rounded-full text-[13px] font-bold transition-all border ${
                 activeCategory === cat
                   ? 'bg-[#242422] text-white border-[#242422] shadow-sm'
                   : 'bg-white text-[#4B504C] border-[#1D1E1C]/12 hover:bg-[#D5EFEA]'

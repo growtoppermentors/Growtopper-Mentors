@@ -88,7 +88,7 @@ export default function PricingPage({ onRequestInvite }) {
                   </div>
                   <button 
                     onClick={() => window.open('https://pages.razorpay.com/setupcall', '_blank')} 
-                    className="pill-btn-ink px-5 py-3.5 rounded-full font-bold text-[13px] flex-1 max-w-[175px] flex items-center justify-center gap-1.5 active:scale-95"
+                    className="pill-btn-ink px-5 sm:px-6 py-3.5 rounded-full font-bold text-[13px] whitespace-nowrap shrink-0 flex items-center justify-center gap-1.5 active:scale-95"
                   >
                     Book for ₹1 <ChevronRight className="w-4 h-4" />
                   </button>
@@ -165,55 +165,55 @@ export default function PricingPage({ onRequestInvite }) {
             </div>
             
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse min-w-[620px]">
+              <table className="w-full text-left border-collapse">
                 <thead>
                   <tr>
-                    <th className="w-[38%] p-5 md:p-6 font-black text-[11px] md:text-[12px] text-[#6C726E] uppercase tracking-widest border-b border-r border-[#1D1E1C]/8 align-bottom">
-                      Features & Curriculums
+                    <th className="w-[40%] sm:w-[38%] p-3 sm:p-5 md:p-6 font-black text-[9.5px] sm:text-[11px] md:text-[12px] text-[#6C726E] uppercase tracking-wider sm:tracking-widest border-b border-r border-[#1D1E1C]/8 align-bottom">
+                      Features
                     </th>
                     
                     {/* Elite Column Header (Soft Periwinkle) */}
-                    <th className="w-[31%] p-5 md:p-6 text-center border-b border-r border-[#1D1E1C]/8 bg-[#E8ECFA]/60 align-bottom">
+                    <th className="w-[30%] sm:w-[31%] p-3 sm:p-5 md:p-6 text-center border-b border-r border-[#1D1E1C]/8 bg-[#E8ECFA]/60 align-bottom">
                       <div className="flex flex-col items-center">
-                        <span className="text-[9px] font-black uppercase tracking-widest text-[#3B5BDB] mb-1.5">
-                          FOUNDATION TIER
+                        <span className="text-[7.5px] sm:text-[9px] font-black uppercase tracking-wider sm:tracking-widest text-[#3B5BDB] mb-1">
+                          FOUNDATION
                         </span>
-                        <div className="font-display text-[19px] md:text-[21px] font-black text-[#1D1E1C] mb-2.5">
+                        <div className="font-display text-[16px] sm:text-[19px] md:text-[21px] font-black text-[#1D1E1C] mb-2">
                           Elite
                         </div>
-                        <div className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#CCD4F3] text-[#4B504C] shadow-sm">
-                          <Lock className="w-3 h-3" />
-                          <span className="text-[10px] font-bold uppercase tracking-widest">Locked</span>
+                        <div className="inline-flex items-center justify-center gap-1 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white border border-[#CCD4F3] text-[#4B504C] shadow-sm">
+                          <Lock className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                          <span className="text-[8.5px] sm:text-[10px] font-bold uppercase tracking-wider">Locked</span>
                         </div>
                       </div>
                     </th>
 
                     {/* Pro Column Header (Seafoam Mint + Solid Vivid Yellow Differentiation Banner) */}
-                    <th className="w-[31%] p-0 text-center border-b border-[#B4E0D8] pro-column-highlight relative align-bottom">
+                    <th className="w-[30%] sm:w-[31%] p-0 text-center border-b border-[#B4E0D8] pro-column-highlight relative align-bottom">
                       {/* Top Radiant Solid Amber Banner */}
-                      <div className="absolute top-0 left-0 right-0 bg-[#FBBF24] text-[9.5px] font-black text-[#1D1E1C] uppercase tracking-widest py-1.5 shadow-sm">
-                        PRO PLAN • ALL-INCLUSIVE
+                      <div className="absolute top-0 left-0 right-0 bg-[#FBBF24] text-[7.5px] sm:text-[9.5px] font-black text-[#1D1E1C] uppercase tracking-wider sm:tracking-widest py-1 sm:py-1.5 shadow-sm whitespace-nowrap px-1">
+                        PRO • ALL-INCLUSIVE
                       </div>
-                      <div className="pt-9 pb-6 px-5 md:px-6 flex flex-col items-center">
-                        <span className="text-[9px] font-black uppercase tracking-widest text-[#138F36] mb-1.5">
-                          MOST COMPREHENSIVE
+                      <div className="pt-8 sm:pt-9 pb-3 sm:pb-6 px-2 sm:px-5 md:px-6 flex flex-col items-center">
+                        <span className="text-[7.5px] sm:text-[9px] font-black uppercase tracking-wider sm:tracking-widest text-[#138F36] mb-1">
+                          BEST VALUE
                         </span>
-                        <div className="font-display text-[19px] md:text-[21px] font-black text-[#1D1E1C] mb-2.5">
+                        <div className="font-display text-[16px] sm:text-[19px] md:text-[21px] font-black text-[#1D1E1C] mb-2">
                           Pro
                         </div>
-                        <div className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-[#F7FAD4] border border-[#C7EA56] text-[#1D1E1C] shadow-sm">
-                          <Lock className="w-3 h-3 text-[#138F36]" />
-                          <span className="text-[10px] font-bold uppercase tracking-widest">Locked</span>
+                        <div className="inline-flex items-center justify-center gap-1 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-[#F7FAD4] border border-[#C7EA56] text-[#1D1E1C] shadow-sm">
+                          <Lock className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#138F36]" />
+                          <span className="text-[8.5px] sm:text-[10px] font-bold uppercase tracking-wider">Locked</span>
                         </div>
                       </div>
                     </th>
                   </tr>
                 </thead>
-                <tbody className="text-[13px] font-semibold text-[#4B504C] divide-y divide-[#1D1E1C]/8">
+                <tbody className="text-[11.5px] sm:text-[13px] font-semibold text-[#4B504C] divide-y divide-[#1D1E1C]/8">
                   
                   {/* Category Divider 1 */}
                   <tr className="bg-[#F6FBFA]">
-                    <td colSpan={3} className="px-6 py-2.5 text-[10px] font-black uppercase tracking-wider text-[#5A5E5B]">
+                    <td colSpan={3} className="px-3.5 sm:px-6 py-2.5 text-[9.5px] sm:text-[10px] font-black uppercase tracking-wider text-[#5A5E5B]">
                       Core Mentorship Features
                     </td>
                   </tr>
@@ -224,13 +224,13 @@ export default function PricingPage({ onRequestInvite }) {
                     { name: 'Mental wellness tracking', elite: true, pro: true },
                   ].map((row, idx) => (
                     <tr key={idx}>
-                      <td className="p-4 md:px-6 border-r border-[#1D1E1C]/8 text-[#1D1E1C] font-bold">{row.name}</td>
-                      <td className="p-4 border-r border-[#1D1E1C]/8 text-center">
+                      <td className="p-3 sm:p-4 md:px-6 border-r border-[#1D1E1C]/8 text-[#1D1E1C] font-bold">{row.name}</td>
+                      <td className="p-3 sm:p-4 border-r border-[#1D1E1C]/8 text-center">
                         <div className="w-5 h-5 rounded-full bg-[#E8ECFA] border border-[#CCD4F3] flex items-center justify-center mx-auto text-[#3B5BDB]">
                           <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
                         </div>
                       </td>
-                      <td className="p-4 text-center pro-column-highlight border-l border-[#B4E0D8]">
+                      <td className="p-3 sm:p-4 text-center pro-column-highlight border-l border-[#B4E0D8]">
                         <div className="w-5 h-5 rounded-full bg-[#1CC84C] flex items-center justify-center mx-auto text-white shadow-sm">
                           <Check className="w-3 h-3" strokeWidth={3} />
                         </div>
@@ -239,9 +239,9 @@ export default function PricingPage({ onRequestInvite }) {
                   ))}
 
                   <tr>
-                    <td className="p-4 md:px-6 border-r border-[#1D1E1C]/8 text-[#1D1E1C] font-bold">Parent progress reports</td>
-                    <td className="p-4 border-r border-[#1D1E1C]/8 text-center text-[#4B504C] font-bold">Monthly</td>
-                    <td className="p-4 text-center text-[#138F36] font-black pro-column-highlight border-l border-[#B4E0D8]">Bi-weekly</td>
+                    <td className="p-3 sm:p-4 md:px-6 border-r border-[#1D1E1C]/8 text-[#1D1E1C] font-bold">Parent progress reports</td>
+                    <td className="p-3 sm:p-4 border-r border-[#1D1E1C]/8 text-center text-[#4B504C] font-bold">Monthly</td>
+                    <td className="p-3 sm:p-4 text-center text-[#138F36] font-black pro-column-highlight border-l border-[#B4E0D8]">Bi-weekly</td>
                   </tr>
 
                   {[
@@ -249,9 +249,9 @@ export default function PricingPage({ onRequestInvite }) {
                     "VIP 'Explore' Discounts",
                   ].map((name, idx) => (
                     <tr key={idx}>
-                      <td className="p-4 md:px-6 border-r border-[#1D1E1C]/8 text-[#1D1E1C] font-bold">{name}</td>
-                      <td className="p-4 border-r border-[#1D1E1C]/8 text-center text-gray-300 font-semibold">—</td>
-                      <td className="p-4 text-center pro-column-highlight border-l border-[#B4E0D8]">
+                      <td className="p-3 sm:p-4 md:px-6 border-r border-[#1D1E1C]/8 text-[#1D1E1C] font-bold">{name}</td>
+                      <td className="p-3 sm:p-4 border-r border-[#1D1E1C]/8 text-center text-gray-300 font-semibold">—</td>
+                      <td className="p-3 sm:p-4 text-center pro-column-highlight border-l border-[#B4E0D8]">
                         <div className="w-5 h-5 rounded-full bg-[#1CC84C] flex items-center justify-center mx-auto text-white shadow-sm">
                           <Check className="w-3 h-3" strokeWidth={3} />
                         </div>
@@ -261,8 +261,11 @@ export default function PricingPage({ onRequestInvite }) {
                   
                   {/* Category Divider 2 */}
                   <tr className="bg-[#F7FAD4]/70">
-                    <td colSpan={3} className="px-6 py-2.5 text-[10px] font-black uppercase tracking-wider text-[#138F36] flex items-center gap-1.5">
-                      <Zap className="w-3.5 h-3.5 fill-[#1CC84C] text-[#1CC84C]" /> The 6 Real-World Life Skills (Pro Exclusive)
+                    <td colSpan={3} className="px-3.5 sm:px-6 py-2.5 text-[9.5px] sm:text-[10px] font-black uppercase tracking-wider text-[#138F36]">
+                      <div className="flex items-center gap-1.5">
+                        <Zap className="w-3.5 h-3.5 fill-[#1CC84C] text-[#1CC84C] shrink-0" />
+                        <span>The 6 Real-World Life Skills (Pro Exclusive)</span>
+                      </div>
                     </td>
                   </tr>
 
@@ -275,9 +278,9 @@ export default function PricingPage({ onRequestInvite }) {
                     'Entrepreneurship & Leadership',
                   ].map((skillName, idx) => (
                     <tr key={idx}>
-                      <td className="p-4 md:px-6 border-r border-[#1D1E1C]/8 text-[#1D1E1C] font-bold">{skillName}</td>
-                      <td className="p-4 border-r border-[#1D1E1C]/8 text-center text-gray-300 font-semibold">—</td>
-                      <td className="p-4 text-center pro-column-highlight border-l border-[#B4E0D8]">
+                      <td className="p-3 sm:p-4 md:px-6 border-r border-[#1D1E1C]/8 text-[#1D1E1C] font-bold">{skillName}</td>
+                      <td className="p-3 sm:p-4 border-r border-[#1D1E1C]/8 text-center text-gray-300 font-semibold">—</td>
+                      <td className="p-3 sm:p-4 text-center pro-column-highlight border-l border-[#B4E0D8]">
                         <div className="w-5 h-5 rounded-full bg-[#1CC84C] flex items-center justify-center mx-auto text-white shadow-sm">
                           <Check className="w-3 h-3" strokeWidth={3} />
                         </div>
@@ -288,15 +291,15 @@ export default function PricingPage({ onRequestInvite }) {
                 </tbody>
                 <tfoot>
                   <tr className="border-t border-[#1D1E1C]/8">
-                    <td className="p-4 md:px-6 border-r border-[#1D1E1C]/8 text-[11px] font-bold text-[#6C726E]">Monthly Enrollment</td>
-                    <td className="p-5 border-r border-[#1D1E1C]/8 text-center">
-                      <button disabled className="bg-[#E8ECFA]/60 text-[#5A5E5B] px-6 py-2.5 rounded-full font-bold text-[12px] border border-[#CCD4F3] cursor-not-allowed w-full flex justify-center items-center gap-2 shadow-sm">
-                        <Lock className="w-3.5 h-3.5" /> Unlocks Post-Challenge
+                    <td className="p-3 sm:p-4 md:px-6 border-r border-[#1D1E1C]/8 text-[10px] sm:text-[11px] font-bold text-[#6C726E]">Enrollment</td>
+                    <td className="p-2.5 sm:p-5 border-r border-[#1D1E1C]/8 text-center">
+                      <button disabled className="bg-[#E8ECFA]/60 text-[#5A5E5B] px-2 sm:px-5 py-2 sm:py-2.5 rounded-full font-bold text-[10px] sm:text-[12px] border border-[#CCD4F3] cursor-not-allowed w-full flex justify-center items-center gap-1.5 shadow-sm">
+                        <Lock className="w-3 h-3 shrink-0" /> <span className="hidden sm:inline">Unlocks Post-Challenge</span><span className="sm:hidden">Unlocks Soon</span>
                       </button>
                     </td>
-                    <td className="p-5 text-center pro-column-highlight border-l border-[#B4E0D8]">
-                      <button disabled className="bg-[#F7FAD4] text-[#1D1E1C] px-6 py-2.5 rounded-full font-bold text-[12px] border border-[#C7EA56] cursor-not-allowed w-full flex justify-center items-center gap-2 shadow-sm">
-                        <Lock className="w-3.5 h-3.5 text-[#138F36]" /> Unlocks Post-Challenge
+                    <td className="p-2.5 sm:p-5 text-center pro-column-highlight border-l border-[#B4E0D8]">
+                      <button disabled className="bg-[#F7FAD4] text-[#1D1E1C] px-2 sm:px-5 py-2 sm:py-2.5 rounded-full font-bold text-[10px] sm:text-[12px] border border-[#C7EA56] cursor-not-allowed w-full flex justify-center items-center gap-1.5 shadow-sm">
+                        <Lock className="w-3 h-3 text-[#138F36] shrink-0" /> <span className="hidden sm:inline">Unlocks Post-Challenge</span><span className="sm:hidden">Unlocks Soon</span>
                       </button>
                     </td>
                   </tr>
