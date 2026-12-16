@@ -13,9 +13,34 @@ export default function BlogPost({ onRequestInvite }) {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (blog) {
-      document.title = `${blog.title} | Growtopper Mentors`;
-    }
+    if (!blog) return;
+
+    const fullTitle = `${blog.title} | Growtopper Mentors`;
+    document.title = fullTitle;
+
+    const origin = 'https://www.growtopper.app';
+    const canonicalUrl = `${origin}/blog/${blog.slug}`;
+    const imgUrl = blog.image.startsWith('http') ? blog.image : `${origin}${blog.image}`;
+
+    const setMeta = (attr, key, val) => {
+      const el = document.querySelector(`meta[${attr}="${key}"]`);
+      if (el) el.setAttribute('content', val);
+    };
+
+    setMeta('name', 'description', blog.excerpt);
+    setMeta('property', 'og:type', 'article');
+    setMeta('property', 'og:title', fullTitle);
+    setMeta('property', 'og:description', blog.excerpt);
+    setMeta('property', 'og:url', canonicalUrl);
+    setMeta('property', 'og:image', imgUrl);
+    setMeta('property', 'og:image:secure_url', imgUrl);
+    setMeta('property', 'og:image:alt', fullTitle);
+    setMeta('name', 'twitter:title', fullTitle);
+    setMeta('name', 'twitter:description', blog.excerpt);
+    setMeta('name', 'twitter:image', imgUrl);
+
+    const canon = document.querySelector('link[rel="canonical"]');
+    if (canon) canon.setAttribute('href', canonicalUrl);
   }, [slug, blog]);
 
   if (!blog) {

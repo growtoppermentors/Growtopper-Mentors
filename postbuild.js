@@ -23,14 +23,19 @@ if (!fs.existsSync(indexPath)) {
 
 const baseHtml = fs.readFileSync(indexPath, 'utf-8');
 
+const SITE_ORIGIN = 'https://www.growtopper.app';
+
 const generateHtml = (meta) => {
   let html = baseHtml;
   
-  // Ensure absolute image URL for OG Tags
+  // Ensure absolute image URL on canonical www origin (zero 308 redirects for social crawlers)
   let absoluteImage = meta.image;
   if (absoluteImage && absoluteImage.startsWith('/')) {
-    absoluteImage = `https://growtopper.app${absoluteImage}`;
+    absoluteImage = `${SITE_ORIGIN}${absoluteImage}`;
+  } else if (absoluteImage && absoluteImage.startsWith('https://www.growtopper.app/')) {
+    absoluteImage = absoluteImage.replace('https://www.growtopper.app/', `${SITE_ORIGIN}/`);
   }
+  const ogType = meta.type || 'website';
 
   // Replace Title
   html = html.replace(/<title>.*?<\/title>/gi, `<title>${meta.title}</title>`);
@@ -39,11 +44,19 @@ const generateHtml = (meta) => {
   // Replace OG Tags (using regex to catch existing meta tags)
   html = html.replace(/<meta\s+property="og:title"\s+content=".*?"\s*\/?>/gi, `<meta property="og:title" content="${meta.title.replace(/"/g, '&quot;')}" />`);
   html = html.replace(/<meta\s+property="og:description"\s+content=".*?"\s*\/?>/gi, `<meta property="og:description" content="${meta.description.replace(/"/g, '&quot;')}" />`);
+  // Replace OG Tags
+  html = html.replace(/<meta\s+property="og:type"\s+content=".*?"\s*\/?>/gi, `<meta property="og:type" content="${ogType}" />`);
+  html = html.replace(/<meta\s+property="og:title"\s+content=".*?"\s*\/?>/gi, `<meta property="og:title" content="${meta.title.replace(/"/g, '&quot;')}" />`);
+  html = html.replace(/<meta\s+property="og:description"\s+content=".*?"\s*\/?>/gi, `<meta property="og:description" content="${meta.description.replace(/"/g, '&quot;')}" />`);
   if (absoluteImage) {
-    html = html.replace(/<meta\s+property="og:image"\s+content=".*?"\s*\/?>/gi, `<meta property="og:image" content="${absoluteImage}" />`);
+    const safeImg = absoluteImage.replace(/"/g, '&quot;');
+    const imgType = absoluteImage.includes('.jpg') || absoluteImage.includes('.jpeg') ? 'image/jpeg' : 'image/png';
+    html = html.replace(/<meta\s+property="og:image"\s+content=".*?"\s*\/?>/gi, `<meta property="og:image" content="${safeImg}" />`);
+    html = html.replace(/<meta\s+property="og:image:secure_url"\s+content=".*?"\s*\/?>/gi, `<meta property="og:image:secure_url" content="${safeImg}" />`);
+    html = html.replace(/<meta\s+property="og:image:type"\s+content=".*?"\s*\/?>/gi, `<meta property="og:image:type" content="${imgType}" />`);
   }
   html = html.replace(/<meta\s+property="og:image:alt"\s+content=".*?"\s*\/?>/gi, `<meta property="og:image:alt" content="${meta.title.replace(/"/g, '&quot;')}" />`);
-  html = html.replace(/<meta\s+property="og:url"\s+content=".*?"\s*\/?>/gi, `<meta property="og:url" content="https://growtopper.app${meta.urlPath}" />`);
+  html = html.replace(/<meta\s+property="og:url"\s+content=".*?"\s*\/?>/gi, `<meta property="og:url" content="${SITE_ORIGIN}${meta.urlPath}" />`);
   
   // Replace Twitter Tags
   html = html.replace(/<meta\s+name="twitter:title"\s+content=".*?"\s*\/?>/gi, `<meta name="twitter:title" content="${meta.title.replace(/"/g, '&quot;')}" />`);
@@ -53,7 +66,7 @@ const generateHtml = (meta) => {
   }
 
   // Replace Canonical
-  html = html.replace(/<link\s+rel="canonical"\s+href=".*?"\s*\/?>/gi, `<link rel="canonical" href="https://growtopper.app${meta.urlPath}" />`);
+  html = html.replace(/<link\s+rel="canonical"\s+href=".*?"\s*\/?>/gi, `<link rel="canonical" href="${SITE_ORIGIN}${meta.urlPath}" />`);
 
   return html;
 };
@@ -65,83 +78,83 @@ const mainPages = [
     title: '30 Days Growth Challenge | Growtopper Mentors',
     description: 'Master Math, Science, AI, and Business in just 30 days. Join the #1 mentor-led student growth program in India.',
     urlPath: '/30-days-growth-challenge',
-    image: 'https://growtopper.app/og-30-days.png'
+    image: 'https://www.growtopper.app/og-30-days.png'
   },
   {
     path: '/1-1-clarity-session-call',
     title: '1-1 Clarity Session Call | Growtopper Mentors',
     description: 'Book a 1-on-1 Clarity Session with an expert mentor. Get an AI-driven SWOT analysis and a personalized growth roadmap for your child.',
     urlPath: '/1-1-clarity-session-call',
-    image: 'https://growtopper.app/og-clarity-session.png'
+    image: 'https://www.growtopper.app/og-clarity-session.png'
   },
   {
     path: '/pricing',
     title: 'Pricing & Plans | Growtopper Mentors',
     description: 'View pricing for our Clarity Session, 30-Day Growth Challenge, and Elite/Pro Long-Term Mentorship plans.',
     urlPath: '/pricing',
-    image: 'https://growtopper.app/og-pricing.png'
+    image: 'https://www.growtopper.app/og-pricing.png'
   },
   {
     path: '/syllabus',
     title: 'Curriculum & Syllabus | Growtopper Mentors',
     description: 'Explore the full 30-day curriculum covering Mathematics, Science, Technology, Financial Literacy, and Communication skills.',
     urlPath: '/syllabus',
-    image: 'https://growtopper.app/og-syllabus.png'
+    image: 'https://www.growtopper.app/og-syllabus.png'
   },
   {
     path: '/blog',
     title: 'Blog & Resources | Growtopper Mentors',
     description: 'Insights, tips, and strategies for students and parents on education, career building, and holistic growth.',
     urlPath: '/blog',
-    image: 'https://growtopper.app/og-blog.png'
+    image: 'https://www.growtopper.app/og-blog.png'
   },
   {
     path: '/oav2027',
     title: 'OAV Admission 2027: Complete Guide | Growtopper',
     description: 'Everything you need to know about the Odisha Adarsha Vidyalaya Entrance Test (OAVET) 2027. Official guidelines, dates, and eligibility.',
     urlPath: '/oav2027',
-    image: 'https://growtopper.app/images/oav2027-preview.jpg'
+    image: 'https://www.growtopper.app/images/oav2027-preview.jpg'
   },
   {
     path: '/jnv2027',
     title: 'JNV Admission 2027: Class 9 & 11 Guide | Growtopper',
     description: 'Everything you need to know about Jawahar Navodaya Vidyalaya lateral entry for Class IX & XI 2027. Official guidelines, dates, and eligibility.',
     urlPath: '/jnv2027',
-    image: 'https://growtopper.app/images/jnv2027-preview.jpg'
+    image: 'https://www.growtopper.app/images/jnv2027-preview.jpg'
   },
   {
     path: '/exams-scholarships',
     title: 'Top Exams & Scholarships 2027 | Growtopper',
     description: 'Discover and track the best school-level entrance exams (OAV, JNV, Sainik School) and government scholarships (NMMS, PMST, NTSE).',
     urlPath: '/exams-scholarships',
-    image: 'https://growtopper.app/images/exams-preview.jpg'
+    image: 'https://www.growtopper.app/images/exams-preview.jpg'
   },
   {
     path: '/aissee2027',
     title: 'Sainik School Entrance Exam (AISSEE) 2027 Guide | Growtopper',
     description: 'Complete research playbook for All India Sainik School Entrance Exam (AISSEE) 2027. Get eligibility, exam pattern, dates, and syllabus for Class 6 & 9.',
     urlPath: '/aissee2027',
-    image: 'https://growtopper.app/images/aissee2027-preview.jpg'},
+    image: 'https://www.growtopper.app/images/aissee2027-preview.jpg'},
     {
       path: '/shreshta2027',
       title: 'SHRESHTA (NETS) 2027 Entrance Exam Guide | Growtopper',
       description: 'Complete syllabus, dates, and eligibility for the SHRESHTA National Entrance Test (NETS) 2027 for SC students.',
       urlPath: '/shreshta2027',
-      image: 'https://growtopper.app/images/exams-preview.jpg'
+      image: 'https://www.growtopper.app/images/exams-preview.jpg'
     },
     {
       path: '/privacy-policy',
       title: 'Privacy Policy | Growtopper Mentors',
       description: 'Read the privacy policy and data protection guidelines for Growtopper Mentors.',
       urlPath: '/privacy-policy',
-      image: 'https://growtopper.app/og-home.png'
+      image: 'https://www.growtopper.app/og-home.png'
     },
     {
       path: '/terms-of-service',
       title: 'Terms of Service | Growtopper Mentors',
       description: 'Read the terms of service and usage guidelines for Growtopper Mentors.',
       urlPath: '/terms-of-service',
-      image: 'https://growtopper.app/og-home.png'
+      image: 'https://www.growtopper.app/og-home.png'
     }
   ];
 
@@ -169,6 +182,7 @@ blogs.forEach(blog => {
   }
   
   const meta = {
+    type: 'article',
     title: `${blog.title} | Growtopper Mentors`,
     description: blog.excerpt,
     image: blog.image,
@@ -193,7 +207,7 @@ dynamicGuides.forEach(guide => {
   const meta = {
     title: `${guide.title} 2027 Guide | Growtopper`,
     description: guide.tagline || `${guide.title} eligibility, 2026-2027 dates, syllabus/benefits, and step-by-step application guide.`,
-    image: 'https://growtopper.app/images/exams-preview.jpg',
+    image: 'https://www.growtopper.app/images/exams-preview.jpg',
     urlPath: guide.link
   };
   fs.writeFileSync(path.resolve(specificDir, 'index.html'), generateHtml(meta));
@@ -220,7 +234,7 @@ if (sitemapContent) {
     const lastmod = blog.date ? new Date(blog.date).toISOString().split('T')[0] : today;
     blogUrls += `
   <url>
-    <loc>https://growtopper.app/blog/${blog.slug}</loc>
+    <loc>https://www.growtopper.app/blog/${blog.slug}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -229,7 +243,7 @@ if (sitemapContent) {
   dynamicGuides.forEach(guide => {
     blogUrls += `
   <url>
-    <loc>https://growtopper.app${guide.link}</loc>
+    <loc>https://www.growtopper.app${guide.link}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
