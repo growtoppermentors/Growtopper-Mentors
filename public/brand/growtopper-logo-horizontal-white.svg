@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="800" viewBox="0 0 2400 800">
+  <rect width="2400" height="800" fill="#FFFFFF"/>
+  
+  <g transform="translate(260, 240)">
+    <rect width="320" height="320" rx="86" fill="#1CC84C"/>
+    <path d="M0 86C0 39 39 0 86 0h148c47 0 86 39 86 86v45c0-38-320-38-320 0V86z" fill="#ffffff" fill-opacity="0.18"/>
+    <g transform="translate(60.79999999999998, 60.79999999999998) scale(8.266666666666667)">
+      <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="#FFFFFF"/>
+    </g>
+  </g>
+  <text x="660" y="485" font-family="Segoe UI, Arial, sans-serif" font-size="250" font-weight="900" fill="#1D1E1C" letter-spacing="-7">growtopper</text>
+</svg>
