@@ -233,8 +233,13 @@ export default function BlogPost({ onRequestInvite }) {
               .prose-custom h2 { font-size: 1.5rem; }
               .prose-custom h3 { font-size: 1.25rem; }
               .prose-custom blockquote { font-size: 1.05rem; padding: 0.9rem 1rem; }
-              .prose-custom table { font-size: 0.76rem; table-layout: fixed; width: 100%; }
-              .prose-custom th, .prose-custom td { padding: 0.45rem 0.4rem; word-break: break-word; }
+              .prose-custom table { font-size: 0.76rem; table-layout: auto; width: 100%; }
+              .prose-custom th, .prose-custom td {
+                padding: 0.45rem 0.4rem !important;
+                white-space: normal !important;
+                overflow-wrap: break-word !important;
+                word-break: normal !important;
+              }
             }
           `}} />
 
