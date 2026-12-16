@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Menu, X, ArrowRight, ChevronRight, ChevronDown, Zap, Coins, BookOpen, Flame, GraduationCap } from 'lucide-react';
+import { Menu, X, ArrowRight, ChevronRight, ChevronDown, Zap, Coins, BookOpen, Flame, GraduationCap, Bot } from 'lucide-react';
 
 export default function Navbar({ onRequestInvite }) {
   const [scrolled, setScrolled] = useState(false);
@@ -41,6 +41,7 @@ export default function Navbar({ onRequestInvite }) {
       name: 'Explore',
       isDropdown: true,
       children: [
+        { name: '1-1 AI Mentor', href: '/aimentor', Icon: Bot, desc: 'Live voice lessons & whiteboard' },
         { name: 'Blog & Resources', href: '/blog', Icon: BookOpen, desc: 'Insights for students & parents' },
         { name: 'Exams & Scholarships', href: '/exams-scholarships', Icon: GraduationCap, desc: 'Track OAV, JNV & more' },
       ]
@@ -68,6 +69,9 @@ export default function Navbar({ onRequestInvite }) {
         break;
       case '/exams-scholarships':
         import('../../pages/ExamsScholarshipsPage');
+        break;
+      case '/aimentor':
+        import('../../pages/AiMentorPage');
         break;
       default:
         break;
@@ -108,15 +112,22 @@ export default function Navbar({ onRequestInvite }) {
                 </button>
                 {/* Dropdown Panel */}
                 <div className="navbar-desktop-dropdown absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[320px] bg-white/98 backdrop-blur-xl rounded-2xl shadow-[0_18px_40px_rgba(29,30,28,0.1)] border border-[#1D1E1C]/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top translate-y-2 group-hover:translate-y-0 p-2.5 flex flex-col gap-1.5">
-                  {link.children.map((child, ci) => (
+                  {link.children.map((child, ci) => {
+                    const styles = [
+                      { row: 'hover:bg-[#D5EFEA] hover:border-[#B4E0D8]', icon: 'bg-[#D5EFEA] border-[#B4E0D8] text-[#127A30]' },
+                      { row: 'hover:bg-[#E8ECFA] hover:border-[#CCD4F3]', icon: 'bg-[#E8ECFA] border-[#CCD4F3] text-[#3B5BDB]' },
+                      { row: 'hover:bg-[#F2EAD0] hover:border-[#E3D6AD]', icon: 'bg-[#F2EAD0] border-[#E3D6AD] text-[#9A5B13]' }
+                    ];
+                    const st = styles[ci % styles.length];
+                    return (
                     <Link
                       key={child.name}
                       to={child.href}
                       onMouseEnter={() => prefetchTarget(child.href)}
                       onTouchStart={() => prefetchTarget(child.href)}
-                      className={`flex items-start gap-3 p-3 rounded-xl transition-all group/item border border-transparent ${ci === 0 ? 'hover:bg-[#E8ECFA] hover:border-[#CCD4F3]' : 'hover:bg-[#D5EFEA] hover:border-[#B4E0D8]'}`}
+                      className={`flex items-start gap-3 p-3 rounded-xl transition-all group/item border border-transparent ${st.row}`}
                     >
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border transition-colors ${ci === 0 ? 'bg-[#E8ECFA] border-[#CCD4F3] text-[#1D1E1C]' : 'bg-[#D5EFEA] border-[#B4E0D8] text-[#127A30]'}`}>
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border transition-colors ${st.icon}`}>
                         <child.Icon className="w-4.5 h-4.5" />
                       </div>
                       <div>
@@ -124,7 +135,8 @@ export default function Navbar({ onRequestInvite }) {
                         <div className="text-[12px] font-medium text-[#5A5E5B] mt-0.5">{child.desc}</div>
                       </div>
                     </Link>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             ) : (

@@ -86,6 +86,7 @@ export default function Footer({ onRequestInvite }) {
               <h2 className="font-display font-black text-[#1D1E1C] text-[13px] uppercase tracking-widest mb-5">Explore</h2>
               <ul className="grid grid-cols-2 gap-x-5 gap-y-3 max-w-[280px] text-center sm:text-left">
                 {[
+                  { label: '1-1 AI Mentor', href: '/aimentor' },
                   { label: '30 Days Growth Challenge', href: '/30-days-growth-challenge' },
                   { label: '1-1 Clarity Session Call',  href: '/1-1-clarity-session-call' },
                   { label: 'Pricing',          href: '/pricing' },

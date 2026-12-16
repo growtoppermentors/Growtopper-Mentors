@@ -74,6 +74,13 @@ const generateHtml = (meta) => {
 // --- 1. GENERATE STATIC PAGES FOR MAIN ROUTES ---
 const mainPages = [
   {
+    path: '/aimentor',
+    title: '1-1 AI Mentor | Voice Lessons, Live Whiteboard & Practice Tests | Growtopper',
+    description: 'Meet Growtopper AI Mentors for Class 1–12 (CBSE, ICSE, NCERT). 12 subject & life-skill mentors with live voice calls, step-by-step whiteboard, and mock tests.',
+    urlPath: '/aimentor',
+    image: 'https://www.growtopper.app/og-home.png'
+  },
+  {
     path: '/30-days-growth-challenge',
     title: '30 Days Growth Challenge | Growtopper Mentors',
     description: 'Master Math, Science, AI, and Business in just 30 days. Join the #1 mentor-led student growth program in India.',

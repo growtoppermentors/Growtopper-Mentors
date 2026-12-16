@@ -544,32 +544,32 @@ export default function Home({ openModal }) {
         </div>
 
         {/* Featured Student Transformation Bento Showcase (Replaces legacy AI purple graphic) */}
-        <div className="bg-white rounded-[32px] border border-[#1D1E1C]/10 shadow-[0_14px_40px_rgba(29,30,28,0.05)] p-4 md:p-6 mb-16 flex flex-col md:flex-row gap-6 md:gap-10 hover:shadow-[0_16px_45px_rgba(28,200,76,0.1)] transition-all">
-          <div className="w-full md:w-1/2 rounded-[24px] bg-gradient-to-br from-[#F4FCFA] via-[#FFFFFF] to-[#EEFAF7] border border-[#CBECE3] p-5 md:p-6 flex flex-col justify-between relative overflow-hidden">
-            {/* Top Student Header Row */}
-            <div className="flex items-center justify-between gap-3 relative z-10">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#ECFDF5] border border-[#8AE3B2] overflow-hidden flex items-center justify-center shadow-sm shrink-0">
-                  <img src="https://api.dicebear.com/9.x/notionists/svg?seed=Arshi&backgroundColor=transparent" alt="Arshi avatar" className="w-10 h-10 object-cover" loading="lazy" />
+        <div className="bg-white rounded-[28px] sm:rounded-[32px] border border-[#1D1E1C]/10 shadow-[0_14px_40px_rgba(29,30,28,0.05)] p-3.5 sm:p-5 md:p-6 mb-16 flex flex-col md:flex-row gap-5 sm:gap-6 md:gap-10 hover:shadow-[0_16px_45px_rgba(28,200,76,0.1)] transition-all">
+          <div className="w-full md:w-1/2 rounded-[22px] sm:rounded-[24px] bg-gradient-to-br from-[#F4FCFA] via-[#FFFFFF] to-[#EEFAF7] border border-[#CBECE3] p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden">
+            {/* Top Student Header Row — Always aligned horizontally on mobile & desktop */}
+            <div className="flex items-center justify-between gap-2.5 sm:gap-3 relative z-10">
+              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#ECFDF5] border border-[#8AE3B2] overflow-hidden flex items-center justify-center shadow-sm shrink-0">
+                  <img src="https://api.dicebear.com/9.x/notionists/svg?seed=Arshi&backgroundColor=transparent" alt="Arshi avatar" className="w-9 h-9 sm:w-10 sm:h-10 object-cover" loading="lazy" />
                 </div>
-                <div>
-                  <div className="font-display font-black text-[17px] text-[#1D1E1C] leading-tight">Arshi Panda</div>
-                  <div className="text-[12px] font-bold text-[#4B504C]">Class 9 · Bhubaneswar</div>
+                <div className="min-w-0">
+                  <div className="font-display font-black text-[15.5px] sm:text-[17px] text-[#1D1E1C] leading-tight whitespace-nowrap truncate">Arshi Panda</div>
+                  <div className="text-[11px] sm:text-[12px] font-bold text-[#4B504C] whitespace-nowrap truncate mt-0.5">Class 9 · Bhubaneswar</div>
                 </div>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#CBECE3] shadow-sm">
-                <div className="w-5 h-5 rounded-md bg-[#1CC84C] flex items-center justify-center text-white">
-                  <Zap className="w-3 h-3 fill-current" />
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-white border border-[#CBECE3] shadow-sm shrink-0 whitespace-nowrap">
+                <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-md bg-[#1CC84C] flex items-center justify-center text-white shrink-0">
+                  <Zap className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-current" />
                 </div>
-                <span className="font-display font-black text-[12px] text-[#1D1E1C] tracking-tight">growtopper</span>
+                <span className="font-display font-black text-[11px] sm:text-[12px] text-[#1D1E1C] tracking-tight">growtopper</span>
               </div>
             </div>
 
             {/* Middle Custom Vector Growth Trajectory Curve */}
-            <div className="my-5 bg-white rounded-2xl border border-[#CBECE3] p-4 shadow-sm relative z-10">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-[10.5px] font-black uppercase tracking-wider text-[#138F36]">90-Day Consistency Curve</span>
-                <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#15803D]">+42% Focus</span>
+            <div className="my-4 sm:my-5 bg-white rounded-2xl border border-[#CBECE3] p-3.5 sm:p-4 shadow-sm relative z-10">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="text-[9.5px] sm:text-[10.5px] font-black uppercase tracking-wider text-[#138F36] whitespace-nowrap">90-Day Consistency Curve</span>
+                <span className="text-[10px] sm:text-[11px] font-black px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#15803D] whitespace-nowrap shrink-0">+42% Focus</span>
               </div>
               <svg viewBox="0 0 320 110" className="w-full h-auto overflow-visible" aria-hidden="true">
                 <defs>
@@ -586,38 +586,38 @@ export default function Home({ openModal }) {
                 <circle cx="156" cy="52" r="4.5" fill="#1CC84C" />
                 <circle cx="298" cy="16" r="7" fill="#1CC84C" stroke="#FFFFFF" strokeWidth="3" />
               </svg>
-              <div className="flex justify-between text-[10px] font-bold text-[#6C726E] mt-1">
-                <span>Week 1 · AI Baseline</span>
-                <span>Day 30 · Routine</span>
-                <span>Day 90 · Peak Flow</span>
+              <div className="grid grid-cols-3 gap-1 text-[9.5px] sm:text-[10px] font-bold text-[#6C726E] mt-1.5">
+                <span className="text-left whitespace-nowrap">Wk 1 · Baseline</span>
+                <span className="text-center whitespace-nowrap">Day 30 · Routine</span>
+                <span className="text-right whitespace-nowrap">Day 90 · Peak</span>
               </div>
             </div>
 
             {/* Bottom Milestone Pastel Mini-Cards */}
-            <div className="grid grid-cols-3 gap-2.5 relative z-10">
-              <div className="rounded-xl bg-[#ECFDF5] border border-[#8AE3B2]/60 p-2.5 text-center">
-                <div className="font-display font-black text-[16px] text-[#138F36]">30 Days</div>
-                <div className="text-[10px] font-bold text-[#4B504C]">Streak Built</div>
+            <div className="grid grid-cols-3 gap-2 sm:gap-2.5 relative z-10">
+              <div className="rounded-xl bg-[#ECFDF5] border border-[#8AE3B2]/60 px-1.5 py-2.5 sm:p-2.5 text-center">
+                <div className="font-display font-black text-[14px] sm:text-[16px] text-[#138F36] whitespace-nowrap">30 Days</div>
+                <div className="text-[9.5px] sm:text-[10px] font-bold text-[#4B504C] whitespace-nowrap mt-0.5">Streak Built</div>
               </div>
-              <div className="rounded-xl bg-[#FFF9EC] border border-[#F6E8CC] p-2.5 text-center">
-                <div className="font-display font-black text-[16px] text-[#B45309]">1-on-1</div>
-                <div className="text-[10px] font-bold text-[#4B504C]">Weekly Sync</div>
+              <div className="rounded-xl bg-[#FFF9EC] border border-[#F6E8CC] px-1.5 py-2.5 sm:p-2.5 text-center">
+                <div className="font-display font-black text-[14px] sm:text-[16px] text-[#B45309] whitespace-nowrap">1-on-1</div>
+                <div className="text-[9.5px] sm:text-[10px] font-bold text-[#4B504C] whitespace-nowrap mt-0.5">Weekly Sync</div>
               </div>
-              <div className="rounded-xl bg-[#EEF2FF] border border-[#D7D2F5] p-2.5 text-center">
-                <div className="font-display font-black text-[16px] text-[#3B5BDB]">94%</div>
-                <div className="text-[10px] font-bold text-[#4B504C]">Target Hit</div>
+              <div className="rounded-xl bg-[#EEF2FF] border border-[#D7D2F5] px-1.5 py-2.5 sm:p-2.5 text-center">
+                <div className="font-display font-black text-[14px] sm:text-[16px] text-[#3B5BDB] whitespace-nowrap">94%</div>
+                <div className="text-[9.5px] sm:text-[10px] font-bold text-[#4B504C] whitespace-nowrap mt-0.5">Target Hit</div>
               </div>
             </div>
           </div>
-          
-          <div className="w-full md:w-1/2 flex flex-col justify-center py-4 md:py-8 md:pr-8">
-            <div className="inline-block px-3 py-1 rounded-full bento-lemon border text-[#1D1E1C] text-[9.5px] font-black uppercase tracking-widest mb-5 self-start">
+
+          <div className="w-full md:w-1/2 flex flex-col justify-center px-1.5 py-2 sm:py-4 md:py-8 md:pr-8">
+            <div className="inline-block px-3 py-1 rounded-full bento-lemon border text-[#1D1E1C] text-[9.5px] font-black uppercase tracking-widest mb-4 sm:mb-5 self-start">
               STUDENT STORY
             </div>
-            <h3 className="font-display text-[22px] md:text-[28px] font-black text-[#1D1E1C] leading-[1.2] tracking-tight mb-5">
+            <h3 className="font-display text-[21px] sm:text-[24px] md:text-[28px] font-black text-[#1D1E1C] leading-[1.2] tracking-tight mb-4 sm:mb-5">
               “Growtopper helped me get clarity and focus. I now study with a plan and feel much <span className="text-[#138F36]">more confident.</span>”
             </h3>
-            <p className="text-[14px] md:text-[15px] text-[#4B504C] font-medium mb-8 leading-relaxed">
+            <p className="text-[14px] md:text-[15px] text-[#4B504C] font-medium mb-6 sm:mb-8 leading-relaxed">
               The AI test showed me my strengths and where I was wasting time. My mentor helped me build a routine, and the 30-day challenge really changed my habits.
             </p>
             

@@ -4,6 +4,7 @@ Growtopper Mentors is India's mentor-led student growth and academic mentorship 
 
 ## Core Programs
 - [Home Page](https://www.growtopper.app/)
+- [1-1 AI Mentor (ai.growtopper.app)](https://www.growtopper.app/aimentor)
 - [30-Day Growth Challenge](https://www.growtopper.app/30-days-growth-challenge)
 - [1-on-1 Clarity Session](https://www.growtopper.app/1-1-clarity-session-call)
 - [Curriculum & Syllabus](https://www.growtopper.app/syllabus)
