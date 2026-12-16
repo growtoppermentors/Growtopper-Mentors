@@ -1,0 +1,972 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Award,
+  Check,
+  Copy,
+  Download,
+  ExternalLink,
+  FileCheck2,
+  History,
+  Image as ImageIcon,
+  LogOut,
+  PlusCircle,
+  RefreshCw,
+  ShieldCheck,
+  Sparkles,
+  Trash2,
+  Upload,
+  UserCheck
+} from 'lucide-react';
+import {
+  CERT_HEIGHT,
+  CERT_WIDTH,
+  CERTIFICATE_PRESETS,
+  CERTIFICATE_THEMES,
+  drawCertificateToCanvas,
+  ensureCertificateFonts,
+  exportCertificatePdf,
+  exportCertificatePng,
+  generateCertificateRefNo
+} from '../../utils/certificateRenderer';
+
+const HISTORY_STORAGE_KEY = 'gt_admin_cert_history_v1';
+
+function getTodayIsoDate() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function createInitialFormState() {
+  const today = getTodayIsoDate();
+  const defaultPreset = CERTIFICATE_PRESETS[0];
+  return {
+    presetId: defaultPreset.id,
+    themeId: 'emerald-prestige',
+    studentName: '',
+    grade: 'Class 9',
+    board: 'CBSE',
+    school: '',
+    eyebrow: defaultPreset.eyebrow,
+    heading: defaultPreset.heading,
+    subtitle: defaultPreset.subtitle,
+    programTitle: defaultPreset.programTitle,
+    honor: defaultPreset.honor,
+    citation: defaultPreset.citation,
+    cohort: '2026 Cohort • Growtopper Mentors',
+    refNo: generateCertificateRefNo(today),
+    issueDate: today,
+    signatoryName: 'Growtopper Academic Board',
+    signatoryTitle: 'Program Director & Chief Mentor',
+    signatureStyle: 'cursive',
+    enableSecondSignatory: false,
+    signatory2Name: '',
+    signatory2Title: 'Head of Student Mentorship',
+    verifyUrl: ''
+  };
+}
+
+export default function CertificateStudio({ onLogout }) {
+  const [form, setForm] = useState(createInitialFormState);
+  const [signatureImg, setSignatureImg] = useState(null);
+  const [signaturePreviewName, setSignaturePreviewName] = useState('');
+  const [isExportingPdf, setIsExportingPdf] = useState(false);
+  const [isExportingPng, setIsExportingPng] = useState(false);
+  const [fontsLoaded, setFontsLoaded] = useState(false);
+  const [statusBanner, setStatusBanner] = useState(null);
+  const [errorMsg, setErrorMsg] = useState('');
+  const [copiedRef, setCopiedRef] = useState(false);
+  const [showHistory, setShowHistory] = useState(false);
+  const [history, setHistory] = useState(() => {
+    try {
+      const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const canvasRef = useRef(null);
+  const fileInputRef = useRef(null);
+
+  useEffect(() => {
+    let active = true;
+    ensureCertificateFonts().then(() => {
+      if (active) setFontsLoaded(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const previewData = useMemo(() => {
+    return {
+      ...form,
+      studentName: form.studentName.trim() || 'Aarav Sharma',
+      school: form.school.trim() || ''
+    };
+  }, [form]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const renderTimer = setTimeout(() => {
+      if (!cancelled && canvasRef.current) {
+        drawCertificateToCanvas(canvasRef.current, previewData, {
+          scale: 1.5,
+          signatureImg,
+          qrValue:
+            form.verifyUrl ||
+            `https://www.growtopper.app/verify?ref=${encodeURIComponent(form.refNo || 'GT-PREVIEW')}`
+        });
+      }
+    }, 35);
+    return () => {
+      cancelled = true;
+      clearTimeout(renderTimer);
+    };
+  }, [previewData, signatureImg, fontsLoaded, form.verifyUrl, form.refNo]);
+
+  const updateField = (key, value) => {
+    setErrorMsg('');
+    setForm((prev) => ({
+      ...prev,
+      [key]: value,
+      verifyUrl: '' // clear stale signed URL when content changes
+    }));
+  };
+
+  const applyPreset = (preset) => {
+    setErrorMsg('');
+    setForm((prev) => ({
+      ...prev,
+      presetId: preset.id,
+      eyebrow: preset.eyebrow,
+      heading: preset.heading,
+      subtitle: preset.subtitle,
+      programTitle: preset.programTitle,
+      honor: preset.honor,
+      citation: preset.citation,
+      verifyUrl: ''
+    }));
+  };
+
+  const handleRegenerateRef = () => {
+    const nextRef = generateCertificateRefNo(form.issueDate);
+    setForm((prev) => ({ ...prev, refNo: nextRef, verifyUrl: '' }));
+  };
+
+  const handleCopyRef = async () => {
+    if (!form.refNo) return;
+    try {
+      await navigator.clipboard.writeText(form.refNo);
+      setCopiedRef(true);
+      setTimeout(() => setCopiedRef(false), 1800);
+    } catch {
+      // ignore clipboard restrictions
+    }
+  };
+
+  const handleSignatureUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        setSignatureImg(img);
+        setSignaturePreviewName(file.name);
+      };
+      img.src = ev.target?.result;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const clearSignatureUpload = () => {
+    setSignatureImg(null);
+    setSignaturePreviewName('');
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
+  const getSignedQrVerificationUrl = async () => {
+    try {
+      const res = await fetch('/api/certificate-verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({
+          refNo: form.refNo.trim(),
+          studentName: form.studentName.trim(),
+          grade: [form.grade, form.board, form.school].filter(Boolean).join(' • '),
+          programTitle: form.programTitle.trim(),
+          honor: form.honor.trim(),
+          issueDate: form.issueDate,
+          signatoryName: form.signatoryName.trim()
+        })
+      });
+
+      if (res.status === 401) {
+        onLogout?.();
+        return null;
+      }
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data?.verifyUrl || null;
+    } catch {
+      return null;
+    }
+  };
+
+  const saveToHistory = (signedUrl) => {
+    const entry = {
+      id: `${Date.now()}`,
+      createdAt: new Date().toISOString(),
+      refNo: form.refNo.trim(),
+      studentName: form.studentName.trim(),
+      grade: form.grade,
+      board: form.board,
+      school: form.school,
+      programTitle: form.programTitle.trim(),
+      issueDate: form.issueDate,
+      verifyUrl: signedUrl || '',
+      snapshot: { ...form, verifyUrl: signedUrl || '' }
+    };
+
+    const next = [entry, ...history.filter((h) => h.refNo !== entry.refNo)].slice(0, 25);
+    setHistory(next);
+    try {
+      localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore storage quota errors
+    }
+  };
+
+  const handleDownloadPdf = async (e) => {
+    if (e) e.preventDefault();
+    setErrorMsg('');
+
+    if (!form.studentName.trim()) {
+      setErrorMsg('Please enter the Student Full Name before generating the HD PDF.');
+      return;
+    }
+    if (!form.programTitle.trim()) {
+      setErrorMsg('Please enter the Program / Course Title.');
+      return;
+    }
+
+    setIsExportingPdf(true);
+    try {
+      const signedUrl = await getSignedQrVerificationUrl();
+      const qrToUse =
+        signedUrl ||
+        `https://www.growtopper.app/verify?ref=${encodeURIComponent(form.refNo.trim())}`;
+
+      if (signedUrl) {
+        setForm((prev) => ({ ...prev, verifyUrl: signedUrl }));
+      }
+
+      const fileName = await exportCertificatePdf(
+        {
+          ...form,
+          studentName: form.studentName.trim(),
+          verifyUrl: qrToUse
+        },
+        {
+          qrValue: qrToUse,
+          signatureImg
+        }
+      );
+
+      saveToHistory(signedUrl);
+      setStatusBanner({
+        text: `Downloaded ${fileName}`,
+        verifyUrl: signedUrl
+      });
+      setTimeout(() => setStatusBanner(null), 7000);
+    } catch (err) {
+      setErrorMsg(err?.message || 'Unable to generate PDF certificate. Please retry.');
+    } finally {
+      setIsExportingPdf(false);
+    }
+  };
+
+  const handleDownloadPng = async () => {
+    setErrorMsg('');
+    if (!form.studentName.trim()) {
+      setErrorMsg('Please enter the Student Full Name first.');
+      return;
+    }
+    setIsExportingPng(true);
+    try {
+      const signedUrl = form.verifyUrl || (await getSignedQrVerificationUrl());
+      const qrToUse =
+        signedUrl ||
+        `https://www.growtopper.app/verify?ref=${encodeURIComponent(form.refNo.trim())}`;
+      if (signedUrl && !form.verifyUrl) {
+        setForm((prev) => ({ ...prev, verifyUrl: signedUrl }));
+      }
+
+      const fileName = await exportCertificatePng(
+        {
+          ...form,
+          studentName: form.studentName.trim(),
+          verifyUrl: qrToUse
+        },
+        {
+          qrValue: qrToUse,
+          signatureImg
+        }
+      );
+
+      saveToHistory(signedUrl);
+      setStatusBanner({
+        text: `Downloaded ${fileName}`,
+        verifyUrl: signedUrl
+      });
+      setTimeout(() => setStatusBanner(null), 6000);
+    } catch (err) {
+      setErrorMsg(err?.message || 'Unable to generate 4K PNG.');
+    } finally {
+      setIsExportingPng(false);
+    }
+  };
+
+  const handleNextStudent = () => {
+    setErrorMsg('');
+    setStatusBanner(null);
+    setForm((prev) => ({
+      ...prev,
+      studentName: '',
+      school: '',
+      refNo: generateCertificateRefNo(prev.issueDate),
+      verifyUrl: ''
+    }));
+  };
+
+  const handleSignOut = async () => {
+    try {
+      await fetch('/api/certificate-auth', { method: 'DELETE', credentials: 'same-origin' });
+    } catch {
+      // ignore network error on logout
+    }
+    onLogout?.();
+  };
+
+  const handleLoadHistoryItem = (item) => {
+    if (item?.snapshot) {
+      setForm({ ...item.snapshot });
+      setShowHistory(false);
+      setErrorMsg('');
+    }
+  };
+
+  const handleClearHistory = () => {
+    setHistory([]);
+    try {
+      localStorage.removeItem(HISTORY_STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F5FBF9] text-[#111827] pb-16">
+      {/* Slim Admin Bar */}
+      <header className="sticky top-0 z-30 bg-white border-b border-emerald-100/90 shadow-sm">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-[#1CC84C] flex items-center justify-center shadow-sm">
+              <Award className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="font-extrabold text-[17px] tracking-tight text-[#111827]">
+                  Growtopper Certificate Studio
+                </span>
+                <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
+                  <ShieldCheck className="w-3.5 h-3.5" /> Admin Verified
+                </span>
+              </div>
+              <p className="text-[11px] text-slate-500 hidden sm:block">
+                300 DPI A4 Landscape HD PDF • Tamper-Proof Reference &amp; QR Verification
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setShowHistory((v) => !v)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors"
+            >
+              <History className="w-4 h-4 text-emerald-600" />
+              <span className="hidden sm:inline">Issued History</span>
+              <span className="px-1.5 py-0.5 rounded-md bg-slate-100 text-[11px] font-extrabold">
+                {history.length}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleSignOut}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-black text-white text-xs font-bold transition-colors"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-[1440px] mx-auto px-4 sm:px-6 pt-6">
+        {/* Status Toast / Feedback */}
+        {statusBanner && (
+          <div className="mb-5 rounded-2xl border border-emerald-200 bg-emerald-50/90 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+            <div className="flex items-center gap-2.5 text-emerald-900 text-sm font-semibold">
+              <FileCheck2 className="w-5 h-5 text-[#1CC84C] shrink-0" />
+              <span>{statusBanner.text}</span>
+            </div>
+            {statusBanner.verifyUrl && (
+              <a
+                href={statusBanner.verifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-900 underline"
+              >
+                Open Verification Record <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            )}
+          </div>
+        )}
+
+        {errorMsg && (
+          <div className="mb-5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-rose-800 text-sm font-semibold">
+            {errorMsg}
+          </div>
+        )}
+
+        {/* Recent History Collapsible Panel */}
+        {showHistory && (
+          <div className="mb-6 rounded-3xl bg-white border border-slate-200/90 p-5 shadow-sm">
+            <div className="flex items-center justify-between mb-3">
+              <div>
+                <h2 className="text-sm font-extrabold text-slate-900">
+                  Recently Generated Certificates (This Browser)
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Click any entry to reload all fields and reference ID into the editor.
+                </p>
+              </div>
+              {history.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handleClearHistory}
+                  className="inline-flex items-center gap-1 text-xs font-bold text-rose-600 hover:text-rose-700"
+                >
+                  <Trash2 className="w-3.5 h-3.5" /> Clear List
+                </button>
+              )}
+            </div>
+
+            {history.length === 0 ? (
+              <p className="text-xs text-slate-500 py-4 text-center bg-slate-50 rounded-2xl">
+                No certificates generated yet in this browser.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-64 overflow-y-auto pr-1">
+                {history.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleLoadHistoryItem(item)}
+                    className="text-left rounded-2xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 p-3.5 transition-all"
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <span className="font-extrabold text-sm text-slate-900 truncate">
+                        {item.studentName}
+                      </span>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                        {item.grade}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-600 truncate">{item.programTitle}</p>
+                    <p className="text-[11px] font-mono font-bold text-slate-500 mt-1.5">
+                      {item.refNo}
+                    </p>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Two-Column Builder + Live Preview */}
+        <div className="grid grid-cols-1 lg:grid-cols-[440px_1fr] xl:grid-cols-[470px_1fr] gap-6 items-start">
+          {/* LEFT: Dynamic Certificate Form */}
+          <form
+            onSubmit={handleDownloadPdf}
+            className="bg-white rounded-[26px] border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-6"
+          >
+            {/* Presets */}
+            <div>
+              <div className="flex items-center justify-between mb-2.5">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[#1CC84C]" /> Quick Certificate Presets
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {CERTIFICATE_PRESETS.map((preset) => {
+                  const active = form.presetId === preset.id;
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      onClick={() => applyPreset(preset)}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all border ${
+                        active
+                          ? 'bg-[#111827] text-white border-[#111827] shadow-sm'
+                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/50'
+                      }`}
+                    >
+                      {preset.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Section 1: Student Details */}
+            <div className="space-y-3.5 pt-4 border-t border-slate-100">
+              <h2 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                <UserCheck className="w-4 h-4 text-[#1CC84C]" /> Student Details
+              </h2>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  Student Full Name <span className="text-rose-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={form.studentName}
+                  onChange={(e) => updateField('studentName', e.target.value)}
+                  placeholder="e.g., Arshi Patnaik"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-[#1CC84C] focus:ring-2 focus:ring-emerald-100 outline-none text-sm font-semibold text-slate-900 transition-all"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Class / Grade
+                  </label>
+                  <input
+                    type="text"
+                    list="gt-grade-options"
+                    value={form.grade}
+                    onChange={(e) => updateField('grade', e.target.value)}
+                    placeholder="Class 9"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-[#1CC84C] outline-none text-sm font-medium text-slate-900"
+                  />
+                  <datalist id="gt-grade-options">
+                    {['Class 5', 'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10', 'Class 11', 'Class 12'].map(
+                      (g) => (
+                        <option key={g} value={g} />
+                      )
+                    )}
+                  </datalist>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Board / Exam Track
+                  </label>
+                  <input
+                    type="text"
+                    list="gt-board-options"
+                    value={form.board}
+                    onChange={(e) => updateField('board', e.target.value)}
+                    placeholder="CBSE"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-[#1CC84C] outline-none text-sm font-medium text-slate-900"
+                  />
+                  <datalist id="gt-board-options">
+                    {['CBSE', 'ICSE', 'State Board', 'IB / IGCSE', 'JNVST / AISSEE'].map((b) => (
+                      <option key={b} value={b} />
+                    ))}
+                  </datalist>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  School &amp; City <span className="text-slate-400 font-normal">(Optional)</span>
+                </label>
+                <input
+                  type="text"
+                  value={form.school}
+                  onChange={(e) => updateField('school', e.target.value)}
+                  placeholder="e.g., ODM Public School, Bhubaneswar"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-[#1CC84C] outline-none text-sm font-medium text-slate-900"
+                />
+              </div>
+            </div>
+
+            {/* Section 2: Award & Citation */}
+            <div className="space-y-3.5 pt-4 border-t border-slate-100">
+              <h2 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                <Award className="w-4 h-4 text-[#1CC84C]" /> Program &amp; Citation
+              </h2>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Certificate Heading
+                  </label>
+                  <input
+                    type="text"
+                    value={form.heading}
+                    onChange={(e) => updateField('heading', e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-[#1CC84C] outline-none text-xs font-bold text-slate-900"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Honor Ribbon Badge
+                  </label>
+                  <input
+                    type="text"
+                    list="gt-honor-options"
+                    value={form.honor}
+                    onChange={(e) => updateField('honor', e.target.value)}
+                    placeholder="Leave empty to hide"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-[#1CC84C] outline-none text-xs font-bold text-slate-900"
+                  />
+                  <datalist id="gt-honor-options">
+                    {['COHORT HONORS', 'WITH DISTINCTION', 'TOP 5% SCHOLAR', 'TOP PERFORMER', 'VERIFIED SKILL'].map(
+                      (h) => (
+                        <option key={h} value={h} />
+                      )
+                    )}
+                  </datalist>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  Program / Track Title <span className="text-rose-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={form.programTitle}
+                  onChange={(e) => updateField('programTitle', e.target.value)}
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-[#1CC84C] outline-none text-sm font-semibold text-slate-900"
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="block text-xs font-bold text-slate-700">
+                    Achievement Description
+                  </label>
+                  <span className="text-[11px] text-slate-400">
+                    {form.citation.length} chars
+                  </span>
+                </div>
+                <textarea
+                  rows={3}
+                  value={form.citation}
+                  onChange={(e) => updateField('citation', e.target.value)}
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-[#1CC84C] outline-none text-xs leading-relaxed text-slate-800 resize-y"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  Cohort / Duration Sub-line <span className="text-slate-400 font-normal">(Optional)</span>
+                </label>
+                <input
+                  type="text"
+                  value={form.cohort}
+                  onChange={(e) => updateField('cohort', e.target.value)}
+                  placeholder="e.g., 30-Day Cohort • Dec 2026"
+                  className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-[#1CC84C] outline-none text-xs font-medium text-slate-900"
+                />
+              </div>
+            </div>
+
+            {/* Section 3: Verification, Theme & Signatory */}
+            <div className="space-y-3.5 pt-4 border-t border-slate-100">
+              <h2 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#1CC84C]" /> Verification &amp; Design
+              </h2>
+
+              <div className="grid grid-cols-1 sm:grid-cols-[1fr_140px] gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Auto Reference Number
+                  </label>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="text"
+                      value={form.refNo}
+                      onChange={(e) => updateField('refNo', e.target.value.toUpperCase())}
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-mono text-xs font-extrabold text-slate-900 outline-none focus:border-[#1CC84C]"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleRegenerateRef}
+                      title="Generate new unique reference number"
+                      className="p-2 rounded-xl border border-slate-200 hover:bg-emerald-50 hover:border-emerald-300 text-slate-700 transition-colors"
+                    >
+                      <RefreshCw className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleCopyRef}
+                      title="Copy reference number"
+                      className="p-2 rounded-xl border border-slate-200 hover:bg-emerald-50 hover:border-emerald-300 text-slate-700 transition-colors"
+                    >
+                      {copiedRef ? <Check className="w-4 h-4 text-[#1CC84C]" /> : <Copy className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Issue Date
+                  </label>
+                  <input
+                    type="date"
+                    value={form.issueDate}
+                    onChange={(e) => updateField('issueDate', e.target.value)}
+                    className="w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 text-xs font-semibold text-slate-900 outline-none focus:border-[#1CC84C]"
+                  />
+                </div>
+              </div>
+
+              {/* Color Edition Theme */}
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  Certificate Edition Theme
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  {CERTIFICATE_THEMES.map((theme) => {
+                    const selected = form.themeId === theme.id;
+                    return (
+                      <button
+                        key={theme.id}
+                        type="button"
+                        onClick={() => updateField('themeId', theme.id)}
+                        className={`flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-all ${
+                          selected
+                            ? 'border-[#1CC84C] bg-emerald-50/60 ring-2 ring-emerald-100'
+                            : 'border-slate-200 hover:border-slate-300 bg-white'
+                        }`}
+                      >
+                        <span
+                          className="w-5 h-5 rounded-lg border border-black/10 shrink-0"
+                          style={{
+                            background: `linear-gradient(135deg, ${theme.innerBorder} 0%, ${theme.accent} 100%)`
+                          }}
+                        />
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-slate-900 truncate">{theme.name}</div>
+                          <div className="text-[10px] text-slate-500 truncate">{theme.badge}</div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Primary Signatory */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Signatory Name
+                  </label>
+                  <input
+                    type="text"
+                    value={form.signatoryName}
+                    onChange={(e) => updateField('signatoryName', e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 text-xs font-semibold text-slate-900 outline-none focus:border-[#1CC84C]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Signatory Designation
+                  </label>
+                  <input
+                    type="text"
+                    value={form.signatoryTitle}
+                    onChange={(e) => updateField('signatoryTitle', e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 text-xs font-medium text-slate-900 outline-none focus:border-[#1CC84C]"
+                  />
+                </div>
+              </div>
+
+              {/* Signature Style or Upload */}
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div className="flex items-center gap-1.5">
+                  {[
+                    { id: 'cursive', label: 'Script' },
+                    { id: 'executive', label: 'Executive Pen' },
+                    { id: 'handwritten', label: 'Handwritten' }
+                  ].map((st) => (
+                    <button
+                      key={st.id}
+                      type="button"
+                      onClick={() => {
+                        clearSignatureUpload();
+                        updateField('signatureStyle', st.id);
+                      }}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border ${
+                        !signatureImg && form.signatureStyle === st.id
+                          ? 'bg-slate-900 text-white border-slate-900'
+                          : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                      }`}
+                    >
+                      {st.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    onChange={handleSignatureUpload}
+                    className="hidden"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+                  >
+                    <Upload className="w-3 h-3" /> {signaturePreviewName ? 'Change PNG' : 'Upload Sign'}
+                  </button>
+                  {signatureImg && (
+                    <button
+                      type="button"
+                      onClick={clearSignatureUpload}
+                      className="text-[11px] font-bold text-rose-600 hover:underline"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Optional Second Signatory */}
+              <div className="pt-1">
+                <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-700">
+                  <input
+                    type="checkbox"
+                    checked={form.enableSecondSignatory}
+                    onChange={(e) => updateField('enableSecondSignatory', e.target.checked)}
+                    className="rounded border-slate-300 text-[#1CC84C] focus:ring-[#1CC84C]"
+                  />
+                  Include Second Signatory (e.g. Cohort Mentor)
+                </label>
+
+                {form.enableSecondSignatory && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2.5">
+                    <input
+                      type="text"
+                      value={form.signatory2Name}
+                      onChange={(e) => updateField('signatory2Name', e.target.value)}
+                      placeholder="Mentor Name"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 text-xs font-semibold text-slate-900 outline-none focus:border-[#1CC84C]"
+                    />
+                    <input
+                      type="text"
+                      value={form.signatory2Title}
+                      onChange={(e) => updateField('signatory2Title', e.target.value)}
+                      placeholder="Mentor Role / Title"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 text-xs font-medium text-slate-900 outline-none focus:border-[#1CC84C]"
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Primary Download CTA inside Form for Mobile Ergonomics */}
+            <div className="pt-3 border-t border-slate-100 lg:hidden">
+              <button
+                type="submit"
+                disabled={isExportingPdf}
+                className="w-full py-3.5 px-5 rounded-2xl bg-[#111827] hover:bg-black text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition-all disabled:opacity-60"
+              >
+                <Download className="w-4 h-4 text-[#1CC84C]" />
+                {isExportingPdf ? 'Rendering 300 DPI HD PDF...' : 'Download HD PDF Certificate'}
+              </button>
+            </div>
+          </form>
+
+          {/* RIGHT: Live HD Certificate Preview & Actions */}
+          <div className="lg:sticky lg:top-24 space-y-4">
+            <div className="bg-white rounded-[26px] border border-slate-200/80 shadow-sm p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#1CC84C]" />
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+                    Live A4 Landscape Preview ({CERT_WIDTH}×{CERT_HEIGHT} ratio • 300 DPI Export)
+                  </span>
+                </div>
+                <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
+                  REF: {form.refNo}
+                </span>
+              </div>
+
+              {/* Exact WYSIWYG Canvas Preview */}
+              <div className="rounded-2xl overflow-hidden border border-slate-200/90 bg-slate-100 shadow-inner">
+                <canvas
+                  ref={canvasRef}
+                  className="w-full h-auto block"
+                  aria-label="Live Certificate Preview"
+                />
+              </div>
+
+              {/* Primary Action Toolbar */}
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2.5 flex-1">
+                  <button
+                    type="button"
+                    onClick={handleDownloadPdf}
+                    disabled={isExportingPdf}
+                    className="flex-1 sm:flex-none px-6 py-3.5 rounded-2xl bg-[#111827] hover:bg-black text-white font-extrabold text-sm inline-flex items-center justify-center gap-2.5 shadow-md hover:shadow-lg transition-all disabled:opacity-60"
+                  >
+                    <Download className="w-4 h-4 text-[#1CC84C]" />
+                    {isExportingPdf ? 'Generating HD PDF...' : 'Download HD PDF'}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleDownloadPng}
+                    disabled={isExportingPng}
+                    className="px-4 py-3.5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm inline-flex items-center justify-center gap-2 transition-all disabled:opacity-60"
+                  >
+                    <ImageIcon className="w-4 h-4 text-emerald-600" />
+                    {isExportingPng ? 'Exporting PNG...' : '4K PNG'}
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleNextStudent}
+                  className="px-4 py-3.5 rounded-2xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm inline-flex items-center gap-2 transition-all"
+                >
+                  <PlusCircle className="w-4 h-4" />
+                  Next Student
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
