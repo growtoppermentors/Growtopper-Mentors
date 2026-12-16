@@ -200,7 +200,7 @@ export default function PricingPage({ onRequestInvite }) {
                     {/* Pro Column Header (Seafoam Mint + Solid Vivid Yellow Differentiation Banner) */}
                     <th className="w-[30%] sm:w-[31%] p-0 text-center border-b border-[#B4E0D8] pro-column-highlight relative align-bottom">
                       {/* Top Radiant Solid Amber Banner */}
-                      <div className="absolute top-0 left-0 right-0 bg-[#FBBF24] text-[7.5px] sm:text-[9.5px] font-black text-[#1D1E1C] uppercase tracking-wider sm:tracking-widest py-1 sm:py-1.5 shadow-sm whitespace-nowrap px-1">
+                      <div className="absolute top-0 left-0 right-0 bg-[#FBBF24] text-[7.5px] sm:text-[9.5px] font-black text-[#1D1E1C] uppercase tracking-normal sm:tracking-widest py-1 sm:py-1.5 shadow-sm px-1 truncate">
                         PRO • ALL-INCLUSIVE
                       </div>
                       <div className="pt-8 sm:pt-9 pb-3 sm:pb-6 px-2 sm:px-5 md:px-6 flex flex-col items-center">

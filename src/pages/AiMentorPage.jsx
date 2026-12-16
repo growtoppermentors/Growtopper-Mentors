@@ -403,7 +403,7 @@ export default function AiMentorPage({ onRequestInvite }) {
   const visibleMentors = MENTORS.filter((m) => m.category === mentorCategory);
 
   return (
-    <div className="min-h-[100dvh] bg-transparent text-[#111827] font-['Plus_Jakarta_Sans','Outfit',sans-serif] allow-select flex flex-col">
+    <div className="min-h-[100dvh] bg-transparent text-[#111827] font-['Plus_Jakarta_Sans','Outfit',sans-serif] allow-select flex flex-col overflow-x-hidden">
       <Navbar />
 
       <main className="flex-1 pt-24 sm:pt-28 pb-28">
@@ -483,14 +483,14 @@ export default function AiMentorPage({ onRequestInvite }) {
               {/* Left 7 cols: Auto-Animating Live Whiteboard */}
               <div
                 key={activeBoardTab}
-                className="lg:col-span-7 rounded-2xl bg-[#F8FAFC] border border-slate-200 p-4 flex flex-col justify-between gt-board-animate"
+                className="lg:col-span-7 min-w-0 overflow-hidden rounded-2xl bg-[#F8FAFC] border border-slate-200 p-3.5 sm:p-4 flex flex-col justify-between gt-board-animate"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="inline-block px-3 py-1 rounded-lg bg-white border border-slate-200 font-mono text-xs sm:text-[13px] font-bold text-[#111827] whitespace-nowrap">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 mb-3">
+                    <span className="inline-block max-w-full px-2.5 sm:px-3 py-1 rounded-lg bg-white border border-slate-200 font-mono text-[11px] sm:text-[13px] font-bold text-[#111827] break-words">
                       {board.equation}
                     </span>
-                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0F5132] whitespace-nowrap">
+                    <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#0F5132]">
                       {board.stepTag}
                     </span>
                   </div>
@@ -554,7 +554,7 @@ export default function AiMentorPage({ onRequestInvite }) {
               </div>
 
               {/* Right 5 cols: 3 Crisp Live Product Highlights */}
-              <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
+              <div className="lg:col-span-5 min-w-0 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
                 <div className="rounded-2xl bg-[#EEFBF7] border border-[#BDE8D9] p-4 flex items-start gap-3">
                   <div className="w-9 h-9 rounded-xl bg-white border border-[#BDE8D9] text-[#0F5132] flex items-center justify-center shrink-0">
                     <Mic className="w-4.5 h-4.5" />
@@ -816,7 +816,7 @@ export default function AiMentorPage({ onRequestInvite }) {
                 </p>
               </div>
 
-              <div className="shrink-0">
+              <div className="shrink-0 w-full sm:w-auto">
                 <a
                   href={AI_APP_URL}
                   onClick={(e) => {
@@ -828,7 +828,7 @@ export default function AiMentorPage({ onRequestInvite }) {
                       label: 'Give Consent & Open AI Classroom'
                     });
                   }}
-                  className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full bg-[#111827] hover:bg-black text-white font-['Outfit',sans-serif] font-extrabold text-[14.5px] shadow-[0_12px_28px_rgba(17,24,39,0.18)] hover:scale-[1.02] active:scale-[0.98] transition-all whitespace-nowrap"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full bg-[#111827] hover:bg-black text-white font-['Outfit',sans-serif] font-extrabold text-[14px] sm:text-[14.5px] shadow-[0_12px_28px_rgba(17,24,39,0.18)] hover:scale-[1.02] active:scale-[0.98] transition-all text-center"
                 >
                   Open AI Classroom Free
                   <ArrowRight className="w-4 h-4 text-[#4ADE80]" />

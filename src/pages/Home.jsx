@@ -568,9 +568,9 @@ export default function Home({ openModal }) {
 
             {/* Middle Custom Vector Growth Trajectory Curve */}
             <div className="my-4 sm:my-5 bg-white rounded-2xl border border-[#CBECE3] p-3.5 sm:p-4 shadow-sm relative z-10">
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-[9.5px] sm:text-[10.5px] font-black uppercase tracking-wider text-[#138F36] whitespace-nowrap">90-Day Consistency Curve</span>
-                <span className="text-[10px] sm:text-[11px] font-black px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#15803D] whitespace-nowrap shrink-0">+42% Focus</span>
+              <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 mb-2">
+                <span className="text-[9.5px] sm:text-[10.5px] font-black uppercase tracking-wider text-[#138F36]">90-Day Consistency Curve</span>
+                <span className="text-[10px] sm:text-[11px] font-black px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#15803D] shrink-0">+42% Focus</span>
               </div>
               <svg viewBox="0 0 320 110" className="w-full h-auto overflow-visible" aria-hidden="true">
                 <defs>
@@ -587,10 +587,10 @@ export default function Home({ openModal }) {
                 <circle cx="156" cy="52" r="4.5" fill="#1CC84C" />
                 <circle cx="298" cy="16" r="7" fill="#1CC84C" stroke="#FFFFFF" strokeWidth="3" />
               </svg>
-              <div className="grid grid-cols-3 gap-1 text-[9.5px] sm:text-[10px] font-bold text-[#6C726E] mt-1.5">
-                <span className="text-left whitespace-nowrap">Wk 1 · Baseline</span>
-                <span className="text-center whitespace-nowrap">Day 30 · Routine</span>
-                <span className="text-right whitespace-nowrap">Day 90 · Peak</span>
+              <div className="grid grid-cols-3 gap-1 text-[9px] sm:text-[10px] font-bold text-[#6C726E] mt-1.5">
+                <span className="text-left">Wk 1 · Baseline</span>
+                <span className="text-center">Day 30 · Routine</span>
+                <span className="text-right">Day 90 · Peak</span>
               </div>
             </div>
 
