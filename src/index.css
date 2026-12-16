@@ -291,3 +291,18 @@
 .pro-column-highlight {
   background: linear-gradient(180deg, #D5EFEA 0%, #F1FAF8 100%);
 }
+
+@keyframes gtBoardFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gt-board-animate {
+  animation: gtBoardFade 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}

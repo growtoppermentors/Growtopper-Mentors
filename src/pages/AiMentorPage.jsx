@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import usePageMeta from '../utils/usePageMeta';
@@ -71,26 +71,49 @@ const SESSION_FLOW = [
   }
 ];
 
+const BOARD_ORDER = ['maths', 'physics', 'chemistry'];
+const BOARD_CYCLE_MS = 3600;
+
 const PARENT_COMPARISON = [
   {
+    topic: 'Cost of 1-1 Human Tutors',
+    oldWay: '₹1,500–₹3,000/month per subject for home 1-1 tutors.',
+    newWay: 'All 12 subjects & growth tracks in one affordable plan.'
+  },
+  {
+    topic: 'Daily Time & Productivity',
+    oldWay: 'Fixed schedules & hours wasted commuting after school.',
+    newWay: 'Starts live in 10 seconds at home — saves 1+ hr daily.'
+  },
+  {
+    topic: '1-Tutor Skill Limit',
+    oldWay: 'One tutor rarely masters Maths, Science, Coding & Finance.',
+    newWay: '12 specialist mentors switch seamlessly in one tap.'
+  },
+  {
+    topic: 'School Alignment',
+    oldWay: 'Coaching runs a different chapter than tomorrow\'s school test.',
+    newWay: 'Matches your child\'s exact after-school chapter & pace.'
+  },
+  {
     topic: '10 PM Homework Doubts',
-    oldWay: 'Wait till tomorrow\'s tuition or get stuck alone.',
-    newWay: 'Voice mentor & notebook camera guide every step 24×7.'
+    oldWay: 'Wait till tomorrow\'s class or get stuck alone.',
+    newWay: 'Voice mentor & camera scan guide steps 24×7.'
   },
   {
     topic: 'Video Lecture Apps',
     oldWay: 'Passive watching — easy to zone out and forget.',
-    newWay: 'Auto-drawing whiteboard + Quick Checks build active thinking.'
+    newWay: 'Auto whiteboard + Quick Checks force active thinking.'
   },
   {
     topic: 'Parent Clarity',
-    oldWay: '₹30,000+ spent with zero insight into weak chapters.',
-    newWay: 'Chapter tests & Study Log highlight weak areas immediately.'
+    oldWay: 'Months pass with zero insight into weak chapters.',
+    newWay: 'Instant chapter quizzes & Study Log flag weak topics.'
   },
   {
     topic: 'Beyond Textbooks',
-    oldWay: 'Pure ratta — zero AI, finance, or career guidance.',
-    newWay: '6 core subjects + 6 AI, money, focus & career mentors.'
+    oldWay: 'Pure ratta — zero AI, money, or career direction.',
+    newWay: '6 school subjects + 6 AI, finance, focus & career mentors.'
   }
 ];
 
@@ -360,8 +383,20 @@ export default function AiMentorPage({ onRequestInvite }) {
   });
 
   const [activeBoardTab, setActiveBoardTab] = useState('maths');
+  const [boardPaused, setBoardPaused] = useState(false);
   const [mentorCategory, setMentorCategory] = useState('academic');
   const [activeChip, setActiveChip] = useState('simpler');
+
+  useEffect(() => {
+    if (boardPaused) return;
+    const timer = setInterval(() => {
+      setActiveBoardTab((prev) => {
+        const idx = BOARD_ORDER.indexOf(prev);
+        return BOARD_ORDER[(idx + 1) % BOARD_ORDER.length];
+      });
+    }, BOARD_CYCLE_MS);
+    return () => clearInterval(timer);
+  }, [boardPaused]);
 
   const board = WHITEBOARD_TABS[activeBoardTab];
   const visibleMentors = MENTORS.filter((m) => m.category === mentorCategory);
@@ -404,12 +439,16 @@ export default function AiMentorPage({ onRequestInvite }) {
           </div>
 
           {/* Floating Student Workspace Frame — Cleanly Centered on Mobile, Rich Split on Desktop */}
-          <div className="relative z-10 max-w-5xl mx-auto rounded-[28px] sm:rounded-[34px] bg-white border border-slate-200/90 shadow-[0_28px_78px_rgba(17,24,39,0.1)] overflow-hidden">
+          <div
+            onMouseEnter={() => setBoardPaused(true)}
+            onMouseLeave={() => setBoardPaused(false)}
+            className="relative z-10 max-w-5xl mx-auto rounded-[28px] sm:rounded-[34px] bg-white border border-slate-200/90 shadow-[0_28px_78px_rgba(17,24,39,0.1)] overflow-hidden"
+          >
             {/* Classroom Top Bar — Centered cleanly on mobile, left/right on tablet+desktop */}
-            <div className="px-4 sm:px-6 py-3.5 sm:py-3.5 bg-[#F8FAFC] border-b border-slate-200/80 flex flex-col items-center text-center md:flex-row md:justify-between md:text-left gap-3">
+            <div className="px-4 sm:px-6 py-3.5 bg-[#F8FAFC] border-b border-slate-200/80 flex flex-col items-center text-center md:flex-row md:justify-between md:text-left gap-3">
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
                 <span className="inline-flex items-center gap-2 font-['Outfit',sans-serif] text-[13px] font-extrabold text-[#111827]">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#1CC84C] shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#1CC84C] animate-pulse shrink-0" />
                   Growtopper AI Classroom
                 </span>
                 <span className="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#0F5132]">
@@ -418,27 +457,33 @@ export default function AiMentorPage({ onRequestInvite }) {
               </div>
 
               <div className="inline-flex items-center justify-center gap-1 bg-white p-1 rounded-full border border-slate-200 shadow-sm">
-                {Object.entries(WHITEBOARD_TABS).map(([key, tab]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => setActiveBoardTab(key)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all ${
-                      activeBoardTab === key
-                        ? 'bg-[#111827] text-white shadow-sm'
-                        : 'text-[#374151] hover:text-[#111827]'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
+                {BOARD_ORDER.map((key) => {
+                  const tab = WHITEBOARD_TABS[key];
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setActiveBoardTab(key)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all duration-300 ${
+                        activeBoardTab === key
+                          ? 'bg-[#111827] text-white shadow-sm'
+                          : 'text-[#374151] hover:text-[#111827]'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             {/* Split Body */}
             <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-              {/* Left 7 cols: Live Whiteboard */}
-              <div className="lg:col-span-7 rounded-2xl bg-[#F8FAFC] border border-slate-200 p-4 flex flex-col justify-between">
+              {/* Left 7 cols: Auto-Animating Live Whiteboard */}
+              <div
+                key={activeBoardTab}
+                className="lg:col-span-7 rounded-2xl bg-[#F8FAFC] border border-slate-200 p-4 flex flex-col justify-between gt-board-animate"
+              >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="inline-block px-3 py-1 rounded-lg bg-white border border-slate-200 font-mono text-xs sm:text-[13px] font-bold text-[#111827] whitespace-nowrap">
@@ -661,7 +706,7 @@ export default function AiMentorPage({ onRequestInvite }) {
           <div className="rounded-[28px] bg-white border border-slate-200/90 shadow-sm overflow-hidden">
             <div className="hidden md:grid grid-cols-12 bg-[#111827] text-white text-xs font-extrabold uppercase tracking-wider px-6 py-3.5">
               <div className="col-span-3">Daily Challenge</div>
-              <div className="col-span-4 text-rose-200">Regular Coaching / Apps</div>
+              <div className="col-span-4 text-rose-200">1-1 Human Tutors &amp; Apps</div>
               <div className="col-span-5 text-[#4ADE80]">Growtopper AI Mentor</div>
             </div>
 
@@ -669,7 +714,7 @@ export default function AiMentorPage({ onRequestInvite }) {
               {PARENT_COMPARISON.map((row) => (
                 <div
                   key={row.topic}
-                  className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-4 px-5 sm:px-6 py-4 sm:py-5 items-center"
+                  className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 px-5 sm:px-6 py-3.5 sm:py-4 items-center"
                 >
                   <div className="md:col-span-3 font-['Outfit',sans-serif] font-extrabold text-[15px] text-[#111827]">
                     {row.topic}
