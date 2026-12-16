@@ -20,6 +20,7 @@ const BlogList = React.lazy(() => import('./pages/BlogList'));
 const BlogPost = React.lazy(() => import('./pages/BlogPost'));
 const Oav2027Page = React.lazy(() => import('./pages/Oav2027Page'));
 const Jnv2027Page = React.lazy(() => import('./pages/Jnv2027Page'));
+const GuideDetailPage = React.lazy(() => import('./pages/GuideDetailPage'));
 
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -130,6 +131,7 @@ function App() {
           <Route path="/oav2027" element={<Oav2027Page onRequestInvite={openModal} />} />
           <Route path="/jnv2027" element={<Jnv2027Page onRequestInvite={openModal} />} />
           <Route path="/exams-scholarships" element={<ExamsScholarshipsPage onRequestInvite={openModal} />} />
+          <Route path="/exams-scholarships/guide/:id" element={<GuideDetailPage onRequestInvite={openModal} />} />
           <Route path="/aissee2027" element={<Aissee2027Page onRequestInvite={openModal} />} />
           <Route path="/shreshta2027" element={<Shreshta2027Page onRequestInvite={openModal} />} />
         </Routes>

@@ -5,8 +5,13 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Import the combined blogs data
+// Import the combined blogs & exams/scholarships guide data
 import { blogs } from './src/data/blogs.js';
+import { examsData, scholarshipsData } from './src/data/examsAndScholarshipsData.js';
+
+const dynamicGuides = [...examsData, ...scholarshipsData].filter(
+  (g) => g.link && g.link.startsWith('/exams-scholarships/guide/')
+);
 
 const distDir = path.resolve(__dirname, 'dist');
 const indexPath = path.resolve(distDir, 'index.html');
@@ -176,6 +181,25 @@ blogs.forEach(blog => {
 
 console.log(`Successfully generated static HTML pages for ${count} blogs!`);
 
+// --- 2b. GENERATE STATIC PAGES FOR EXAM & SCHOLARSHIP GUIDES ---
+let guideCount = 0;
+dynamicGuides.forEach(guide => {
+  const relPath = guide.link.replace(/^\//, '');
+  const specificDir = path.resolve(distDir, relPath);
+  if (!fs.existsSync(specificDir)) {
+    fs.mkdirSync(specificDir, { recursive: true });
+  }
+  const meta = {
+    title: `${guide.title} 2027 Guide | Growtopper`,
+    description: guide.tagline || `${guide.title} eligibility, 2026-2027 dates, syllabus/benefits, and step-by-step application guide.`,
+    image: 'https://growtopper.app/images/exams-preview.jpg',
+    urlPath: guide.link
+  };
+  fs.writeFileSync(path.resolve(specificDir, 'index.html'), generateHtml(meta));
+  guideCount++;
+});
+console.log(`Successfully generated static HTML pages for ${guideCount} exam/scholarship guides!`);
+
 
 // --- 3. APPEND BLOGS TO SITEMAP.XML ---
 const sitemapPath = path.resolve(__dirname, 'public/sitemap.xml');
@@ -197,6 +221,15 @@ if (sitemapContent) {
   <url>
     <loc>https://growtopper.app/blog/${blog.slug}</loc>
     <lastmod>${lastmod}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>`;
+  });
+  dynamicGuides.forEach(guide => {
+    blogUrls += `
+  <url>
+    <loc>https://growtopper.app${guide.link}</loc>
+    <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>`;
@@ -240,6 +273,12 @@ try {
       // Inline in blog routes
       blogs.forEach(blog => {
         const specificDir = path.resolve(blogDir, blog.slug);
+        inlineCssInFile(path.resolve(specificDir, 'index.html'));
+      });
+
+      // Inline in exam/scholarship guide routes
+      dynamicGuides.forEach(guide => {
+        const specificDir = path.resolve(distDir, guide.link.replace(/^\//, ''));
         inlineCssInFile(path.resolve(specificDir, 'index.html'));
       });
       
