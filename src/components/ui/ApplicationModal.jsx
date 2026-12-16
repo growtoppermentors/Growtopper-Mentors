@@ -244,7 +244,9 @@ export default function ApplicationModal({ isOpen, onClose }) {
             ...basePayload,
             parent_consent: true,
             consent_given_at: consentAudit.consentedAt,
-            consent_version: CONSENT_VERSION
+            consent_version: CONSENT_VERSION,
+            consent_id: consentAudit.consentId,
+            consent_signature: consentAudit.signature || null
           }
         ]);
 
@@ -675,9 +677,22 @@ export default function ApplicationModal({ isOpen, onClose }) {
                 </div>
 
                 {consentRecord && (
-                  <div className="w-full mb-5 rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-[11.5px] font-bold text-[#0F5132] flex items-center justify-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-[#1CC84C] shrink-0" />
-                    <span>Parental Consent Recorded ({consentRecord.consentId})</span>
+                  <div className="w-full mb-5 rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-[11.5px] font-bold text-[#0F5132] flex flex-wrap items-center justify-center gap-2">
+                    <span className="inline-flex items-center gap-1.5">
+                      <ShieldCheck className="w-4 h-4 text-[#1CC84C] shrink-0" />
+                      Parental Consent Recorded ({consentRecord.consentId})
+                    </span>
+                    <Link
+                      to={
+                        consentRecord.receiptToken
+                          ? `/privacy-rights?token=${encodeURIComponent(consentRecord.receiptToken)}`
+                          : '/privacy-rights'
+                      }
+                      onClick={onClose}
+                      className="underline font-extrabold text-[#0F5132]"
+                    >
+                      View Signed Receipt
+                    </Link>
                   </div>
                 )}
                 

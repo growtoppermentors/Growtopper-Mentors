@@ -152,14 +152,21 @@ const mainPages = [
     {
       path: '/privacy-policy',
       title: 'Privacy Policy | Growtopper Mentors',
-      description: 'Read the privacy policy and data protection guidelines for Growtopper Mentors.',
+      description: 'DPDP Act 2023 compliant Privacy Policy & Verifiable Parental Consent framework for Growtopper Education.',
       urlPath: '/privacy-policy',
+      image: 'https://www.growtopper.app/og-home.png'
+    },
+    {
+      path: '/privacy-rights',
+      title: 'DPDP Parent Rights & Consent Portal | Growtopper Mentors',
+      description: 'Verify signed DPDP Act 2023 parental consent receipts, request a student data summary, update details, withdraw consent, or file a grievance hassle-free.',
+      urlPath: '/privacy-rights',
       image: 'https://www.growtopper.app/og-home.png'
     },
     {
       path: '/terms-of-service',
       title: 'Terms of Service | Growtopper Mentors',
-      description: 'Read the terms of service and usage guidelines for Growtopper Mentors.',
+      description: 'Fair, transparent Terms of Service for parents, students & Growtopper Education across Mentorship, AI Classroom & Pricing.',
       urlPath: '/terms-of-service',
       image: 'https://www.growtopper.app/og-home.png'
     }

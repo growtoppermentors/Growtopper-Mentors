@@ -36,9 +36,9 @@ export default function PrivacyPolicy() {
       title: '3. Children’s Data & Verifiable Parental Consent (DPDP Act 2023, Sec. 9)',
       content: `Growtopper serves students in Grades 6–12, who are minors under 18 years of age under Indian law. We strictly uphold Section 9 of the Digital Personal Data Protection Act, 2023:
 • Mandatory Parental Consent Pop-up: Every student data-collection form, clarity-call checkout, or AI Classroom launch displays a Verifiable Parental Consent gate requiring affirmative confirmation from a parent or lawful guardian before any minor student details are accepted or stored.
-• Database Consent Audit Trail: Every confirmed consent is recorded with a Consent ID, guardian confirmation, timestamp, and policy version so parents have transparent proof of authorization.
+• Database Consent Audit Trail & Non-Repudiation: Every confirmed consent generates a server-stamped UTC timestamp, privacy-safe network/device digest, consent statement hash, and HMAC-SHA256 signed Receipt Token logged into our append-only consent ledger so parental authorization is verifiable and protected against repudiation.
 • Zero Behavioral Tracking or Targeted Ads for Minors: We strictly prohibit profiling, behavioral monitoring, or targeted commercial advertising directed at children under 18.
-• Right to Immediate Revocation: Any parent/guardian may revoke consent and demand complete erasure of their child's records at any time by writing to Support@growtopper.app.`
+• Right to Immediate Revocation: Any parent/guardian may revoke consent and demand complete erasure of their child's records at any time via /privacy-rights or Support@growtopper.app.`
     },
     {
       title: '4. AI Classroom Voice, Camera & Content Safeguards',
@@ -151,6 +151,14 @@ Response Standard: Every valid parent or user request is acknowledged within 48 
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#1CC84C] shrink-0" />
                   <span>30-Day Data Deletion Right</span>
                 </div>
+              </div>
+              <div className="pt-1">
+                <Link
+                  to="/privacy-rights"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#111827] hover:bg-black text-white text-xs font-extrabold transition-colors"
+                >
+                  Open DPDP Parent Rights &amp; Consent Receipt Portal →
+                </Link>
               </div>
             </div>
           </div>

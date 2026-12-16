@@ -142,6 +142,14 @@ Office: Bhubaneswar, Odisha, India`
                   <span>No Auto-Debit Traps</span>
                 </div>
               </div>
+              <div className="pt-1">
+                <Link
+                  to="/privacy-rights"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#111827] hover:bg-black text-white text-xs font-extrabold transition-colors"
+                >
+                  Open DPDP Parent Rights &amp; Consent Receipt Portal →
+                </Link>
+              </div>
             </div>
           </div>
 

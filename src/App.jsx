@@ -7,6 +7,7 @@ const ParentConsentModal = React.lazy(() => import('./components/ui/ParentConsen
 const LiveNotification = React.lazy(() => import('./components/ui/LiveNotification'));
 const SyllabusPage = React.lazy(() => import('./pages/SyllabusPage'));
 const PrivacyPolicy = React.lazy(() => import('./pages/PrivacyPolicy'));
+const DpdpRightsPage = React.lazy(() => import('./pages/DpdpRightsPage'));
 const ExamsScholarshipsPage = React.lazy(() => import('./pages/ExamsScholarshipsPage'));
 const Aissee2027Page = React.lazy(() => import('./pages/Aissee2027Page'));
 const Shreshta2027Page = React.lazy(() => import('./pages/Shreshta2027Page'));
@@ -143,6 +144,7 @@ function AppRoutes() {
           <Route path="/30-days-growth-challenge" element={<OldHomePage openModal={openModal} />} />
           <Route path="/syllabus" element={<SyllabusPage onRequestInvite={openModal} />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/privacy-rights" element={<DpdpRightsPage onRequestInvite={openModal} />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
           <Route path="/pricing" element={<PricingPage onRequestInvite={openModal} />} />
           <Route path="/blog" element={<BlogList onRequestInvite={openModal} />} />

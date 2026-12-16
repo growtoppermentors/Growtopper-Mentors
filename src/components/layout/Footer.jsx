@@ -108,6 +108,7 @@ export default function Footer({ onRequestInvite }) {
                 {[
                   { label: 'Privacy Policy', href: '/privacy-policy' },
                   { label: 'Terms of Service', href: '/terms-of-service' },
+                  { label: 'DPDP Parent Rights', href: '/privacy-rights' },
                 ].map(l => (
                   <li key={l.label}>
                     <Link to={l.href} className="text-[13px] font-bold text-[#5A5E5B] hover:text-[#138F36] transition-colors">{l.label}</Link>

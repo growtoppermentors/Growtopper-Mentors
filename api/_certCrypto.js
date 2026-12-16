@@ -20,7 +20,7 @@ function getSigningSecret() {
   return process.env.CERT_SIGNING_SECRET || DERIVED_FALLBACK_SECRET;
 }
 
-function sha256Hex(value) {
+export function sha256Hex(value) {
   return crypto.createHash('sha256').update(String(value ?? '')).digest('hex');
 }
 
@@ -251,5 +251,70 @@ export function verifyCertificateToken(encoded, sig) {
     };
   } catch {
     return { valid: false, data: null };
+  }
+}
+
+export function signDpdpPayload(prefix, payloadObj) {
+  const payloadB64 = Buffer.from(JSON.stringify(payloadObj), 'utf8').toString('base64url');
+  const sig = crypto
+    .createHmac('sha256', getSigningSecret())
+    .update(`${prefix}:${payloadB64}`)
+    .digest('base64url')
+    .slice(0, 32);
+  return {
+    token: `${payloadB64}.${sig}`,
+    signature: sig
+  };
+}
+
+export function verifyDpdpToken(prefix, token) {
+  if (!token || typeof token !== 'string' || token.length > 4096) {
+    return { valid: false, data: null };
+  }
+  const parts = token.split('.');
+  if (parts.length !== 2) return { valid: false, data: null };
+  const [payloadB64, sig] = parts;
+  const expectedSig = crypto
+    .createHmac('sha256', getSigningSecret())
+    .update(`${prefix}:${payloadB64}`)
+    .digest('base64url')
+    .slice(0, 32);
+  if (!safeEqualStrings(sig, expectedSig)) {
+    return { valid: false, data: null };
+  }
+  try {
+    const parsed = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf8'));
+    if (!parsed || typeof parsed !== 'object') return { valid: false, data: null };
+    return { valid: true, data: parsed, signature: sig };
+  } catch {
+    return { valid: false, data: null };
+  }
+}
+
+export async function insertSupabaseRow(table, row) {
+  const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
+  const supabaseKey =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_ANON_KEY ||
+    process.env.VITE_SUPABASE_ANON_KEY;
+
+  if (!supabaseUrl || !supabaseKey) {
+    return { persisted: false, reason: 'missing_supabase_env' };
+  }
+
+  try {
+    const res = await fetch(`${supabaseUrl.replace(/\/+$/, '')}/rest/v1/${encodeURIComponent(table)}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`,
+        Prefer: 'return=minimal'
+      },
+      body: JSON.stringify(row)
+    });
+    return { persisted: res.ok, status: res.status };
+  } catch {
+    return { persisted: false, reason: 'network_error' };
   }
 }
