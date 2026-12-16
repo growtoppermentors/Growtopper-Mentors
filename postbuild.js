@@ -76,7 +76,7 @@ const mainPages = [
   {
     path: '/aimentor',
     title: '1-1 AI Mentor | Voice Lessons, Live Whiteboard & Practice Tests | Growtopper',
-    description: 'Meet Growtopper AI Mentors for Class 1–12 (CBSE, ICSE, NCERT). 12 subject & life-skill mentors with live voice calls, step-by-step whiteboard, and mock tests.',
+    description: 'Meet Growtopper AI Mentors for Grades 6–12 (CBSE, ICSE, NCERT). 12 subject & life-skill mentors with live voice calls, step-by-step whiteboard, and mock tests.',
     urlPath: '/aimentor',
     image: 'https://www.growtopper.app/og-home.png'
   },

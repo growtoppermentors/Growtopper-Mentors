@@ -28,6 +28,7 @@ function AppRoutes() {
   const location = useLocation();
   const isUtilityPortal =
     location.pathname.startsWith('/certificate') || location.pathname.startsWith('/verify');
+  const hideLiveToast = isUtilityPortal || location.pathname === '/aimentor';
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
@@ -150,7 +151,7 @@ function AppRoutes() {
           <ApplicationModal isOpen={isModalOpen} onClose={closeModal} />
         </React.Suspense>
       )}
-      {!isUtilityPortal && (
+      {!hideLiveToast && (
         <React.Suspense fallback={null}>
           <LiveNotification />
         </React.Suspense>
