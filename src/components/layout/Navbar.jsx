@@ -1,8 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Menu, X, ArrowRight, ChevronRight, ChevronDown, Zap, Coins, BookOpen, Flame, GraduationCap, Bot } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { Menu, X, ArrowRight, ChevronRight, ChevronDown, Zap, Coins, BookOpen, Flame, GraduationCap, Bot, LogIn } from 'lucide-react';
+
+const AI_APP_URL = 'https://ai.growtopper.app';
 
 export default function Navbar() {
+  const { pathname } = useLocation();
+  const isAiMentorPage = pathname.replace(/\/+$/, '') === '/aimentor';
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileExploreOpen, setMobileExploreOpen] = useState(false);
@@ -147,22 +151,37 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* Unique Navbar CTA: Glowing AI Mentor Launch Button + Mobile Hamburger */}
+          {/* Unique Navbar CTA: On /aimentor shows Login + 3-Day Trial -> ai.growtopper.app; elsewhere shows AI Mentor [New] */}
           <div className="flex items-center gap-2 shrink-0">
-            <Link
-              to="/aimentor"
-              onClick={handleNavClick}
-              onMouseEnter={() => prefetchTarget('/aimentor')}
-              onTouchStart={() => prefetchTarget('/aimentor')}
-              className="nav-aimentor-glow inline-flex items-center gap-1.5 lg:gap-2 px-3 lg:px-5 py-1.5 lg:py-2.5 rounded-full text-[12px] lg:text-[13.5px] font-extrabold whitespace-nowrap border border-emerald-400/50"
-            >
-              <Bot className="w-3.5 lg:w-4 h-3.5 lg:h-4 text-[#86EFAC] shrink-0" />
-              <span>AI Mentor</span>
-              <span className="px-1.5 py-0.5 rounded-full bg-[#D9F99D] text-[#14532D] text-[9px] lg:text-[9.5px] font-black uppercase tracking-wider leading-none">
-                New
-              </span>
-              <ArrowRight className="hidden lg:inline w-4 h-4 text-[#86EFAC] shrink-0" />
-            </Link>
+            {isAiMentorPage ? (
+              <a
+                href={AI_APP_URL}
+                onClick={handleNavClick}
+                className="nav-aimentor-glow inline-flex items-center gap-1.5 lg:gap-2 px-2.5 lg:px-5 py-1.5 lg:py-2.5 rounded-full text-[11.5px] lg:text-[13.5px] font-extrabold whitespace-nowrap border border-emerald-400/50"
+              >
+                <LogIn className="w-3.5 lg:w-4 h-3.5 lg:h-4 text-[#86EFAC] shrink-0" />
+                <span>Log in</span>
+                <span className="px-1.5 lg:px-2 py-0.5 rounded-full bg-[#D9F99D] text-[#14532D] text-[9px] lg:text-[9.5px] font-black uppercase tracking-wider leading-none">
+                  3-Day Trial
+                </span>
+                <ArrowRight className="hidden lg:inline w-4 h-4 text-[#86EFAC] shrink-0" />
+              </a>
+            ) : (
+              <Link
+                to="/aimentor"
+                onClick={handleNavClick}
+                onMouseEnter={() => prefetchTarget('/aimentor')}
+                onTouchStart={() => prefetchTarget('/aimentor')}
+                className="nav-aimentor-glow inline-flex items-center gap-1.5 lg:gap-2 px-3 lg:px-5 py-1.5 lg:py-2.5 rounded-full text-[12px] lg:text-[13.5px] font-extrabold whitespace-nowrap border border-emerald-400/50"
+              >
+                <Bot className="w-3.5 lg:w-4 h-3.5 lg:h-4 text-[#86EFAC] shrink-0" />
+                <span>AI Mentor</span>
+                <span className="px-1.5 py-0.5 rounded-full bg-[#D9F99D] text-[#14532D] text-[9px] lg:text-[9.5px] font-black uppercase tracking-wider leading-none">
+                  New
+                </span>
+                <ArrowRight className="hidden lg:inline w-4 h-4 text-[#86EFAC] shrink-0" />
+              </Link>
+            )}
 
             {/* Mobile Hamburger */}
             <button
@@ -193,27 +212,51 @@ export default function Navbar() {
           
           {/* Nav Links Grid — Screen 3 pastel horizontal tiles */}
           <div className="px-4 pt-4 pb-4 flex flex-col gap-2.5">
-            <Link
-              to="/aimentor"
-              onClick={handleNavClick}
-              className="nav-aimentor-glow flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl border border-emerald-400/50"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
-                  <Bot className="w-4.5 h-4.5 text-[#86EFAC]" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-extrabold text-[15px] text-white tracking-tight">1-1 AI Mentor</span>
-                    <span className="px-2 py-0.5 rounded-full bg-[#D9F99D] text-[#14532D] text-[10px] font-black uppercase tracking-wider">
-                      New Launch
-                    </span>
+            {isAiMentorPage ? (
+              <a
+                href={AI_APP_URL}
+                onClick={handleNavClick}
+                className="nav-aimentor-glow flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl border border-emerald-400/50"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+                    <LogIn className="w-4.5 h-4.5 text-[#86EFAC]" />
                   </div>
-                  <div className="text-[12px] text-emerald-100 font-medium">3-Day Free Trial • Grades 6–12</div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-extrabold text-[15px] text-white tracking-tight">Log in to Classroom</span>
+                      <span className="px-2 py-0.5 rounded-full bg-[#D9F99D] text-[#14532D] text-[10px] font-black uppercase tracking-wider">
+                        3-Day Trial
+                      </span>
+                    </div>
+                    <div className="text-[12px] text-emerald-100 font-medium">Start Free • Grades 6–12</div>
+                  </div>
                 </div>
-              </div>
-              <ArrowRight className="w-4 h-4 text-[#86EFAC] shrink-0" />
-            </Link>
+                <ArrowRight className="w-4 h-4 text-[#86EFAC] shrink-0" />
+              </a>
+            ) : (
+              <Link
+                to="/aimentor"
+                onClick={handleNavClick}
+                className="nav-aimentor-glow flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl border border-emerald-400/50"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+                    <Bot className="w-4.5 h-4.5 text-[#86EFAC]" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-extrabold text-[15px] text-white tracking-tight">1-1 AI Mentor</span>
+                      <span className="px-2 py-0.5 rounded-full bg-[#D9F99D] text-[#14532D] text-[10px] font-black uppercase tracking-wider">
+                        New Launch
+                      </span>
+                    </div>
+                    <div className="text-[12px] text-emerald-100 font-medium">3-Day Free Trial • Grades 6–12</div>
+                  </div>
+                </div>
+                <ArrowRight className="w-4 h-4 text-[#86EFAC] shrink-0" />
+              </Link>
+            )}
             {navLinks.map((link, idx) => {
               const rowTints = [
                 'bg-[#D5EFEA]/75 border-[#B4E0D8]',
