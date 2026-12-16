@@ -403,7 +403,7 @@ export default function AiMentorPage({ onRequestInvite }) {
 
   return (
     <div className="min-h-[100dvh] bg-transparent text-[#111827] font-['Plus_Jakarta_Sans','Outfit',sans-serif] allow-select flex flex-col">
-      <Navbar onRequestInvite={onRequestInvite} />
+      <Navbar />
 
       <main className="flex-1 pt-24 sm:pt-28 pb-28">
         {/* 1. PREMIUM EDITORIAL HERO + CENTERED MOBILE CLASSROOM FRAME */}
@@ -595,7 +595,7 @@ export default function AiMentorPage({ onRequestInvite }) {
         </section>
 
         {/* 2. STRATEGIC 3-STEP SESSION FLOW (Clean Visual Loop) */}
-        <section className="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pb-16 md:pb-20">
+        <section className="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pb-16 sm:pb-20 lg:pb-24">
           <div className="text-center max-w-xl mx-auto mb-8">
             <h2 className="font-['Outfit',sans-serif] text-[26px] sm:text-[36px] font-extrabold text-[#111827] tracking-[-0.02em] leading-tight mb-2">
               How a{' '}
@@ -609,7 +609,7 @@ export default function AiMentorPage({ onRequestInvite }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
             {SESSION_FLOW.map((item) => {
               const Icon = item.Icon;
               return (
@@ -639,7 +639,7 @@ export default function AiMentorPage({ onRequestInvite }) {
         </section>
 
         {/* 3. INTERACTIVE DOUBT CONTROLS (Hands-On Parent & Student Proof) */}
-        <section className="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pb-16 md:pb-20">
+        <section className="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pb-16 sm:pb-20 lg:pb-24">
           <div className="rounded-[28px] bg-white border border-slate-200/90 p-6 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-5 text-center lg:text-left">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#0F5132] text-[11px] font-extrabold uppercase tracking-wider mb-3">
@@ -690,7 +690,7 @@ export default function AiMentorPage({ onRequestInvite }) {
         </section>
 
         {/* 4. CRYSTAL-CLEAR PARENT COMPARISON TABLE */}
-        <section className="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pb-16 md:pb-20">
+        <section className="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pb-16 sm:pb-20 lg:pb-24">
           <div className="text-center max-w-2xl mx-auto mb-8">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-slate-200 text-[#0F5132] text-[11px] font-extrabold uppercase tracking-wider mb-3 shadow-sm">
               <ShieldCheck className="w-3.5 h-3.5" /> Parent Decision Clarity
@@ -734,8 +734,8 @@ export default function AiMentorPage({ onRequestInvite }) {
         </section>
 
         {/* 5. TABBED 12-MENTOR TRACK EXPLORER (Clean 6-Card Grid — Zero Bloat) */}
-        <section id="mentors-grid" className="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-          <div className="flex flex-col items-center text-center md:flex-row md:items-end md:justify-between md:text-left gap-4 mb-7">
+        <section id="mentors-grid" className="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pb-16 sm:pb-20 lg:pb-24">
+          <div className="flex flex-col items-center text-center md:flex-row md:items-end md:justify-between md:text-left gap-4 mb-8 sm:mb-9">
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-[#0F5132] text-[11px] font-extrabold uppercase tracking-wider mb-2.5 shadow-sm">
                 <BookOpen className="w-3.5 h-3.5" /> Included in Your 3-Day Free Trial
@@ -769,11 +769,11 @@ export default function AiMentorPage({ onRequestInvite }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7">
             {visibleMentors.map((mentor) => (
               <div
                 key={mentor.id}
-                className={`rounded-[22px] border p-4 sm:p-5 flex flex-col justify-between shadow-sm ${mentor.cardBg}`}
+                className={`rounded-[22px] border p-5 flex flex-col justify-between shadow-sm ${mentor.cardBg}`}
               >
                 <div>
                   <div className="mb-3.5">
@@ -796,9 +796,9 @@ export default function AiMentorPage({ onRequestInvite }) {
         </section>
 
         {/* SECTION 5: PARENT GUARANTEE & 3-STEP FREE TRIAL CLOSING CTA */}
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-8">
+        <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
           <div className="rounded-[28px] sm:rounded-[34px] border border-emerald-200 bg-gradient-to-br from-[#ECFDF5] via-white to-[#F3EEFF] p-6 sm:p-10 shadow-[0_18px_48px_rgba(17,24,39,0.06)]">
-            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-7">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-8">
               <div className="max-w-xl">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-emerald-200 text-[#065F46] text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.08em] sm:tracking-[0.14em] mb-3 shadow-xs whitespace-nowrap">
                   <span className="w-2 h-2 rounded-full bg-[#1CC84C] shrink-0" />
@@ -826,7 +826,7 @@ export default function AiMentorPage({ onRequestInvite }) {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
               {[
                 {
                   step: '01',
