@@ -147,12 +147,24 @@ export default function Footer({ onRequestInvite }) {
 
           </div>
 
-          {/* Bottom bar */}
-          <div className="pt-6 border-t border-[#1D1E1C]/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left relative z-20">
-            <p className="text-[12px] font-medium text-[#5A5E5B]">
-              © {new Date().getFullYear()} Growtopper Education. All rights reserved. | growtopper.app
-            </p>
-            <p className="text-[11px] text-[#5A5E5B] font-medium">Made with ❤️ in Bhubaneswar, India</p>
+          {/* Bottom statutory trust & copyright bar */}
+          <div className="pt-6 border-t border-[#1D1E1C]/10 flex flex-col gap-3 relative z-20">
+            <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2 text-[11px] font-bold text-[#0F5132] bg-[#F3FBF7] border border-emerald-200/80 rounded-2xl px-4 py-2.5">
+              <span>DPDP Act 2023 Compliant • Verifiable Parental Consent • 3-Day Fair Refund Policy</span>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <Link to="/privacy-rights" className="underline hover:text-[#111827]">Parent Rights &amp; Receipt Portal</Link>
+                <a href="/.well-known/dpdp-compliance.json" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#111827]">Compliance Manifest</a>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+              <p className="text-[12px] font-medium text-[#5A5E5B]">
+                © {new Date().getFullYear()} Growtopper Education. All rights reserved. | growtopper.app
+              </p>
+              <p className="text-[11px] text-[#5A5E5B] font-medium">
+                Grievance Officer: Support@growtopper.app • Bhubaneswar, Odisha, India
+              </p>
+            </div>
           </div>
 
         </div>

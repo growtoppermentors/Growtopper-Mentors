@@ -1,0 +1,8 @@
+Contact: mailto:Support@growtopper.app
+Contact: tel:+917853988799
+Expires: 2027-12-31T18:29:59.000Z
+Preferred-Languages: en, hi
+Canonical: https://www.growtopper.app/.well-known/security.txt
+Policy: https://www.growtopper.app/privacy-policy
+Hiring: https://www.growtopper.app/
+# Child Safety & DPDP Act 2023 Parent Portal: https://www.growtopper.app/privacy-rights

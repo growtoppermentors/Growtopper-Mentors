@@ -1,7 +1,12 @@
 import {
+  buildCookieHeader,
+  createRateLimitToken,
   getClientIp,
   getClientUaFingerprint,
   insertSupabaseRow,
+  isHttpsRequest,
+  parseCookies,
+  parseRateLimitToken,
   readJsonBody,
   sha256Hex,
   signDpdpPayload,
@@ -15,6 +20,10 @@ const VALID_REQUEST_TYPES = new Set([
   'nomination',
   'grievance'
 ]);
+
+const DPDP_REQ_RL_COOKIE = 'gt_dpdp_req_rl';
+const DPDP_WINDOW_SEC = 10 * 60;
+const DPDP_MAX_BURST = 15;
 
 function setApiHeaders(res) {
   res.setHeader('Cache-Control', 'no-store, private, max-age=0');
@@ -44,6 +53,20 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  const nowSec = Math.floor(Date.now() / 1000);
+  const cookies = parseCookies(req.headers?.cookie || '');
+  const rl = parseRateLimitToken(cookies[DPDP_REQ_RL_COOKIE]);
+  const windowActive = rl.l > nowSec;
+  const nextCount = windowActive ? rl.c + 1 : 1;
+  const nextLock = windowActive ? rl.l : nowSec + DPDP_WINDOW_SEC;
+  res.setHeader(
+    'Set-Cookie',
+    buildCookieHeader(DPDP_REQ_RL_COOKIE, createRateLimitToken(nextCount, nextLock), isHttpsRequest(req), DPDP_WINDOW_SEC)
+  );
+  if (nextCount > DPDP_MAX_BURST) {
+    return res.status(429).json({ error: 'Rate limit exceeded. Please wait before submitting another request.' });
+  }
+
   const body = await readJsonBody(req);
   const requestType = clamp(body?.requestType || '', 40);
   if (!VALID_REQUEST_TYPES.has(requestType)) {
@@ -61,6 +84,9 @@ export default async function handler(req, res) {
     return res.status(400).json({
       error: 'Parent/guardian name and either registered email or mobile number are required.'
     });
+  }
+  if (contactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
+    return res.status(400).json({ error: 'Enter a valid email address.' });
   }
 
   const submittedAt = new Date().toISOString();

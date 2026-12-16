@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0",
+  "dataFiduciary": {
+    "legalName": "Growtopper Education",
+    "brandName": "Growtopper Mentors",
+    "founder": "Subhasis Swain",
+    "website": "https://www.growtopper.app",
+    "classroomOrigin": "https://ai.growtopper.app",
+    "countryOfOrigin": "India",
+    "registeredPlaceOfBusiness": "Bhubaneswar, Odisha, India"
+  },
+  "grievanceOfficer": {
+    "role": "Grievance & Data Protection Officer",
+    "email": "Support@growtopper.app",
+    "telephone": "+91-78539-88799",
+    "address": "Bhubaneswar, Odisha, India",
+    "acknowledgementSlaHours": 48,
+    "resolutionSlaDays": 15
+  },
+  "regulatoryFrameworks": [
+    "Digital Personal Data Protection Act, 2023 (India)",
+    "Information Technology Act, 2000 & IT Intermediary Rules, 2021",
+    "CERT-In Cyber Security Directions, 2022",
+    "Consumer Protection (E-Commerce) Rules, 2020",
+    "CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023"
+  ],
+  "childSafetyCommitments": {
+    "targetAudience": "School Students in Grades 6-12 (under 18)",
+    "verifiableParentalConsentRequired": true,
+    "consentPolicyVersion": "2026-12-DPDP-v1",
+    "consentNonRepudiation": "Server UTC timestamp + salted IP/UA SHA-256 digests + notice hash + HMAC-SHA256 signed receipt token + append-only ledger",
+    "behavioralTrackingOfMinors": false,
+    "targetedAdvertisingToMinors": false,
+    "darkPatternsProhibited": true
+  },
+  "publicEndpoints": {
+    "privacyPolicy": "https://www.growtopper.app/privacy-policy",
+    "termsOfService": "https://www.growtopper.app/terms-of-service",
+    "parentRightsPortal": "https://www.growtopper.app/privacy-rights",
+    "consentVerificationApi": "https://www.growtopper.app/api/dpdp-consent",
+    "rightsRequestApi": "https://www.growtopper.app/api/dpdp-request",
+    "certificateVerificationPortal": "https://www.growtopper.app/verify"
+  },
+  "lastReviewed": "2026-12-16"
+}

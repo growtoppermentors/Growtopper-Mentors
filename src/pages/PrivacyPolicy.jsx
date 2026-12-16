@@ -81,15 +81,21 @@ export default function PrivacyPolicy() {
 • Lodge a grievance directly with our Grievance Officer prior to approaching the Data Protection Board of India`
     },
     {
-      title: '10. Grievance Officer & Contact Information',
-      content: `In compliance with the Information Technology Act, 2000, Consumer Protection (E-Commerce) Rules, 2020, and the DPDP Act, 2023, grievances, consent withdrawals, or privacy inquiries may be addressed to:
+      title: '10. Data Breach Notification & Cross-Border Safeguards',
+      content: `• Security Incident & CERT-In / DPDP Sec. 8(6) Protocol: In the unlikely event of any personal data breach, Growtopper Education commits to prompt incident containment under CERT-In Cyber Security Directions (2022) and timely statutory notification to the Data Protection Board of India and affected parents/guardians.
+• Data Localization & Cross-Border Rules (DPDP Act Sec. 16): Personal data is hosted on encrypted servers with strict contractual and technical safeguards, strictly compliant with Indian government notifications on cross-border data transfers.`
+    },
+    {
+      title: '11. Grievance Officer, Fiduciary Identity & Public Manifest',
+      content: `In compliance with the Digital Personal Data Protection Act, 2023, Information Technology Act, 2000 & IT Rules, 2021, and Consumer Protection (E-Commerce) Rules, 2020:
 
-Grievance Officer — Growtopper Education
-Email: Support@growtopper.app
-Phone: +91 78539 88799
-Office: Bhubaneswar, Odisha, India
+Data Fiduciary: Growtopper Education (Founder: Subhasis Swain)
+Grievance & Data Protection Officer: Support@growtopper.app
+Contact Telephone: +91 78539 88799
+Registered Office: Bhubaneswar, Odisha, India
+Compliance Manifest: https://www.growtopper.app/.well-known/dpdp-compliance.json
 
-Response Standard: Every valid parent or user request is acknowledged within 48 hours and resolved fairly within 15 calendar days.`
+Response Standard: Every valid parent or user request submitted via /privacy-rights or Support@growtopper.app is acknowledged within 48 hours and resolved fairly within 15 calendar days.`
     }
   ];
 

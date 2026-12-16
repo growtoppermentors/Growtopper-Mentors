@@ -95,6 +95,18 @@ function downloadReceiptText(receipt) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+function downloadReceiptJson(payload) {
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Growtopper-DPDP-Audit-${payload.consentId || payload.id || 'Proof'}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export default function DpdpRightsPage({ onRequestInvite }) {
   usePageMeta({
     title: 'DPDP Parent Rights & Consent Portal | Growtopper Mentors',
@@ -147,7 +159,16 @@ export default function DpdpRightsPage({ onRequestInvite }) {
       });
       const json = await res.json();
       if (json?.valid && json?.data) {
-        setVerifyState({ status: 'valid', data: { ...json.data, signature: json.signature } });
+        setVerifyState({
+          status: 'valid',
+          data: {
+            ...json.data,
+            signature: json.signature,
+            receiptDigest: json.receiptDigest,
+            legalStatement: json.legalStatement,
+            regulatoryBasis: json.regulatoryBasis
+          }
+        });
       } else {
         setVerifyState({ status: 'invalid', data: null });
       }
@@ -440,16 +461,35 @@ export default function DpdpRightsPage({ onRequestInvite }) {
                       <strong>Timestamp:</strong> {formatDateTime(verifyState.data.at)}
                     </div>
                     <div className="text-emerald-900">
+                      <strong>Policy Version / Notice Hash:</strong>{' '}
+                      <span className="font-mono">{verifyState.data.ver || '2026-12-DPDP-v1'} / {verifyState.data.sh || '—'}</span>
+                    </div>
+                    <div className="text-emerald-900">
                       <strong>Network / Device Digest:</strong>{' '}
                       <span className="font-mono">{verifyState.data.ip || '—'} / {verifyState.data.ua || '—'}</span>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => downloadReceiptText(verifyState.data)}
-                      className="mt-2 w-full py-2 rounded-xl bg-white border border-emerald-300 text-emerald-900 font-bold inline-flex items-center justify-center gap-1.5"
-                    >
-                      <Download className="w-3.5 h-3.5" /> Download Receipt Proof (.txt)
-                    </button>
+                    {verifyState.data.legalStatement && (
+                      <div className="mt-1.5 p-2.5 rounded-xl bg-white/85 border border-emerald-200/80 text-[11px] text-slate-700 leading-snug">
+                        <strong className="text-emerald-950 block mb-0.5">Verified Consent Statement:</strong>
+                        {verifyState.data.legalStatement}
+                      </div>
+                    )}
+                    <div className="grid grid-cols-2 gap-2 mt-2">
+                      <button
+                        type="button"
+                        onClick={() => downloadReceiptText(verifyState.data)}
+                        className="py-2 px-2 rounded-xl bg-white border border-emerald-300 text-emerald-900 font-bold inline-flex items-center justify-center gap-1 text-[11px]"
+                      >
+                        <Download className="w-3.5 h-3.5" /> Receipt (.txt)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => downloadReceiptJson(verifyState.data)}
+                        className="py-2 px-2 rounded-xl bg-white border border-emerald-300 text-emerald-900 font-bold inline-flex items-center justify-center gap-1 text-[11px]"
+                      >
+                        <Download className="w-3.5 h-3.5" /> Audit JSON
+                      </button>
+                    </div>
                   </div>
                 )}
 

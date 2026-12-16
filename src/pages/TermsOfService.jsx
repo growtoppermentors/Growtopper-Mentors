@@ -73,13 +73,18 @@ By submitting an application, booking a call, granting parental consent, or acce
       content: `These Terms are governed by the laws of India. In keeping with our commitment to fairness, any concern or dispute shall first be addressed through good-faith written resolution via our Grievance Officer within 30 calendar days. Should an issue remain unresolved, it shall be subject to the exclusive jurisdiction of competent courts in Bhubaneswar, Odisha, India.`
     },
     {
-      title: '10. Policy Updates & Grievance Contact',
-      content: `We may update these Terms from time to time to reflect new features or Indian regulatory updates; material updates will be posted with a revised Effective Date. Continued platform use indicates acceptance of updated Terms.
+      title: '10. Consumer Protection, Anti-Dark-Pattern & Grievance Disclosure',
+      content: `In strict compliance with the Consumer Protection (E-Commerce) Rules, 2020 and CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023:
+• Zero Dark Patterns Guarantee: Growtopper never uses false urgency timers tied to fake expirations, hidden basket additions, forced subscription continuity traps, or disguised advertisements.
+• Mandatory Service Provider Identity:
+  Service Provider: Growtopper Education (Founder: Subhasis Swain)
+  Country of Origin of Service: India
+  Place of Business: Bhubaneswar, Odisha, India
+  Grievance Officer & Customer Care: Support@growtopper.app | +91 78539 88799
+  Parent Rights Portal: https://www.growtopper.app/privacy-rights
+  Compliance Manifest: https://www.growtopper.app/.well-known/dpdp-compliance.json
 
-Contact & Grievance Officer — Growtopper Education
-Email: Support@growtopper.app
-Phone: +91 78539 88799
-Office: Bhubaneswar, Odisha, India`
+We may update these Terms periodically to reflect new platform services or statutory guidance. Continued use after notice indicates acceptance.`
     }
   ];
 
