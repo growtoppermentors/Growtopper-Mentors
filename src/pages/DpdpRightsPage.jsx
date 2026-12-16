@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
   CheckCircle2,
+  ChevronDown,
   Clock,
   Download,
   FileCheck2,
@@ -281,29 +282,28 @@ export default function DpdpRightsPage({ onRequestInvite }) {
 
               <form onSubmit={handleRequestSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-extrabold text-slate-700 mb-2">
+                  <label htmlFor="dpdp-request-type" className="block text-xs font-extrabold text-slate-700 mb-1.5">
                     Select Request Type <span className="text-rose-500">*</span>
                   </label>
-                  <div className="grid grid-cols-1 gap-2">
-                    {REQUEST_OPTIONS.map((opt) => {
-                      const active = requestType === opt.id;
-                      return (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => setRequestType(opt.id)}
-                          className={`text-left p-3 rounded-xl border transition-all ${
-                            active
-                              ? 'border-[#1CC84C] bg-emerald-50/70 ring-2 ring-emerald-100'
-                              : 'border-slate-200 bg-slate-50/50 hover:bg-white'
-                          }`}
-                        >
-                          <div className="text-[13px] font-extrabold text-[#111827]">{opt.label}</div>
-                          <div className="text-[11.5px] text-slate-500 font-medium mt-0.5">{opt.desc}</div>
-                        </button>
-                      );
-                    })}
+                  <div className="relative">
+                    <select
+                      id="dpdp-request-type"
+                      required
+                      value={requestType}
+                      onChange={(e) => setRequestType(e.target.value)}
+                      className="w-full appearance-none pl-4 pr-10 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#1CC84C] focus:ring-2 focus:ring-emerald-100 outline-none text-sm font-bold text-[#111827] transition-all cursor-pointer"
+                    >
+                      {REQUEST_OPTIONS.map((opt) => (
+                        <option key={opt.id} value={opt.id}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
+                  <p className="mt-2 text-[11.5px] font-medium text-[#0F5132] bg-emerald-50/75 border border-emerald-200/70 rounded-xl px-3 py-2 leading-snug">
+                    {REQUEST_OPTIONS.find((o) => o.id === requestType)?.desc}
+                  </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
