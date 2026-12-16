@@ -233,6 +233,7 @@ const MENTORS = [
     hair: '#111827',
     glasses: true,
     bindi: true,
+    bobHair: true,
     boardType: 'career',
     desc: 'Helps students discover world-class careers across science, commerce, design, law, AI & global universities with a clear roadmap.'
   }
@@ -385,71 +386,125 @@ function MentorPortrait({ mentor }) {
       )}
 
       {/* Character Bust Centered */}
-      {/* Back Hair for Long Hair */}
-      {mentor.bindi && !mentor.hairBun && (
-        <path d="M 102 68 Q 102 32 140 32 Q 178 32 178 68 L 178 95 L 102 95 Z" fill={mentor.hair} />
+      {/* 1. Back Hair */}
+      {mentor.bindi && !mentor.hairBun && !mentor.bobHair && (
+        <path
+          d="M 107 68 C 107 34, 173 34, 173 68 L 173 106 Q 140 112 107 106 Z"
+          fill={mentor.hair}
+        />
+      )}
+      {mentor.bobHair && (
+        <path
+          d="M 108 66 C 108 32, 172 32, 172 66 L 170 98 Q 140 103 110 98 Z"
+          fill={mentor.hair}
+        />
       )}
       {mentor.hairBun && (
-        <circle cx="140" cy="30" r="13" fill={mentor.hair} />
+        <>
+          <circle cx="140" cy="28" r="13" fill={mentor.hair} />
+          <path d="M 111 66 C 111 35, 169 35, 169 66 Z" fill={mentor.hair} />
+        </>
       )}
 
-      {/* Shoulders / Attire */}
-      <path d="M 88 128 C 90 104, 114 96, 140 96 C 166 96, 190 104, 192 128 Z" fill={mentor.shirtColor} />
+      {/* 2. Shoulders / Attire */}
+      <path d="M 88 128 C 90 103, 114 96, 140 96 C 166 96, 190 103, 192 128 Z" fill={mentor.shirtColor} />
       {mentor.sariStripe && (
-        <path d="M 108 128 L 128 97 L 141 97 L 122 128 Z" fill={mentor.sariStripe} opacity="0.9" />
+        <path d="M 106 128 L 127 97 L 141 97 L 121 128 Z" fill={mentor.sariStripe} opacity="0.92" />
       )}
 
-      {/* Neck & Collar */}
-      <rect x="131" y="83" width="18" height="17" rx="6" fill={mentor.skin} />
-      <polygon points="124,96 140,109 156,96" fill="#FDE68A" opacity="0.35" />
+      {/* 3. Neck & Collar */}
+      <rect x="131" y="86" width="18" height="15" rx="6" fill={mentor.skin} />
+      <path d="M 131 92 Q 140 97 149 92 L 149 87 L 131 87 Z" fill="#000000" opacity="0.1" />
+      <polygon points="124,96 140,108 156,96" fill="#FFFFFF" opacity="0.22" />
 
-      {/* Face */}
-      <ellipse cx="140" cy="65" rx="26" ry="28" fill={mentor.skin} />
+      {/* 4. Ears */}
+      <ellipse cx="115.5" cy="70" rx="4.2" ry="6.5" fill={mentor.skin} />
+      <ellipse cx="164.5" cy="70" rx="4.2" ry="6.5" fill={mentor.skin} />
 
-      {/* Top Hair */}
+      {/* 5. Face Oval */}
+      <ellipse cx="140" cy="69" rx="24" ry="25.5" fill={mentor.skin} />
+
+      {/* 6. Soft Cheeks & Nose */}
+      <ellipse cx="124" cy="74" rx="4.5" ry="2.6" fill="#F472B6" opacity="0.22" />
+      <ellipse cx="156" cy="74" rx="4.5" ry="2.6" fill="#F472B6" opacity="0.22" />
       <path
-        d="M 113 60 C 113 36, 167 36, 167 60 C 158 49, 122 49, 113 60 Z"
-        fill={mentor.hair}
+        d="M 140 65 L 138.5 72 Q 140 73.5 142 72"
+        fill="none"
+        stroke="#7C2D12"
+        strokeOpacity="0.35"
+        strokeWidth="1.6"
+        strokeLinecap="round"
       />
 
-      {/* Tilak if Acharya Vedant */}
-      {mentor.tilak && (
-        <line x1="140" y1="49" x2="140" y2="56" stroke="#EA580C" strokeWidth="2.6" strokeLinecap="round" />
-      )}
-
-      {/* Bindi */}
-      {mentor.bindi && <circle cx="140" cy="54" r="2.1" fill="#DC2626" />}
-
-      {/* Eyes */}
-      <circle cx="129" cy="63" r="2.6" fill="#1E1B18" />
-      <circle cx="151" cy="63" r="2.6" fill="#1E1B18" />
-
-      {/* Glasses */}
-      {mentor.glasses && (
-        <g stroke="#1E293B" strokeWidth="1.8" fill="none">
-          <circle cx="129" cy="63" r="7.2" />
-          <circle cx="151" cy="63" r="7.2" />
-          <line x1="136.2" y1="63" x2="143.8" y2="63" />
-        </g>
-      )}
-
-      {/* Beard */}
-      {mentor.beard && (
+      {/* 7. Full Crown Hair (Properly covers top skull dome with zero headband gap) */}
+      {mentor.bindi ? (
         <path
-          d="M 117 69 C 118 89, 162 89, 163 69 C 156 79, 124 79, 117 69 Z"
-          fill="#1E1B18"
-          opacity="0.92"
+          d="M 114 66 C 112 29, 168 29, 166 66 C 164 52, 152 44, 140 50 C 128 44, 116 52, 114 66 Z"
+          fill={mentor.hair}
+        />
+      ) : (
+        <path
+          d="M 114.5 63 C 113 27, 167 27, 165.5 63 C 163.5 52, 155 44, 140 44 C 125 44, 116.5 52, 114.5 63 Z"
+          fill={mentor.hair}
         />
       )}
 
-      {/* Smile */}
-      <path
-        d="M 132 76 Q 140 82 148 76"
-        fill="none"
-        stroke={mentor.beard ? '#FFFFFF' : '#7C2D12'}
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
+      {/* Priya Ma'am sleek side-bob cheek strands */}
+      {mentor.bobHair && (
+        <>
+          <path d="M 112 58 L 118 58 L 118 96 L 110 96 Z" fill={mentor.hair} />
+          <path d="M 162 58 L 168 58 L 170 96 L 162 96 Z" fill={mentor.hair} />
+        </>
+      )}
+
+      {/* 8. Eyebrows */}
+      <path d="M 124 58.5 Q 129.5 56 134.5 58.5" fill="none" stroke={mentor.hair} strokeWidth="1.7" strokeLinecap="round" />
+      <path d="M 145.5 58.5 Q 150.5 56 156 58.5" fill="none" stroke={mentor.hair} strokeWidth="1.7" strokeLinecap="round" />
+
+      {/* Tilak / Bindi */}
+      {mentor.tilak && (
+        <line x1="140" y1="50" x2="140" y2="58" stroke="#EA580C" strokeWidth="2.6" strokeLinecap="round" />
+      )}
+      {mentor.bindi && <circle cx="140" cy="56" r="2" fill="#DC2626" />}
+
+      {/* 9. Eyes with glint */}
+      <circle cx="129.5" cy="65" r="2.7" fill="#1E1B18" />
+      <circle cx="150.5" cy="65" r="2.7" fill="#1E1B18" />
+      <circle cx="130.4" cy="64.1" r="0.85" fill="#FFFFFF" />
+      <circle cx="151.4" cy="64.1" r="0.85" fill="#FFFFFF" />
+
+      {/* 10. Glasses with temple arms */}
+      {mentor.glasses && (
+        <g stroke="#1E293B" strokeWidth="1.7" fill="none">
+          <circle cx="129.5" cy="65" r="7.2" />
+          <circle cx="150.5" cy="65" r="7.2" />
+          <line x1="136.7" y1="65" x2="143.3" y2="65" />
+          <line x1="116" y1="65" x2="122.3" y2="65" />
+          <line x1="157.7" y1="65" x2="164" y2="65" />
+        </g>
+      )}
+
+      {/* 11. Beard hugging jawline cleanly */}
+      {mentor.beard && (
+        <path
+          d="M 116 69 C 117 95, 163 95, 164 69 L 160 69 C 157 77, 149 77, 140 77 C 131 77, 123 77, 120 69 Z"
+          fill="#1E1B18"
+          opacity="0.94"
+        />
+      )}
+
+      {/* 12. Warm Smile */}
+      {mentor.beard ? (
+        <path d="M 134 81 Q 140 85.5 146 81 Z" fill="#FFFFFF" />
+      ) : (
+        <path
+          d="M 133 80 Q 140 85 147 80"
+          fill="none"
+          stroke="#7C2D12"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      )}
     </svg>
   );
 }
