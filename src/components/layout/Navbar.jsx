@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Menu, X, ArrowRight, ChevronRight, ChevronDown, Zap, Coins, BookOpen, Flame, GraduationCap, Bot } from 'lucide-react';
 
-export default function Navbar({ onRequestInvite }) {
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileExploreOpen, setMobileExploreOpen] = useState(false);
@@ -41,7 +41,6 @@ export default function Navbar({ onRequestInvite }) {
       name: 'Explore',
       isDropdown: true,
       children: [
-        { name: '1-1 AI Mentor', href: '/aimentor', Icon: Bot, desc: 'Live voice lessons & whiteboard' },
         { name: 'Blog & Resources', href: '/blog', Icon: BookOpen, desc: 'Insights for students & parents' },
         { name: 'Exams & Scholarships', href: '/exams-scholarships', Icon: GraduationCap, desc: 'Track OAV, JNV & more' },
       ]
@@ -78,10 +77,6 @@ export default function Navbar({ onRequestInvite }) {
     }
   };
 
-  const prefetchModal = () => {
-    import('../ui/ApplicationModal');
-  };
-
   return (
     <div ref={menuRef} className="fixed top-0 left-0 right-0 z-50">
 
@@ -93,21 +88,21 @@ export default function Navbar({ onRequestInvite }) {
             : 'bg-[#F6FBFA]/95 border-b border-[#1D1E1C]/5 py-4'
         }`}
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-5 xl:px-8 flex items-center justify-between gap-2">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
 
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 xl:gap-2.5 shrink-0 z-10 group" onClick={handleNavClick}>
+          <Link to="/" className="flex items-center gap-2.5 shrink-0 z-10 group" onClick={handleNavClick}>
             <div className="w-8 h-8 rounded-xl bg-[#1CC84C] flex items-center justify-center text-white shadow-[0_4px_12px_rgba(28,200,76,0.35)] group-hover:scale-105 transition-transform">
               <svg className="w-4.5 h-4.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             </div>
-            <span className="navbar-logo-text font-display font-black text-[18px] xl:text-[19px] tracking-tight text-[#1D1E1C]">growtopper</span>
+            <span className="navbar-logo-text font-display font-black text-[18px] sm:text-[19px] tracking-tight text-[#1D1E1C]">growtopper</span>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-2.5 xl:gap-6">
+          <nav className="hidden lg:flex items-center gap-7 xl:gap-8">
             {navLinks.map((link) => link.isDropdown ? (
               <div className="relative group" key={link.name}>
-                <button className="flex items-center gap-1 text-[12.5px] xl:text-[14px] font-bold text-[#4B504C] hover:text-[#1D1E1C] transition-colors py-2 whitespace-nowrap">
+                <button className="flex items-center gap-1 text-[14px] font-bold text-[#4B504C] hover:text-[#1D1E1C] transition-colors py-2 whitespace-nowrap">
                   {link.name} <ChevronDown className="w-3.5 h-3.5 transition-transform group-hover:rotate-180" />
                 </button>
                 {/* Dropdown Panel */}
@@ -145,38 +140,29 @@ export default function Navbar({ onRequestInvite }) {
                 to={link.href}
                 onMouseEnter={() => prefetchTarget(link.href)}
                 onTouchStart={() => prefetchTarget(link.href)}
-                className="text-[12.5px] xl:text-[14px] font-bold text-[#4B504C] hover:text-[#1D1E1C] transition-colors px-1 xl:px-2 py-1 rounded-lg hover:bg-white/60 whitespace-nowrap"
+                className="text-[14px] font-bold text-[#4B504C] hover:text-[#1D1E1C] transition-colors px-2 py-1 rounded-lg hover:bg-white/60 whitespace-nowrap"
               >
                 {link.name}
               </Link>
             ))}
           </nav>
 
-          {/* Right Actions: Glowing AI Mentor Launch Pill + Invite CTA / Mobile Menu */}
+          {/* Unique Navbar CTA: Glowing AI Mentor Launch Button + Mobile Hamburger */}
           <div className="flex items-center gap-2 shrink-0">
             <Link
               to="/aimentor"
               onClick={handleNavClick}
               onMouseEnter={() => prefetchTarget('/aimentor')}
               onTouchStart={() => prefetchTarget('/aimentor')}
-              className="nav-aimentor-glow inline-flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-full text-[11.5px] xl:text-[12.5px] font-extrabold whitespace-nowrap border border-emerald-400/50"
+              className="nav-aimentor-glow inline-flex items-center gap-1.5 lg:gap-2 px-3 lg:px-5 py-1.5 lg:py-2.5 rounded-full text-[12px] lg:text-[13.5px] font-extrabold whitespace-nowrap border border-emerald-400/50"
             >
-              <Bot className="w-3.5 h-3.5 text-[#86EFAC] shrink-0" />
+              <Bot className="w-3.5 lg:w-4 h-3.5 lg:h-4 text-[#86EFAC] shrink-0" />
               <span>AI Mentor</span>
-              <span className="px-1.5 py-0.5 rounded-full bg-[#D9F99D] text-[#14532D] text-[9px] xl:text-[9.5px] font-black uppercase tracking-wider leading-none">
+              <span className="px-1.5 py-0.5 rounded-full bg-[#D9F99D] text-[#14532D] text-[9px] lg:text-[9.5px] font-black uppercase tracking-wider leading-none">
                 New
               </span>
+              <ArrowRight className="hidden lg:inline w-4 h-4 text-[#86EFAC] shrink-0" />
             </Link>
-
-            {/* Desktop CTA */}
-            <button
-              onClick={onRequestInvite}
-              onMouseEnter={prefetchModal}
-              onTouchStart={prefetchModal}
-              className="hidden lg:inline-flex items-center gap-1.5 px-3.5 xl:px-5 py-2 xl:py-2.5 rounded-full pill-btn-ink text-[12px] xl:text-[13.5px] font-bold whitespace-nowrap"
-            >
-              Request Invite Only Access <ArrowRight className="w-3.5 xl:w-4 h-3.5 xl:h-4 shrink-0" />
-            </button>
 
             {/* Mobile Hamburger */}
             <button
@@ -206,7 +192,7 @@ export default function Navbar({ onRequestInvite }) {
         <div className="navbar-mobile-drawer bg-white/95 backdrop-blur-xl border-b border-[#1D1E1C]/10 shadow-xl shadow-black/[0.06] mx-0">
           
           {/* Nav Links Grid — Screen 3 pastel horizontal tiles */}
-          <div className="px-4 pt-4 pb-2 flex flex-col gap-2.5">
+          <div className="px-4 pt-4 pb-4 flex flex-col gap-2.5">
             <Link
               to="/aimentor"
               onClick={handleNavClick}
@@ -284,17 +270,6 @@ export default function Navbar({ onRequestInvite }) {
                 </Link>
               );
             })}
-          </div>
-
-          {/* CTA Button */}
-          <div className="px-4 pb-4 pt-2">
-            <button
-              onClick={() => { setMobileMenuOpen(false); onRequestInvite(); }}
-              onTouchStart={prefetchModal}
-              className="w-full py-3.5 rounded-full pill-btn-ink font-bold text-[14px] flex items-center justify-center gap-2 active:scale-[0.98]"
-            >
-              Request Invite Only Access <ArrowRight className="w-4 h-4" />
-            </button>
           </div>
 
         </div>
