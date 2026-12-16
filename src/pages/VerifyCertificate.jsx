@@ -60,8 +60,10 @@ export default function VerifyCertificate() {
       <div className="w-full max-w-lg rounded-[28px] bg-white border border-slate-200/90 shadow-lg p-7 sm:p-8">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#1CC84C] flex items-center justify-center text-white font-black text-sm">
-              ⚡
+            <div className="w-8 h-8 rounded-xl bg-[#1CC84C] flex items-center justify-center shadow-sm">
+              <svg viewBox="0 0 24 24" className="w-4 h-4 fill-white" aria-hidden="true">
+                <path d="M13 2L4.5 13.5H11.5L10 22L19.5 10.5H12.5L13 2Z" />
+              </svg>
             </div>
             <span className="font-extrabold text-lg tracking-tight">growtopper</span>
           </div>
