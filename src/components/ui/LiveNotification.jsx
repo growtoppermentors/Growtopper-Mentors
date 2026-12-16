@@ -42,6 +42,20 @@ const NOTIFICATIONS = generateNotifications();
 export default function LiveNotification() {
   const [current, setCurrent] = useState(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [canShowOnViewport, setCanShowOnViewport] = useState(false);
+
+  useEffect(() => {
+    const checkScroll = () => {
+      setCanShowOnViewport(window.innerWidth >= 768 || window.scrollY > 240);
+    };
+    checkScroll();
+    window.addEventListener('scroll', checkScroll, { passive: true });
+    window.addEventListener('resize', checkScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', checkScroll);
+      window.removeEventListener('resize', checkScroll);
+    };
+  }, []);
 
   useEffect(() => {
     let localIndex = 0; // use local variable for timeout closures
@@ -86,7 +100,7 @@ export default function LiveNotification() {
   return (
     <div 
       className={`fixed z-[90] bottom-4 left-4 right-4 sm:right-auto sm:bottom-6 sm:left-6 transition-all duration-700 ease-out pointer-events-none flex justify-center sm:justify-start ${
-        isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+        isVisible && canShowOnViewport ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
       }`}
     >
       <div className="bg-white border border-gray-200/80 shadow-[0_12px_40px_rgba(0,0,0,0.08)] rounded-[20px] p-3 sm:p-4 flex items-center gap-3.5 sm:gap-4 max-w-[340px] sm:max-w-[380px] w-full pointer-events-auto">

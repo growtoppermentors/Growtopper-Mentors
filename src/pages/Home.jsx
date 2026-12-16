@@ -64,11 +64,11 @@ export default function Home({ openModal }) {
       <Navbar onRequestInvite={openModal} />
       <main className="flex-1 w-full flex flex-col">
       {/* Hero Section (Full Viewport Mobile Presence + Balanced Desktop Layout) */}
-      <section className="px-4 sm:px-6 w-full flex flex-col items-center justify-between md:justify-center min-h-[100dvh] pt-[88px] md:pt-24 pb-6 md:pb-8 max-w-6xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-5 md:mb-6 w-full md:mt-auto">
+      <section className="px-4 sm:px-6 w-full flex flex-col items-center justify-evenly md:justify-center min-h-[100dvh] pt-[80px] md:pt-24 pb-6 md:pb-8 max-w-6xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-3 md:mb-6 w-full md:mt-auto">
           
           {/* Top Speech-Bubble Pill Callout (Brilliant Green Avatar + Lemon Bubble) */}
-          <div className="inline-flex items-center gap-2.5 mb-4 md:mb-5 mx-auto select-none">
+          <div className="inline-flex items-center gap-2.5 mb-3.5 md:mb-5 mx-auto select-none">
             <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[#1CC84C] flex items-center justify-center text-white shadow-[0_6px_16px_rgba(28,200,76,0.35)] rotate-[-4deg]">
               <Zap className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" />
             </div>
@@ -80,18 +80,18 @@ export default function Home({ openModal }) {
             </div>
           </div>
 
-          <h1 className="font-display text-[32px] sm:text-[36px] md:text-[42px] lg:text-[46px] font-black text-[#1D1E1C] leading-[1.14] tracking-tight mb-3 text-balance pb-1">
+          <h1 className="font-display text-[27px] min-[390px]:text-[30px] sm:text-[35px] md:text-[42px] lg:text-[46px] font-black text-[#1D1E1C] leading-[1.15] tracking-tight mb-2.5 md:mb-3 text-balance pb-1">
             Mentor for Everything.<br/>
             Get a mentor for <span className="whitespace-nowrap brand-shimmer-hero font-black">10X growth.</span>
           </h1>
-          <p className="text-[14px] sm:text-[15px] text-[#4B504C] font-medium leading-relaxed mt-2">
+          <p className="text-[13.5px] sm:text-[15px] text-[#4B504C] font-medium leading-relaxed mt-1.5 md:mt-2">
             Not a Coaching Class. Not an App.<br/>
             India's First Mentor-Led Student Growth Platform.
           </p>
         </div>
 
-        {/* Hero Action Box — Full Mobile Width & Proportional Height */}
-        <div className="relative w-full max-w-[420px] md:max-w-[330px] mx-auto mt-3 md:mt-0 md:mb-auto flex-1 md:flex-none flex flex-col max-h-[430px] md:max-h-none">
+        {/* Hero Action Box — Full Mobile Width & Clean Proportion */}
+        <div className="relative w-full max-w-[420px] md:max-w-[330px] mx-auto mt-2 md:mt-0 md:mb-auto flex flex-col">
           {/* Top Floating Pill */}
           <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#F7FAD4] text-[#1D1E1C] text-[9.5px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full z-20 shadow-sm border-[1.5px] border-[#C7EA56] flex items-center gap-2 whitespace-nowrap">
             <span className="w-1.5 h-1.5 rounded-full bg-[#1CC84C] animate-pulse"></span>
@@ -99,10 +99,10 @@ export default function Home({ openModal }) {
           </div>
 
           {/* Crisp Squared Bento Shell */}
-          <div className="flex-1 md:flex-none flex flex-col rounded-[30px] bg-white border border-[#1D1E1C]/10 shadow-[0_20px_55px_-12px_rgba(29,30,28,0.12),0_0_40px_rgba(167,243,231,0.35)] overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_25px_60px_-12px_rgba(29,30,28,0.15)]">
+          <div className="flex flex-col rounded-[30px] bg-white border border-[#1D1E1C]/10 shadow-[0_20px_55px_-12px_rgba(29,30,28,0.12),0_0_40px_rgba(167,243,231,0.35)] overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_25px_60px_-12px_rgba(29,30,28,0.15)]">
             
             {/* Upper Snow Canvas with Playful Floating Mini Bento Tiles */}
-            <div className="flex-1 md:flex-none bg-gradient-to-b from-[#F4FCFA] to-white px-6 pt-8 pb-5 relative flex flex-col items-center justify-center overflow-hidden min-h-[150px] md:min-h-0">
+            <div className="bg-gradient-to-b from-[#F4FCFA] to-white px-6 pt-9 pb-6 sm:pt-10 sm:pb-6 relative flex flex-col items-center justify-center overflow-hidden">
               {/* Floating Pastel Educational Chips (subtle left & right framing) */}
               <div className="absolute left-4 top-6 px-2.5 py-1 rounded-lg bg-[#E8ECFA] border border-[#CCD4F3] text-[#1D1E1C] text-[9.5px] font-black shadow-sm -rotate-6 flex items-center gap-1 pointer-events-none">
                 <Cpu className="w-2.5 h-2.5 text-[#4E14F9]" /> AI SWOT
