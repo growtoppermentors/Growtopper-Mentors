@@ -17,8 +17,8 @@ const initialBlogs = [
   {
     id: "ncert-new-ncf-textbooks-class-6-9-rollout-2027",
     slug: "ncert-new-ncf-textbooks-class-6-9-rollout-2027",
-    title: "New NCERT NCF Textbooks: Classes 6–9 Live &amp; Classes 10–11 Set for 2027–28",
-    excerpt: "NCERT’s phased rollout under NEP 2020 and NCF-SE 2023 is now active through Class 9 with activity-first books like Kaveri, Curiosity &amp; Ganit Prakash, while Classes 10 &amp; 11 transition in 2027–28.",
+    title: "New NCERT NCF Textbooks: Classes 6–9 Live & Classes 10–11 Set for 2027–28",
+    excerpt: "NCERT’s phased rollout under NEP 2020 and NCF-SE 2023 is now active through Class 9 with activity-first books like Kaveri, Curiosity & Ganit Prakash, while Classes 10 & 11 transition in 2027–28.",
     category: "Curriculum Update",
     readTime: "5 min read",
     date: "Dec 16, 2026",
@@ -30,7 +30,7 @@ const initialBlogs = [
   {
     id: "jee-main-2027-session-2-apaar-id-advisory",
     slug: "jee-main-2027-session-2-apaar-id-advisory",
-    title: "JEE Main 2027 Session 2 Opens Jan 5: NTA Advisory on APAAR ID &amp; Aadhaar KYC",
+    title: "JEE Main 2027 Session 2 Opens Jan 5: NTA Advisory on APAAR ID & Aadhaar KYC",
     excerpt: "Session 2 registration opens January 5–February 3, 2027. NTA confirms that 12-digit APAAR ID remains optional, while strict Class 10 marksheet and Aadhaar matching is essential.",
     category: "Competitive Exams",
     readTime: "4 min read",
@@ -43,7 +43,7 @@ const initialBlogs = [
   {
     id: "cbse-2027-practical-exams-internal-marks-guide",
     slug: "cbse-2027-practical-exams-internal-marks-guide",
-    title: "CBSE 2027 Practical Exams &amp; Marks Split: How to Secure Full Internal Credit",
+    title: "CBSE 2027 Practical Exams & Marks Split: How to Secure Full Internal Credit",
     excerpt: "Regular CBSE school practicals and internal assessments run from January 1 to February 13, 2027 under strict subject-wise 70/30 and 80/20 bifurcation rules.",
     category: "Board Exams",
     readTime: "4 min read",
