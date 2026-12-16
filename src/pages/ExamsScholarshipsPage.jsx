@@ -1498,7 +1498,7 @@ const ExamsScholarshipsPage = ({ onRequestInvite }) => {
                          </span>
                          <span className="text-gray-800 text-[12px] font-bold">{item.examFreq}</span>
                        </div>
-                       <a href={item.website.startsWith('http') ? item.website : `https://${item.website}`} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[11px] font-bold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-2.5 py-1.5 rounded-lg transition-colors">
+                       <a href={item.website.startsWith('http') ? item.website : `https://${item.website}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-[11px] font-bold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-2.5 py-1.5 rounded-lg transition-colors">
                          {item.website.replace(/^https?:\/\//, '').split('/')[0]} <ExternalLink className="w-3 h-3" />
                        </a>
                     </div>

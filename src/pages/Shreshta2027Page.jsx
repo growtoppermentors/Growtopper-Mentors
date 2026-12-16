@@ -112,7 +112,7 @@ const Shreshta2027Page = ({ onRequestInvite }) => {
       </section>
 
       {/* Sticky Navigation */}
-      <div className="hidden md:block sticky top-[72px] z-40 bg-white/80 backdrop-blur-md border-b border-gray-200 shadow-sm overflow-x-auto w-full max-w-[100vw]">
+      <div className="hidden md:block sticky top-[72px] z-40 bg-white/95 border-b border-gray-200 shadow-sm overflow-x-auto w-full max-w-[100vw]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-1 sm:gap-4 py-2 sm:py-3 shrink-0 whitespace-nowrap">
             {navItems.map((item) => (
@@ -546,7 +546,7 @@ const Shreshta2027Page = ({ onRequestInvite }) => {
                 <a 
                   href="https://exams.nta.nic.in/shreshta/"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="w-full py-4 rounded-xl bg-blue-600 text-white font-black text-[15px] hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 mb-3 shadow-lg shadow-blue-600/20"
                 >
                   Go to Official NTA Portal <ArrowRight className="w-4 h-4" />

@@ -83,7 +83,7 @@ Address: Bhubaneswar, India`
 
     <div className="min-h-[100dvh] bg-transparent">
       {/* Top Bar */}
-      <div className="bg-white/90 backdrop-blur-xl border-b border-[#1D1E1C]/8 sticky top-0 z-50 shadow-sm">
+      <div className="bg-white/95 border-b border-[#1D1E1C]/8 sticky top-0 z-50 shadow-sm">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <a href="/" className="flex items-center gap-2 text-[#1D1E1C] font-display font-black text-[18px]">
             <div className="w-8 h-8 rounded-xl bg-[#1CC84C] flex items-center justify-center text-white">

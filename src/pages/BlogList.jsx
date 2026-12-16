@@ -29,25 +29,24 @@ export default function BlogList({ onRequestInvite }) {
       <main className="pt-32 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         
         {/* Header */}
-        <div className="text-center md:text-left mb-14">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bubble-prompt text-[11px] font-black tracking-widest uppercase mb-4">
+        <div className="text-center md:text-left mb-10">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bubble-prompt text-[10.5px] font-black tracking-widest uppercase mb-4">
             Growtopper Journal
           </div>
-          <h1 className="font-display text-[36px] md:text-[54px] lg:text-[64px] font-black text-[#1D1E1C] tracking-tight leading-[1.05] mb-4">
+          <h1 className="font-display text-[32px] md:text-[42px] lg:text-[48px] font-black text-[#1D1E1C] tracking-tight leading-[1.08] mb-3.5">
             Insights for the <br className="hidden md:block" />
             <span className="brand-shimmer-hero font-black">future of education.</span>
           </h1>
-          <p className="text-[16px] md:text-[18px] font-medium text-[#4B504C] max-w-2xl">
+          <p className="text-[15px] md:text-[16px] font-medium text-[#4B504C] max-w-2xl">
             Expert strategies, current education news, and actionable advice to help your child navigate the modern academic landscape and build essential life skills.
           </p>
         </div>
 
         {/* Featured Blog (Large Card — Mint + White Split) */}
-        <Link to={`/blog/${featuredBlog.slug}`} className="group block mb-12 md:mb-20">
+        <Link to={`/blog/${featuredBlog.slug}`} className="group block mb-12 md:mb-16">
             <div className="bg-gradient-to-br from-white via-[#F6FBFA] to-[#D5EFEA]/70 rounded-[32px] p-4 md:p-5 lg:p-6 shadow-[0_14px_40px_rgba(29,30,28,0.06)] border border-[#B4E0D8] flex flex-col md:flex-row gap-5 md:gap-8 hover:shadow-xl transition-all duration-500 relative overflow-hidden items-center">
-              <div className="w-full md:w-1/2 aspect-[1200/630] rounded-[24px] overflow-hidden relative">
+              <div className="w-full md:w-1/2 aspect-[1200/630] rounded-[24px] overflow-hidden relative bg-white border border-[#CBECE3]">
                 <img src={featuredBlog.image} alt={featuredBlog.title} className="w-full h-full object-cover absolute inset-0 transform group-hover:scale-105 transition-transform duration-700 ease-out" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-60"></div>
               </div>
               
               <div className="w-full md:w-1/2 flex flex-col justify-center py-2 md:py-6 lg:py-8 md:pr-6 lg:pr-8">
@@ -86,15 +85,17 @@ export default function BlogList({ onRequestInvite }) {
             const p = cardPastels[idx % cardPastels.length];
             return (
               <Link key={blog.id} to={`/blog/${blog.slug}`} className={`group flex flex-col rounded-[28px] p-3 md:p-4 shadow-sm border ${p.bg} hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full`}>
-                <div className="w-full aspect-[1200/630] rounded-[20px] overflow-hidden mb-5 relative flex-shrink-0">
-                  <img src={blog.image} alt={blog.title} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out absolute inset-0" />
-                  <div className={`absolute top-3 left-3 px-3 py-1.5 rounded-full border ${p.chip} text-[10px] font-black uppercase tracking-widest shadow-sm`}>
-                    {blog.category}
-                  </div>
+                <div className="w-full aspect-[1200/630] rounded-[20px] overflow-hidden mb-4 relative flex-shrink-0 bg-white border border-[#1D1E1C]/8">
+                  <img src={blog.image} alt={blog.title} loading="lazy" className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out absolute inset-0" />
                 </div>
                 
                 <div className="px-2 pb-3 flex flex-col flex-grow">
-                  <div className={`text-[12px] font-bold ${p.time} mb-2`}>{blog.readTime}</div>
+                  <div className="flex items-center justify-between gap-2 mb-2.5">
+                    <span className={`px-2.5 py-1 rounded-full border ${p.chip} text-[9.5px] font-black uppercase tracking-wider`}>
+                      {blog.category}
+                    </span>
+                    <span className={`text-[12px] font-bold ${p.time}`}>{blog.readTime}</span>
+                  </div>
                   <h3 className="font-display text-[18px] md:text-[20px] font-black text-[#1D1E1C] leading-[1.25] tracking-tight mb-3 group-hover:text-[#138F36] transition-colors line-clamp-3">
                     {blog.title}
                   </h3>

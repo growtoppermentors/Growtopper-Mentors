@@ -87,7 +87,7 @@ export default function PricingPage({ onRequestInvite }) {
                     <span className="text-[9.5px] font-medium text-[#5A5E5B] mt-1">One-time payment</span>
                   </div>
                   <button 
-                    onClick={() => window.open('https://pages.razorpay.com/setupcall', '_blank')} 
+                    onClick={() => window.open('https://pages.razorpay.com/setupcall', '_blank', 'noopener,noreferrer')} 
                     className="pill-btn-ink px-5 sm:px-6 py-3.5 rounded-full font-bold text-[13px] whitespace-nowrap shrink-0 flex items-center justify-center gap-1.5 active:scale-95"
                   >
                     Book for ₹1 <ChevronRight className="w-4 h-4" />

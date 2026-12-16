@@ -63,35 +63,35 @@ export default function Home({ openModal }) {
     <div className="min-h-[100dvh] bg-transparent text-[#1D1E1C] font-sans flex flex-col">
       <Navbar onRequestInvite={openModal} />
       <main className="flex-1 w-full flex flex-col">
-      {/* Hero Section (Strictly Full Viewport Height) */}
-      <section className="px-4 w-full flex flex-col items-center justify-center min-h-[100dvh] pt-24 pb-8 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-7 w-full mt-auto">
+      {/* Hero Section (Appropriately Scaled Viewport Fit) */}
+      <section className="px-4 w-full flex flex-col items-center justify-center min-h-[calc(100dvh-16px)] pt-22 md:pt-24 pb-8 max-w-6xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-6 w-full mt-auto">
           
           {/* Top Speech-Bubble Pill Callout (Brilliant Green Avatar + Lemon Bubble) */}
-          <div className="inline-flex items-center gap-2.5 mb-6 mt-2 lg:mt-0 mx-auto select-none">
-            <div className="w-8 h-8 rounded-xl bg-[#1CC84C] flex items-center justify-center text-white shadow-[0_6px_16px_rgba(28,200,76,0.35)] rotate-[-4deg]">
-              <Zap className="w-4 h-4 fill-current" />
+          <div className="inline-flex items-center gap-2.5 mb-5 mt-1 lg:mt-0 mx-auto select-none">
+            <div className="w-7 h-7 rounded-xl bg-[#1CC84C] flex items-center justify-center text-white shadow-[0_6px_16px_rgba(28,200,76,0.35)] rotate-[-4deg]">
+              <Zap className="w-3.5 h-3.5 fill-current" />
             </div>
-            <div className="hero-pill-badge px-4 py-1.5 inline-flex items-center gap-2">
+            <div className="hero-pill-badge px-3.5 py-1 inline-flex items-center gap-2">
               <span className="hero-pill-dot w-2 h-2 rounded-full animate-pulse"></span>
-              <span className="hero-pill-text text-[11px] font-black tracking-[0.18em] uppercase">
+              <span className="hero-pill-text text-[10.5px] font-black tracking-[0.18em] uppercase">
                 Grades 6–12 • Invite Only
               </span>
             </div>
           </div>
 
-          <h1 className="font-display text-[36px] md:text-[50px] font-black text-[#1D1E1C] leading-[1.2] tracking-tight mb-4 text-balance pb-1">
+          <h1 className="font-display text-[32px] md:text-[42px] lg:text-[46px] font-black text-[#1D1E1C] leading-[1.18] tracking-tight mb-3 text-balance pb-1">
             Mentor for Everything.<br/>
             Get a mentor for <span className="whitespace-nowrap brand-shimmer-hero font-black">10X growth.</span>
           </h1>
-          <p className="text-[15px] md:text-[16px] text-[#4B504C] font-medium leading-relaxed mt-3">
+          <p className="text-[14px] md:text-[15px] text-[#4B504C] font-medium leading-relaxed mt-2">
             Not a Coaching Class. Not an App.<br/>
             India's First Mentor-Led Student Growth Platform.
           </p>
         </div>
 
         {/* Hero Action Box — Screen 1 White Top + Seafoam Mint Bottom Bento Tribute */}
-        <div className="relative w-full max-w-[335px] md:max-w-[340px] mx-auto mb-auto">
+        <div className="relative w-full max-w-[320px] md:max-w-[330px] mx-auto mb-auto">
           {/* Top Floating Pill */}
           <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#F7FAD4] text-[#1D1E1C] text-[9.5px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full z-20 shadow-sm border-[1.5px] border-[#C7EA56] flex items-center gap-2 whitespace-nowrap">
             <span className="w-1.5 h-1.5 rounded-full bg-[#1CC84C] animate-pulse"></span>
@@ -133,7 +133,7 @@ export default function Home({ openModal }) {
               </p>
 
               <button 
-                onClick={() => window.open('https://pages.razorpay.com/setupcall', '_blank')}
+                onClick={() => window.open('https://pages.razorpay.com/setupcall', '_blank', 'noopener,noreferrer')}
                 className="w-full pill-btn-ink font-bold text-[14px] py-3.5 rounded-full flex items-center justify-center gap-2 active:scale-95"
               >
                 Book for ₹1 <ChevronRight className="w-4 h-4" />
@@ -265,7 +265,7 @@ export default function Home({ openModal }) {
                 <div className="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-[#1CC84C] text-white flex items-center justify-center font-display font-black text-[18px] md:text-[20px] shadow-[0_8px_18px_rgba(28,200,76,0.35)] border-2 border-white relative z-20">
                   1
                 </div>
-                <div className="md:mt-3 md:text-center bg-white/80 backdrop-blur-sm rounded-xl px-2.5 py-1.5 border border-[#1D1E1C]/8 relative z-20 shadow-sm">
+                <div className="md:mt-3 md:text-center bg-white/95 rounded-xl px-2.5 py-1.5 border border-[#1D1E1C]/8 relative z-20 shadow-sm">
                   <div className="text-[9px] font-black text-[#138F36] uppercase tracking-widest mb-0.5">STEP 1</div>
                   <div className="text-[14px] md:text-[15px] font-bold text-[#1D1E1C] leading-tight mb-0.5">Get Clarity</div>
                   <div className="text-[11px] font-medium text-[#5A5E5B] leading-snug">Know where{' '}<br className="hidden md:block"/>you stand</div>
@@ -337,7 +337,7 @@ export default function Home({ openModal }) {
                 <div className="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-[#242422] text-white flex items-center justify-center font-display font-black text-[18px] md:text-[20px] shadow-[0_8px_18px_rgba(29,30,28,0.25)] border-2 border-white relative z-20">
                   2
                 </div>
-                <div className="md:mt-3 md:text-center bg-white/80 backdrop-blur-sm rounded-xl px-2.5 py-1.5 border border-[#1D1E1C]/8 relative z-20 shadow-sm">
+                <div className="md:mt-3 md:text-center bg-white/95 rounded-xl px-2.5 py-1.5 border border-[#1D1E1C]/8 relative z-20 shadow-sm">
                   <div className="text-[9px] font-black text-[#138F36] uppercase tracking-widest mb-0.5">STEP 2</div>
                   <div className="text-[14px] md:text-[15px] font-bold text-[#1D1E1C] leading-tight mb-0.5">Take Action</div>
                   <div className="text-[11px] font-medium text-[#5A5E5B] leading-snug">Turn insights{' '}<br className="hidden md:block"/>into progress</div>
@@ -405,7 +405,7 @@ export default function Home({ openModal }) {
                 <div className="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-[#1CC84C] text-white flex items-center justify-center font-display font-black text-[18px] md:text-[20px] shadow-[0_8px_18px_rgba(28,200,76,0.35)] border-2 border-white relative z-20">
                   3
                 </div>
-                <div className="md:mt-3 md:text-center bg-white/80 backdrop-blur-sm rounded-xl px-2.5 py-1.5 border border-[#1D1E1C]/8 relative z-20 shadow-sm">
+                <div className="md:mt-3 md:text-center bg-white/95 rounded-xl px-2.5 py-1.5 border border-[#1D1E1C]/8 relative z-20 shadow-sm">
                   <div className="text-[9px] font-black text-[#138F36] uppercase tracking-widest mb-0.5">STEP 3</div>
                   <div className="text-[14px] md:text-[15px] font-bold text-[#1D1E1C] leading-tight mb-0.5">Stay Ahead</div>
                   <div className="text-[11px] font-medium text-[#5A5E5B] leading-snug">Continuous{' '}<br className="hidden md:block"/>growth</div>
@@ -540,15 +540,71 @@ export default function Home({ openModal }) {
           </div>
         </div>
 
-        {/* Featured Video Card */}
-        <div className="bg-white rounded-[32px] border border-[#1D1E1C]/10 shadow-[0_14px_40px_rgba(29,30,28,0.05)] p-4 md:p-6 mb-20 flex flex-col md:flex-row gap-6 md:gap-10 hover:shadow-[0_16px_45px_rgba(28,200,76,0.1)] transition-all">
-          <div className="w-full md:w-1/2 rounded-[24px] overflow-hidden relative flex items-center justify-center bg-[#F4FAF8]">
-            <img 
-              src="/images/arshi-banner.webp" width="498" height="280" 
-              alt="Student Testimonial"
-              loading="lazy"
-              className="w-full h-auto object-contain rounded-[16px]"
-            />
+        {/* Featured Student Transformation Bento Showcase (Replaces legacy AI purple graphic) */}
+        <div className="bg-white rounded-[32px] border border-[#1D1E1C]/10 shadow-[0_14px_40px_rgba(29,30,28,0.05)] p-4 md:p-6 mb-16 flex flex-col md:flex-row gap-6 md:gap-10 hover:shadow-[0_16px_45px_rgba(28,200,76,0.1)] transition-all">
+          <div className="w-full md:w-1/2 rounded-[24px] bg-gradient-to-br from-[#F4FCFA] via-[#FFFFFF] to-[#EEFAF7] border border-[#CBECE3] p-5 md:p-6 flex flex-col justify-between relative overflow-hidden">
+            {/* Top Student Header Row */}
+            <div className="flex items-center justify-between gap-3 relative z-10">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-2xl bg-[#ECFDF5] border border-[#8AE3B2] overflow-hidden flex items-center justify-center shadow-sm shrink-0">
+                  <img src="https://api.dicebear.com/9.x/notionists/svg?seed=Arshi&backgroundColor=transparent" alt="Arshi avatar" className="w-10 h-10 object-cover" loading="lazy" />
+                </div>
+                <div>
+                  <div className="font-display font-black text-[17px] text-[#1D1E1C] leading-tight">Arshi Panda</div>
+                  <div className="text-[12px] font-bold text-[#4B504C]">Class 9 · Bhubaneswar</div>
+                </div>
+              </div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#CBECE3] shadow-sm">
+                <div className="w-5 h-5 rounded-md bg-[#1CC84C] flex items-center justify-center text-white">
+                  <Zap className="w-3 h-3 fill-current" />
+                </div>
+                <span className="font-display font-black text-[12px] text-[#1D1E1C] tracking-tight">growtopper</span>
+              </div>
+            </div>
+
+            {/* Middle Custom Vector Growth Trajectory Curve */}
+            <div className="my-5 bg-white rounded-2xl border border-[#CBECE3] p-4 shadow-sm relative z-10">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-[10.5px] font-black uppercase tracking-wider text-[#138F36]">90-Day Consistency Curve</span>
+                <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#15803D]">+42% Focus</span>
+              </div>
+              <svg viewBox="0 0 320 110" className="w-full h-auto overflow-visible" aria-hidden="true">
+                <defs>
+                  <linearGradient id="arshiCurveFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#1CC84C" stopOpacity="0.22" />
+                    <stop offset="100%" stopColor="#1CC84C" stopOpacity="0.01" />
+                  </linearGradient>
+                </defs>
+                <line x1="12" y1="92" x2="308" y2="92" stroke="#E5E7EB" strokeWidth="1.5" strokeDasharray="4 4" />
+                <line x1="12" y1="54" x2="308" y2="54" stroke="#E5E7EB" strokeWidth="1.5" strokeDasharray="4 4" />
+                <path d="M 16 86 C 72 82, 108 64, 156 52 C 204 40, 250 22, 298 16 L 298 96 L 16 96 Z" fill="url(#arshiCurveFill)" />
+                <path d="M 16 86 C 72 82, 108 64, 156 52 C 204 40, 250 22, 298 16" fill="none" stroke="#1CC84C" strokeWidth="4" strokeLinecap="round" />
+                <circle cx="16" cy="86" r="4.5" fill="#1CC84C" />
+                <circle cx="156" cy="52" r="4.5" fill="#1CC84C" />
+                <circle cx="298" cy="16" r="7" fill="#1CC84C" stroke="#FFFFFF" strokeWidth="3" />
+              </svg>
+              <div className="flex justify-between text-[10px] font-bold text-[#6C726E] mt-1">
+                <span>Week 1 · AI Baseline</span>
+                <span>Day 30 · Routine</span>
+                <span>Day 90 · Peak Flow</span>
+              </div>
+            </div>
+
+            {/* Bottom Milestone Pastel Mini-Cards */}
+            <div className="grid grid-cols-3 gap-2.5 relative z-10">
+              <div className="rounded-xl bg-[#ECFDF5] border border-[#8AE3B2]/60 p-2.5 text-center">
+                <div className="font-display font-black text-[16px] text-[#138F36]">30 Days</div>
+                <div className="text-[10px] font-bold text-[#4B504C]">Streak Built</div>
+              </div>
+              <div className="rounded-xl bg-[#FFF9EC] border border-[#F6E8CC] p-2.5 text-center">
+                <div className="font-display font-black text-[16px] text-[#B45309]">1-on-1</div>
+                <div className="text-[10px] font-bold text-[#4B504C]">Weekly Sync</div>
+              </div>
+              <div className="rounded-xl bg-[#EEF2FF] border border-[#D7D2F5] p-2.5 text-center">
+                <div className="font-display font-black text-[16px] text-[#3B5BDB]">94%</div>
+                <div className="text-[10px] font-bold text-[#4B504C]">Target Hit</div>
+              </div>
+            </div>
           </div>
           
           <div className="w-full md:w-1/2 flex flex-col justify-center py-4 md:py-8 md:pr-8">
@@ -885,7 +941,7 @@ export default function Home({ openModal }) {
           
           <div className="relative z-10 flex flex-col items-center lg:items-end shrink-0 w-full sm:w-auto">
             <button 
-              onClick={() => window.open('https://pages.razorpay.com/setupcall', '_blank')}
+              onClick={() => window.open('https://pages.razorpay.com/setupcall', '_blank', 'noopener,noreferrer')}
               className="pill-btn-ink px-8 py-3.5 rounded-full font-bold text-[14px] flex items-center gap-2 mb-3 w-full sm:w-auto justify-center whitespace-nowrap shrink-0 active:scale-95"
             >
               Start Today <ChevronRight className="w-4 h-4 shrink-0" />

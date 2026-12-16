@@ -74,14 +74,14 @@ const getBentoClass = (style) => {
 };
 
 export default function ClaritySession() {
-  const handleBook = () => window.open('https://pages.razorpay.com/setupcall', '_blank');
+  const handleBook = () => window.open('https://pages.razorpay.com/setupcall', '_blank', 'noopener,noreferrer');
 
   return (
     <div className="min-h-[100dvh] bg-transparent text-[#1D1E1C] font-sans flex flex-col">
       <Navbar onRequestInvite={handleBook} />
 
       {/* ──────────────────── HERO ──────────────────── */}
-      <section className="px-4 sm:px-6 lg:px-8 w-full max-w-[1100px] mx-auto pt-28 pb-14 md:pt-32 md:pb-20">
+      <section className="px-4 sm:px-6 lg:px-8 w-full max-w-[1100px] mx-auto pt-24 pb-12 md:pt-28 md:pb-16">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
 
           {/* Left: Text */}
@@ -91,7 +91,7 @@ export default function ClaritySession() {
               The 60-Minute Turning Point
             </div>
 
-            <h1 className="font-display text-[32px] md:text-[42px] lg:text-[48px] font-black text-[#1D1E1C] leading-[1.08] tracking-tight mb-5 text-balance">
+            <h1 className="font-display text-[32px] md:text-[40px] lg:text-[44px] font-black text-[#1D1E1C] leading-[1.08] tracking-tight mb-5 text-balance">
               1-on-1 Video Call for<br />
               <span className="brand-shimmer-hero font-black">Student Growth Check.</span>
             </h1>
@@ -233,7 +233,7 @@ export default function ClaritySession() {
       </section>
 
       {/* ──────────────────── 10 PARAMETERS (5x2 Squared Pastel Bento Grid) ──────────────────── */}
-      <section className="bg-white/65 backdrop-blur-md border-y border-[#1D1E1C]/8 py-20 mb-0">
+      <section className="bg-white/85 border-y border-[#1D1E1C]/8 py-16 mb-0">
         <div className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bento-mint border text-[#1D1E1C] text-[10px] font-black uppercase tracking-widest mb-4 shadow-sm">
@@ -328,7 +328,7 @@ export default function ClaritySession() {
       </section>
 
       {/* ──────────────────── HOW THE SESSION WORKS ──────────────────── */}
-      <section className="bg-white/65 backdrop-blur-md border-t border-[#1D1E1C]/8 py-20">
+      <section className="bg-white/85 border-t border-[#1D1E1C]/8 py-16">
         <div className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <div className="text-center mb-10">
             <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bento-sand border text-[#1D1E1C] text-[10px] font-black uppercase tracking-widest mb-4 shadow-sm">

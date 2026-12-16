@@ -4,8 +4,8 @@
   "description": "India's #1 Mentor-Led Student Growth Program",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#4E14F9",
+  "background_color": "#F6FBFA",
+  "theme_color": "#1CC84C",
   "icons": [
     {
       "src": "/favicon-192x192.png",

@@ -56,6 +56,13 @@
     scroll-padding-top: 84px;
     color: #1D1E1C;
     background-color: #F6FBFA;
+    overflow-x: clip;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 15px;
+    }
   }
 
   body {
@@ -64,16 +71,28 @@
     user-select: none;
     -webkit-user-select: none;
     color: #1D1E1C;
-    /* Airy Pastel-Aura Educational Backdrop (Aqua Mint -> Snow White -> Periwinkle Lavender -> Blush Rose) */
+    background-color: #F6FBFA;
+    overflow-x: clip;
+    min-height: 100dvh;
+    position: relative;
+  }
+
+  /* GPU-composited pastel-aura backdrop layer: eliminates scroll repaint lag from background-attachment: fixed */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
     background-color: #F6FBFA;
     background-image:
-      radial-gradient(circle at 8% 6%, rgba(167, 243, 231, 0.58) 0%, rgba(167, 243, 231, 0) 42%),
-      radial-gradient(circle at 92% 10%, rgba(219, 215, 239, 0.62) 0%, rgba(219, 215, 239, 0) 44%),
-      radial-gradient(circle at 86% 62%, rgba(240, 216, 229, 0.52) 0%, rgba(240, 216, 229, 0) 48%),
-      radial-gradient(circle at 14% 78%, rgba(213, 239, 234, 0.55) 0%, rgba(213, 239, 234, 0) 46%),
+      radial-gradient(circle at 8% 6%, rgba(167, 243, 231, 0.55) 0%, rgba(167, 243, 231, 0) 42%),
+      radial-gradient(circle at 92% 10%, rgba(219, 215, 239, 0.58) 0%, rgba(219, 215, 239, 0) 44%),
+      radial-gradient(circle at 86% 62%, rgba(240, 216, 229, 0.48) 0%, rgba(240, 216, 229, 0) 48%),
+      radial-gradient(circle at 14% 78%, rgba(213, 239, 234, 0.52) 0%, rgba(213, 239, 234, 0) 46%),
       linear-gradient(135deg, #EEFAF7 0%, #F9FCFC 45%, #F4F4FC 75%, #FAF2F6 100%);
-    background-attachment: fixed;
-    min-height: 100dvh;
   }
 
   .allow-select, .allow-select * {
