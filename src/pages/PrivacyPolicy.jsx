@@ -1,8 +1,16 @@
 import Footer from '../components/layout/Footer';
 import React from 'react';
 import { ArrowLeft, Shield } from 'lucide-react';
+import usePageMeta from '../utils/usePageMeta';
 
 export default function PrivacyPolicy() {
+  usePageMeta({
+    title: 'Privacy Policy | Growtopper Mentors',
+    description: 'Read the privacy policy and data protection guidelines for Growtopper Mentors.',
+    canonicalPath: '/privacy-policy',
+    ogImage: '/og-home.png?v=3'
+  });
+
   const sections = [
     {
       title: '1. Information We Collect',

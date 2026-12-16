@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
+import usePageMeta from '../utils/usePageMeta';
 import { 
   ArrowRight, 
   ArrowLeft, 
@@ -37,11 +38,20 @@ const GradientCard = ({ title, icon: Icon, children, theme = 'blue', className =
     slate: 'from-slate-50/50 to-white border-slate-100',
     red: 'from-red-50/50 to-white border-red-100'
   };
+  const iconColors = {
+    blue: 'text-blue-600',
+    indigo: 'text-indigo-600',
+    purple: 'text-purple-600',
+    emerald: 'text-emerald-600',
+    orange: 'text-orange-600',
+    slate: 'text-slate-600',
+    red: 'text-red-600'
+  };
   return (
-    <div className={`p-6 sm:p-8 rounded-3xl bg-gradient-to-br ${themes[theme]} border shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group ${className}`}>
+    <div className={`p-6 sm:p-8 rounded-3xl bg-gradient-to-br ${themes[theme] || themes.blue} border shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group ${className}`}>
       <div className="flex items-center gap-4 mb-6 relative z-10">
-        <div className={`p-3 rounded-2xl bg-white shadow-sm shrink-0 group-hover:scale-110 transition-transform`}>
-          <Icon className={`w-6 h-6 text-${theme}-600`} />
+        <div className="p-3 rounded-2xl bg-white shadow-sm shrink-0 group-hover:scale-110 transition-transform">
+          <Icon className={`w-6 h-6 ${iconColors[theme] || 'text-blue-600'}`} />
         </div>
         <h3 className="font-bold text-xl sm:text-2xl text-gray-900">{title}</h3>
       </div>
@@ -51,6 +61,13 @@ const GradientCard = ({ title, icon: Icon, children, theme = 'blue', className =
 };
 
 const Shreshta2027Page = ({ onRequestInvite }) => {
+  usePageMeta({
+    title: 'SHRESHTA (NETS) 2027 Entrance Exam Guide | Growtopper',
+    description: 'Complete syllabus, dates, and eligibility for the SHRESHTA National Entrance Test (NETS) 2027 for SC students.',
+    canonicalPath: '/shreshta2027',
+    ogImage: '/images/exams-preview.jpg'
+  });
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);

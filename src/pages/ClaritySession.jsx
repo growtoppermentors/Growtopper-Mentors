@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, Brain, Heart, CheckCircle2, Target, BarChart, Clock, Shield, Zap, BookOpen, MessageSquare, Layout, Activity, Compass, Users, FileText, Star, ChevronRight, Video } from 'lucide-react';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
+import usePageMeta from '../utils/usePageMeta';
 
 const parameters = [
   { name: "Digital Usage", desc: "Screen time habits & device dependency", Icon: Layout, box: 'bento-lavender', iconTint: 'text-[#4E14F9]' },
@@ -74,6 +75,13 @@ const getBentoClass = (style) => {
 };
 
 export default function ClaritySession() {
+  usePageMeta({
+    title: '1-1 Clarity Session Call | Growtopper Mentors',
+    description: 'Book a 1-on-1 Clarity Session with an expert mentor. Get an AI-driven SWOT analysis and a personalized growth roadmap for your child.',
+    canonicalPath: '/1-1-clarity-session-call',
+    ogImage: '/og-clarity-session.png'
+  });
+
   const handleBook = () => window.open('https://pages.razorpay.com/setupcall', '_blank', 'noopener,noreferrer');
 
   return (

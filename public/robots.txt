@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://growtopper.app/sitemap.xml
+Sitemap: https://www.growtopper.app/sitemap.xml

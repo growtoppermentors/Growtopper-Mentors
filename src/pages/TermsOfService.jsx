@@ -1,8 +1,16 @@
 import Footer from '../components/layout/Footer';
 import React from 'react';
 import { ArrowLeft, FileText } from 'lucide-react';
+import usePageMeta from '../utils/usePageMeta';
 
 export default function TermsOfService() {
+  usePageMeta({
+    title: 'Terms of Service | Growtopper Mentors',
+    description: 'Read the terms of service and usage guidelines for Growtopper Mentors.',
+    canonicalPath: '/terms-of-service',
+    ogImage: '/og-home.png?v=3'
+  });
+
   const sections = [
     {
       title: '1. Acceptance of Terms',

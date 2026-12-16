@@ -4,6 +4,7 @@ import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import { blogs } from '../data/blogs';
 import { ArrowUpRight } from 'lucide-react';
+import usePageMeta from '../utils/usePageMeta';
 
 const cardPastels = [
   { bg: 'bg-white border-[#B4E0D8] hover:border-[#1CC84C]', chip: 'bg-[#D5EFEA] text-[#1D1E1C] border-[#B4E0D8]', time: 'text-[#138F36]' },
@@ -15,6 +16,13 @@ const cardPastels = [
 ];
 
 export default function BlogList({ onRequestInvite }) {
+  usePageMeta({
+    title: 'Blog & Resources | Growtopper Mentors',
+    description: 'Insights, tips, and strategies for students and parents on education, career building, and holistic growth.',
+    canonicalPath: '/blog',
+    ogImage: '/og-blog.png'
+  });
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);

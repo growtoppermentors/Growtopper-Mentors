@@ -4,8 +4,16 @@ import { Check, ChevronRight, Zap, Lock } from 'lucide-react';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import FAQ from '../components/sections/FAQ';
+import usePageMeta from '../utils/usePageMeta';
 
 export default function PricingPage({ onRequestInvite }) {
+  usePageMeta({
+    title: 'Pricing & Plans | Growtopper Mentors',
+    description: 'View pricing for our Clarity Session, 30-Day Growth Challenge, and Elite/Pro Long-Term Mentorship plans.',
+    canonicalPath: '/pricing',
+    ogImage: '/og-pricing.png'
+  });
+
   const navigate = useNavigate();
 
   useEffect(() => {

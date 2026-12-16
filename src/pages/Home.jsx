@@ -2,9 +2,17 @@ import React, { useRef, useEffect } from 'react';
 import { ChevronRight, Check, Building2, MonitorPlay, Zap, Cpu, MessageSquare, TrendingUp, Lightbulb, BookOpen, Target, Calendar, FileText, Video, Star, Heart, Shield, Users, GraduationCap, ArrowRight, ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
+import usePageMeta from '../utils/usePageMeta';
 const Footer = React.lazy(() => import('../components/layout/Footer'));
 
 export default function Home({ openModal }) {
+  usePageMeta({
+    title: 'Growtopper Mentors | 1-on-1 Mentorship & Student Growth Platform',
+    description: "India's most structured mentor-led platform for school students (Grades 6–12). Master 6 real-world skills with 1-on-1 mentorship and habit accountability.",
+    canonicalPath: '/',
+    ogImage: '/og-home.png?v=3'
+  });
+
   const navigate = useNavigate();
   const tableContainerRef = useRef(null);
 

@@ -1,5 +1,6 @@
 import Footer from '../components/layout/Footer';
 import React, { useState } from 'react';
+import usePageMeta from '../utils/usePageMeta';
 import {
   ArrowLeft, Check, Trophy, Award, ChevronDown,
   Atom, BrainCircuit, Building2, Landmark, Mic2, Flame, Compass,
@@ -219,6 +220,13 @@ const assessmentParams = [
 ];
 
 export default function SyllabusPage({ onRequestInvite }) {
+  usePageMeta({
+    title: 'Curriculum & Syllabus | Growtopper Mentors',
+    description: 'Explore the full 30-day curriculum covering Mathematics, Science, Technology, Financial Literacy, and Communication skills.',
+    canonicalPath: '/syllabus',
+    ogImage: '/og-syllabus.png'
+  });
+
   const [activeTab, setActiveTab] = useState('junior');
   const [openSkills, setOpenSkills] = useState(new Set(skills.map(s => s.key)));
 

@@ -1,12 +1,22 @@
 # Growtopper Mentors
 
-Growtopper Mentors is India's most structured 30-day mentor-led program for school students (Grades 6–12).
+Growtopper Mentors is India's mentor-led student growth and academic mentorship platform for school students in Grades 6–12.
 
-## Resources
-- [Home Page](https://growtopper.app/)
-- [Syllabus](https://growtopper.app/syllabus)
-- [Pricing](https://growtopper.app/pricing)
-- [Blog](https://growtopper.app/blog)
-- [1-on-1 Clarity Session](https://growtopper.app/1-1-clarity-session-call)
-- [Terms of Service](https://growtopper.app/terms-of-service)
-- [Privacy Policy](https://growtopper.app/privacy-policy)
+## Core Programs
+- [Home Page](https://www.growtopper.app/)
+- [30-Day Growth Challenge](https://www.growtopper.app/30-days-growth-challenge)
+- [1-on-1 Clarity Session](https://www.growtopper.app/1-1-clarity-session-call)
+- [Curriculum & Syllabus](https://www.growtopper.app/syllabus)
+- [Pricing & Mentorship Plans](https://www.growtopper.app/pricing)
+
+## K–12 Knowledge Hubs & Guides
+- [Blog & K–12 Updates](https://www.growtopper.app/blog)
+- [Exams & Scholarships 2027 Hub](https://www.growtopper.app/exams-scholarships)
+- [JNV Admission 2027 Guide](https://www.growtopper.app/jnv2027)
+- [Sainik School (AISSEE) 2027 Guide](https://www.growtopper.app/aissee2027)
+- [OAV Admission 2027 Guide](https://www.growtopper.app/oav2027)
+- [SHRESHTA NETS 2027 Guide](https://www.growtopper.app/shreshta2027)
+
+## Legal
+- [Terms of Service](https://www.growtopper.app/terms-of-service)
+- [Privacy Policy](https://www.growtopper.app/privacy-policy)

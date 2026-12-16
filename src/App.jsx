@@ -21,6 +21,7 @@ const Jnv2027Page = React.lazy(() => import('./pages/Jnv2027Page'));
 const GuideDetailPage = React.lazy(() => import('./pages/GuideDetailPage'));
 const CertificateGate = React.lazy(() => import('./pages/CertificateGate'));
 const VerifyCertificate = React.lazy(() => import('./pages/VerifyCertificate'));
+const NotFound = React.lazy(() => import('./pages/NotFound'));
 
 function AppRoutes() {
   const location = useLocation();
@@ -139,6 +140,7 @@ function AppRoutes() {
           <Route path="/shreshta2027" element={<Shreshta2027Page onRequestInvite={openModal} />} />
           <Route path="/certificate" element={<CertificateGate />} />
           <Route path="/verify" element={<VerifyCertificate />} />
+          <Route path="*" element={<NotFound onRequestInvite={openModal} />} />
         </Routes>
       </React.Suspense>
       {!isUtilityPortal && hasOpened && (
