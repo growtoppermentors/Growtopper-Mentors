@@ -100,7 +100,7 @@ export default function Navbar() {
             <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-[#1CC84C] flex items-center justify-center text-white shadow-[0_4px_12px_rgba(28,200,76,0.35)] group-hover:scale-105 transition-transform">
               <svg className="w-4 h-4 sm:w-4.5 sm:h-4.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             </div>
-            <span className="navbar-logo-text font-display font-black text-[15.5px] sm:text-[19px] tracking-tight text-[#1D1E1C]">growtopper</span>
+            <span className="navbar-logo-text font-display font-black text-[15.5px] sm:text-[19px] tracking-tight text-[#1D1E1C]">Growtopper</span>
           </Link>
 
           {/* Desktop Nav */}
