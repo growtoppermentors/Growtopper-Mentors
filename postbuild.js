@@ -75,10 +75,10 @@ const generateHtml = (meta) => {
 const mainPages = [
   {
     path: '/aimentor',
-    title: '1-1 AI Mentor | Voice Lessons, Live Whiteboard & Practice Tests | Growtopper',
-    description: 'Meet Growtopper AI Mentors for Grades 6–12 (CBSE, ICSE, NCERT). 12 subject & life-skill mentors with live voice calls, step-by-step whiteboard, and mock tests.',
+    title: '1-1 AI Mentor | Grades 6–12 Live Voice & Whiteboard Learning | Growtopper',
+    description: 'Growtopper 1-1 AI Mentor for Grades 6–12 (CBSE, ICSE, NCERT). Live voice tutoring, notebook camera help, auto whiteboard, and chapter quizzes.',
     urlPath: '/aimentor',
-    image: 'https://www.growtopper.app/og-home.png'
+    image: 'https://www.growtopper.app/og-aimentor.png'
   },
   {
     path: '/30-days-growth-challenge',

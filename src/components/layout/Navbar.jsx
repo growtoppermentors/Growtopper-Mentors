@@ -93,21 +93,21 @@ export default function Navbar({ onRequestInvite }) {
             : 'bg-[#F6FBFA]/95 border-b border-[#1D1E1C]/5 py-4'
         }`}
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2">
 
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5 shrink-0 z-10 group" onClick={handleNavClick}>
+          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 shrink-0 z-10 group" onClick={handleNavClick}>
             <div className="w-8 h-8 rounded-xl bg-[#1CC84C] flex items-center justify-center text-white shadow-[0_4px_12px_rgba(28,200,76,0.35)] group-hover:scale-105 transition-transform">
               <svg className="w-4.5 h-4.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             </div>
-            <span className="navbar-logo-text font-display font-black text-[19px] tracking-tight text-[#1D1E1C]">growtopper</span>
+            <span className="navbar-logo-text font-display font-black text-[18px] sm:text-[19px] tracking-tight text-[#1D1E1C]">growtopper</span>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-3.5 xl:gap-6">
             {navLinks.map((link) => link.isDropdown ? (
               <div className="relative group" key={link.name}>
-                <button className="flex items-center gap-1 text-[14px] font-bold text-[#4B504C] hover:text-[#1D1E1C] transition-colors py-2">
+                <button className="flex items-center gap-1 text-[13.5px] xl:text-[14px] font-bold text-[#4B504C] hover:text-[#1D1E1C] transition-colors py-2 whitespace-nowrap">
                   {link.name} <ChevronDown className="w-3.5 h-3.5 transition-transform group-hover:rotate-180" />
                 </button>
                 {/* Dropdown Panel */}
@@ -145,36 +145,53 @@ export default function Navbar({ onRequestInvite }) {
                 to={link.href}
                 onMouseEnter={() => prefetchTarget(link.href)}
                 onTouchStart={() => prefetchTarget(link.href)}
-                className="text-[14px] font-bold text-[#4B504C] hover:text-[#1D1E1C] transition-colors px-2 py-1 rounded-lg hover:bg-white/60"
+                className="text-[13.5px] xl:text-[14px] font-bold text-[#4B504C] hover:text-[#1D1E1C] transition-colors px-1.5 xl:px-2 py-1 rounded-lg hover:bg-white/60 whitespace-nowrap"
               >
                 {link.name}
               </Link>
             ))}
           </nav>
 
-          {/* Desktop CTA */}
-          <button
-            onClick={onRequestInvite}
-            onMouseEnter={prefetchModal}
-            onTouchStart={prefetchModal}
-            className="hidden lg:inline-flex items-center gap-2 px-6 py-2.5 rounded-full pill-btn-ink text-[13.5px] font-bold"
-          >
-            Request Invite Only Access <ArrowRight className="w-4 h-4" />
-          </button>
+          {/* Right Actions: Glowing AI Mentor Launch Pill + Invite CTA / Mobile Menu */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <Link
+              to="/aimentor"
+              onClick={handleNavClick}
+              onMouseEnter={() => prefetchTarget('/aimentor')}
+              onTouchStart={() => prefetchTarget('/aimentor')}
+              className="nav-aimentor-glow inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-[11.5px] sm:text-[12.5px] font-extrabold whitespace-nowrap border border-emerald-400/50"
+            >
+              <Bot className="w-3.5 h-3.5 text-[#86EFAC] shrink-0" />
+              <span>AI Mentor</span>
+              <span className="px-1.5 py-0.5 rounded-full bg-[#D9F99D] text-[#14532D] text-[9px] sm:text-[9.5px] font-black uppercase tracking-wider leading-none">
+                New
+              </span>
+            </Link>
 
-          {/* Mobile Hamburger */}
-          <button
-            className="navbar-toggle-btn lg:hidden w-9 h-9 rounded-xl bg-white/80 border border-[#1D1E1C]/10 hover:bg-white flex items-center justify-center transition-colors active:scale-95 shadow-sm"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            <span className={`transition-all duration-200 ${mobileMenuOpen ? 'rotate-90' : 'rotate-0'}`}>
-              {mobileMenuOpen
-                ? <X className="w-4 h-4 text-[#1D1E1C]" />
-                : <Menu className="w-4 h-4 text-[#1D1E1C]" />
-              }
-            </span>
-          </button>
+            {/* Desktop CTA */}
+            <button
+              onClick={onRequestInvite}
+              onMouseEnter={prefetchModal}
+              onTouchStart={prefetchModal}
+              className="hidden lg:inline-flex items-center gap-1.5 px-4 xl:px-5 py-2.5 rounded-full pill-btn-ink text-[13px] xl:text-[13.5px] font-bold whitespace-nowrap"
+            >
+              Request Invite Only Access <ArrowRight className="w-4 h-4 shrink-0" />
+            </button>
+
+            {/* Mobile Hamburger */}
+            <button
+              className="navbar-toggle-btn lg:hidden w-9 h-9 rounded-xl bg-white/80 border border-[#1D1E1C]/10 hover:bg-white flex items-center justify-center transition-colors active:scale-95 shadow-sm"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle menu"
+            >
+              <span className={`transition-all duration-200 ${mobileMenuOpen ? 'rotate-90' : 'rotate-0'}`}>
+                {mobileMenuOpen
+                  ? <X className="w-4 h-4 text-[#1D1E1C]" />
+                  : <Menu className="w-4 h-4 text-[#1D1E1C]" />
+                }
+              </span>
+            </button>
+          </div>
 
         </div>
       </header>
@@ -190,6 +207,27 @@ export default function Navbar({ onRequestInvite }) {
           
           {/* Nav Links Grid — Screen 3 pastel horizontal tiles */}
           <div className="px-4 pt-4 pb-2 flex flex-col gap-2.5">
+            <Link
+              to="/aimentor"
+              onClick={handleNavClick}
+              className="nav-aimentor-glow flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl border border-emerald-400/50"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+                  <Bot className="w-4.5 h-4.5 text-[#86EFAC]" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-extrabold text-[15px] text-white tracking-tight">1-1 AI Mentor</span>
+                    <span className="px-2 py-0.5 rounded-full bg-[#D9F99D] text-[#14532D] text-[10px] font-black uppercase tracking-wider">
+                      New Launch
+                    </span>
+                  </div>
+                  <div className="text-[12px] text-emerald-100 font-medium">3-Day Free Trial • Grades 6–12</div>
+                </div>
+              </div>
+              <ArrowRight className="w-4 h-4 text-[#86EFAC] shrink-0" />
+            </Link>
             {navLinks.map((link, idx) => {
               const rowTints = [
                 'bg-[#D5EFEA]/75 border-[#B4E0D8]',

@@ -379,7 +379,7 @@ export default function AiMentorPage({ onRequestInvite }) {
     description:
       'Growtopper 1-1 AI Mentor for Grades 6–12 (CBSE, ICSE, NCERT). Live voice tutoring, notebook camera help, auto whiteboard, and chapter quizzes.',
     canonicalPath: '/aimentor',
-    ogImage: '/og-home.png?v=3'
+    ogImage: '/og-aimentor.png'
   });
 
   const [activeBoardTab, setActiveBoardTab] = useState('maths');
@@ -792,6 +792,74 @@ export default function AiMentorPage({ onRequestInvite }) {
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* SECTION 5: PARENT GUARANTEE & 3-STEP FREE TRIAL CLOSING CTA */}
+        <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-8">
+          <div className="rounded-[28px] sm:rounded-[34px] border border-emerald-200 bg-gradient-to-br from-[#ECFDF5] via-white to-[#F3EEFF] p-6 sm:p-10 shadow-[0_18px_48px_rgba(17,24,39,0.06)]">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-7">
+              <div className="max-w-xl">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-emerald-200 text-[#065F46] text-[11px] font-extrabold uppercase tracking-[0.14em] mb-3 shadow-xs">
+                  <span className="w-2 h-2 rounded-full bg-[#1CC84C]" />
+                  3-Day Free Trial • No Card Needed
+                </div>
+                <h2 className="font-['Outfit',sans-serif] text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111827] leading-tight">
+                  Start in 30 seconds.{' '}
+                  <span className="font-['Instrument_Serif',serif] italic font-normal text-[#047857]">
+                    See the difference tonight.
+                  </span>
+                </h2>
+                <p className="mt-2 text-sm sm:text-[15px] text-[#374151] font-medium leading-relaxed">
+                  Designed for Indian Grades 6–12 families: safe school-aligned answers, transparent parent study logs, and zero pressure to continue after 3 days.
+                </p>
+              </div>
+
+              <div className="shrink-0">
+                <a
+                  href={AI_APP_URL}
+                  className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full bg-[#111827] hover:bg-black text-white font-['Outfit',sans-serif] font-extrabold text-[14.5px] shadow-[0_12px_28px_rgba(17,24,39,0.18)] hover:scale-[1.02] active:scale-[0.98] transition-all whitespace-nowrap"
+                >
+                  Open AI Classroom Free
+                  <ArrowRight className="w-4 h-4 text-[#4ADE80]" />
+                </a>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              {[
+                {
+                  step: '01',
+                  title: 'Pick Class 6–12 & Subject',
+                  desc: 'Sign in with Google and select CBSE, ICSE, or NCERT.'
+                },
+                {
+                  step: '02',
+                  title: 'Speak or Show Notebook',
+                  desc: 'Get live voice help and step-by-step whiteboard visuals.'
+                },
+                {
+                  step: '03',
+                  title: 'Parents Review Study Log',
+                  desc: 'Clear scores, weak chapters, and time spent every day.'
+                }
+              ].map((item) => (
+                <div
+                  key={item.step}
+                  className="rounded-2xl bg-white/95 border border-slate-200/80 px-4 py-4 shadow-xs"
+                >
+                  <div className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#059669] mb-1">
+                    Step {item.step}
+                  </div>
+                  <div className="font-['Outfit',sans-serif] font-extrabold text-[14.5px] text-[#111827] mb-1">
+                    {item.title}
+                  </div>
+                  <p className="text-[12.5px] text-[#4B5563] font-medium leading-snug">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       </main>

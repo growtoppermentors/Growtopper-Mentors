@@ -306,3 +306,24 @@
 .gt-board-animate {
   animation: gtBoardFade 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+@keyframes navAiGlow {
+  0%, 100% {
+    box-shadow: 0 4px 16px rgba(5, 150, 105, 0.32), 0 0 0 1px rgba(16, 185, 129, 0.45), 0 0 18px rgba(28, 200, 76, 0.28);
+  }
+  50% {
+    box-shadow: 0 6px 24px rgba(5, 150, 105, 0.48), 0 0 0 2px rgba(74, 222, 128, 0.65), 0 0 26px rgba(28, 200, 76, 0.55);
+  }
+}
+
+.nav-aimentor-glow {
+  background: linear-gradient(135deg, #064E3B 0%, #059669 100%);
+  color: #FFFFFF;
+  animation: navAiGlow 2.8s ease-in-out infinite;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
+}
+
+.nav-aimentor-glow:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
