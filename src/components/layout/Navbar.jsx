@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowRight, ChevronRight, ChevronDown, Zap, Coins, BookOpen, Flame, GraduationCap, Bot, LogIn } from 'lucide-react';
+import { requestParentConsent } from '../../utils/parentConsent';
 
 const AI_APP_URL = 'https://ai.growtopper.app';
 
@@ -156,7 +157,16 @@ export default function Navbar() {
             {isAiMentorPage ? (
               <a
                 href={AI_APP_URL}
-                onClick={handleNavClick}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick();
+                  requestParentConsent({
+                    flow: 'ai-mentor-classroom',
+                    targetUrl: AI_APP_URL,
+                    newTab: false,
+                    label: 'Give Consent & Log in'
+                  });
+                }}
                 className="nav-aimentor-glow inline-flex items-center gap-1.5 lg:gap-2 px-2.5 lg:px-5 py-1.5 lg:py-2.5 rounded-full text-[11.5px] lg:text-[13.5px] font-extrabold whitespace-nowrap border border-emerald-400/50"
               >
                 <LogIn className="w-3.5 lg:w-4 h-3.5 lg:h-4 text-[#86EFAC] shrink-0" />
@@ -215,7 +225,16 @@ export default function Navbar() {
             {isAiMentorPage ? (
               <a
                 href={AI_APP_URL}
-                onClick={handleNavClick}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick();
+                  requestParentConsent({
+                    flow: 'ai-mentor-classroom',
+                    targetUrl: AI_APP_URL,
+                    newTab: false,
+                    label: 'Give Consent & Log in'
+                  });
+                }}
                 className="nav-aimentor-glow flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl border border-emerald-400/50"
               >
                 <div className="flex items-center gap-3">

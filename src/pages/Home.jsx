@@ -3,6 +3,7 @@ import { ChevronRight, Check, Building2, MonitorPlay, Zap, Cpu, MessageSquare, T
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
 import usePageMeta from '../utils/usePageMeta';
+import { requestParentConsent } from '../utils/parentConsent';
 const Footer = React.lazy(() => import('../components/layout/Footer'));
 
 export default function Home({ openModal }) {
@@ -136,7 +137,7 @@ export default function Home({ openModal }) {
               </p>
 
               <button 
-                onClick={() => window.open('https://pages.razorpay.com/setupcall', '_blank', 'noopener,noreferrer')}
+                onClick={() => requestParentConsent({ flow: 'clarity-session-razorpay', targetUrl: 'https://pages.razorpay.com/setupcall', newTab: true, label: 'Give Consent & Book for ₹1' })}
                 className="w-full pill-btn-ink font-bold text-[15px] md:text-[14px] py-3.5 md:py-3.5 rounded-full flex items-center justify-center gap-2 active:scale-95"
               >
                 Book for ₹1 <ChevronRight className="w-4 h-4" />
@@ -944,7 +945,7 @@ export default function Home({ openModal }) {
           
           <div className="relative z-10 flex flex-col items-center lg:items-end shrink-0 w-full sm:w-auto">
             <button 
-              onClick={() => window.open('https://pages.razorpay.com/setupcall', '_blank', 'noopener,noreferrer')}
+              onClick={() => requestParentConsent({ flow: 'clarity-session-razorpay', targetUrl: 'https://pages.razorpay.com/setupcall', newTab: true, label: 'Give Consent & Continue to Payment' })}
               className="pill-btn-ink px-8 py-3.5 rounded-full font-bold text-[14px] flex items-center gap-2 mb-3 w-full sm:w-auto justify-center whitespace-nowrap shrink-0 active:scale-95"
             >
               Start Today <ChevronRight className="w-4 h-4 shrink-0" />

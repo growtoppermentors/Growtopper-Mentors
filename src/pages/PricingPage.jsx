@@ -5,6 +5,7 @@ import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import FAQ from '../components/sections/FAQ';
 import usePageMeta from '../utils/usePageMeta';
+import { requestParentConsent } from '../utils/parentConsent';
 
 export default function PricingPage({ onRequestInvite }) {
   usePageMeta({
@@ -95,7 +96,7 @@ export default function PricingPage({ onRequestInvite }) {
                     <span className="text-[9.5px] font-medium text-[#5A5E5B] mt-1">One-time payment</span>
                   </div>
                   <button 
-                    onClick={() => window.open('https://pages.razorpay.com/setupcall', '_blank', 'noopener,noreferrer')} 
+                    onClick={() => requestParentConsent({ flow: 'clarity-session-razorpay', targetUrl: 'https://pages.razorpay.com/setupcall', newTab: true, label: 'Give Consent & Book for ₹1' })} 
                     className="pill-btn-ink px-5 sm:px-6 py-3.5 rounded-full font-bold text-[13px] whitespace-nowrap shrink-0 flex items-center justify-center gap-1.5 active:scale-95"
                   >
                     Book for ₹1 <ChevronRight className="w-4 h-4" />

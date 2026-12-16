@@ -1,13 +1,17 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { 
   X, ArrowRight, ArrowLeft, CheckCircle2, Phone, User, 
-  GraduationCap, BookOpen, Building, Mail, Calendar, Clock, Lock
+  GraduationCap, BookOpen, Building, Mail, Calendar, Clock, Lock, ShieldCheck
 } from 'lucide-react';
 import { supabase } from '../../supabase';
+import { CONSENT_VERSION, recordParentalConsent } from '../../utils/parentConsent';
 
 export default function ApplicationModal({ isOpen, onClose }) {
   const [step, setStep] = useState(1);
   const [phone, setPhone] = useState('');
+  const [parentConsent, setParentConsent] = useState(false);
+  const [consentRecord, setConsentRecord] = useState(null);
   
   const [studentName, setStudentName] = useState('');
   const [studentClass, setStudentClass] = useState('');
@@ -54,6 +58,8 @@ export default function ApplicationModal({ isOpen, onClose }) {
       setCallDate('');
       setCallTime('');
       setOtp('');
+      setParentConsent(false);
+      setConsentRecord(null);
       setError('');
     } else {
       document.body.style.overflow = 'unset';
@@ -80,6 +86,10 @@ export default function ApplicationModal({ isOpen, onClose }) {
     e.preventDefault();
     if (!validatePhone(phone)) {
       setError('Enter a valid 10-digit number (starts with 6-9).');
+      return;
+    }
+    if (!parentConsent) {
+      setError('Parent or legal guardian consent is required before entering student details.');
       return;
     }
     setError('');
@@ -203,9 +213,20 @@ export default function ApplicationModal({ isOpen, onClose }) {
         if (verifyError) throw verifyError;
       }
 
-      // Save application to Supabase
+      // Record Verifiable Parental Consent (DPDP Act 2023)
+      const consentAudit = await recordParentalConsent({
+        flow: 'invite-application',
+        guardianName: parentName,
+        studentName,
+        studentClass,
+        contactPhone: phone,
+        contactEmail: email.trim().toLowerCase()
+      });
+      setConsentRecord(consentAudit);
+
+      // Save application to Supabase (try full consent-annotated payload first, fallback cleanly if optional columns are not yet provisioned)
       if (supabase) {
-        const { error: dbError } = await supabase.from('applications').insert([{
+        const basePayload = {
           phone,
           email: email.trim().toLowerCase(),
           student_name: studentName,
@@ -215,13 +236,25 @@ export default function ApplicationModal({ isOpen, onClose }) {
           parent_name: parentName,
           city,
           call_date: callDate,
-          call_time: callTime,
-        }]);
-        
+          call_time: callTime
+        };
+
+        let { error: dbError } = await supabase.from('applications').insert([
+          {
+            ...basePayload,
+            parent_consent: true,
+            consent_given_at: consentAudit.consentedAt,
+            consent_version: CONSENT_VERSION
+          }
+        ]);
+
+        if (dbError) {
+          const fallbackRes = await supabase.from('applications').insert([basePayload]);
+          dbError = fallbackRes.error;
+        }
+
         if (dbError) {
           console.error('Database Insert Error:', dbError);
-          // We still proceed to success screen even if saving to DB fails,
-          // as the auth portion succeeded.
         }
       }
 
@@ -318,6 +351,32 @@ export default function ApplicationModal({ isOpen, onClose }) {
                     {error && error !== 'already_submitted' && <p className="text-red-500 text-[11px] font-bold mt-1.5 ml-1">{error}</p>}
                   </div>
 
+                  {/* DPDP Act 2023 Verifiable Parental Consent Gate */}
+                  <label className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-emerald-50/75 border border-emerald-200 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={parentConsent}
+                      onChange={(e) => {
+                        setParentConsent(e.target.checked);
+                        setError('');
+                      }}
+                      className="mt-0.5 w-4 h-4 rounded border-emerald-400 text-[#1CC84C] focus:ring-[#1CC84C] shrink-0"
+                    />
+                    <span className="text-[11.5px] sm:text-[12px] text-[#1D1E1C] font-semibold leading-snug">
+                      <span className="inline-flex items-center gap-1 font-extrabold text-[#0F5132] block mb-0.5">
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#1CC84C]" /> Parent / Guardian Consent (DPDP Act 2023)
+                      </span>
+                      I confirm I am the student&apos;s parent or legal guardian (under 18) and give verifiable consent to collect &amp; store onboarding details per the{' '}
+                      <Link to="/privacy-policy" onClick={onClose} className="text-[#0F5132] underline font-bold">
+                        Privacy Policy
+                      </Link>{' '}
+                      &amp;{' '}
+                      <Link to="/terms-of-service" onClick={onClose} className="text-[#0F5132] underline font-bold">
+                        Terms of Service
+                      </Link>.
+                    </span>
+                  </label>
+
                   {error === 'already_submitted' ? (
                     <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center">
                       <div className="text-2xl mb-2">🙏</div>
@@ -325,7 +384,7 @@ export default function ApplicationModal({ isOpen, onClose }) {
                       <p className="text-amber-700 text-[13px] font-medium leading-relaxed">You've already submitted your application with this number. Our mentor team will get back to you shortly — please wait!</p>
                     </div>
                   ) : (
-                    <button type="submit" disabled={phone.length < 10 || checkingPhone} className="w-full py-3.5 rounded-xl bg-brand-purple hover:bg-brand-purple/90 text-white font-bold text-[14px] sm:text-[15px] transition-all flex items-center justify-center gap-2 disabled:opacity-50 shadow-md active:scale-[0.98]">
+                    <button type="submit" disabled={phone.length < 10 || !parentConsent || checkingPhone} className="w-full py-3.5 rounded-xl bg-brand-purple hover:bg-brand-purple/90 text-white font-bold text-[14px] sm:text-[15px] transition-all flex items-center justify-center gap-2 disabled:opacity-50 shadow-md active:scale-[0.98]">
                       {checkingPhone ? (
                         <><span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"></span> Checking…</>
                       ) : (
@@ -608,12 +667,19 @@ export default function ApplicationModal({ isOpen, onClose }) {
                   Invite Requested!
                 </h2>
                 
-                <div className="bg-gray-50 rounded-xl p-5 mb-6 border border-gray-100 shadow-sm w-full">
+                <div className="bg-gray-50 rounded-xl p-5 mb-4 border border-gray-100 shadow-sm w-full">
                   <p className="text-gray-600 text-[13px] sm:text-[14px] font-medium leading-relaxed">
                     Confirmed! A mentor will call you on <strong className="text-brand-dark block text-base mt-1.5">{callDate ? new Date(callDate).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) : ''} at {callTime ? new Date(`2000-01-01T${callTime}`).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : ''}</strong> 
                     <span className="block mt-1.5">to discuss a growth plan for <strong className="text-brand-dark">{studentName}</strong>.</span>
                   </p>
                 </div>
+
+                {consentRecord && (
+                  <div className="w-full mb-5 rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-[11.5px] font-bold text-[#0F5132] flex items-center justify-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-[#1CC84C] shrink-0" />
+                    <span>Parental Consent Recorded ({consentRecord.consentId})</span>
+                  </div>
+                )}
                 
                 <button 
                   onClick={onClose}

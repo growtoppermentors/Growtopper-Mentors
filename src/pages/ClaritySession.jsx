@@ -3,6 +3,7 @@ import { ArrowRight, Brain, Heart, CheckCircle2, Target, BarChart, Clock, Shield
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import usePageMeta from '../utils/usePageMeta';
+import { requestParentConsent } from '../utils/parentConsent';
 
 const parameters = [
   { name: "Digital Usage", desc: "Screen time habits & device dependency", Icon: Layout, box: 'bento-lavender', iconTint: 'text-[#4E14F9]' },
@@ -82,7 +83,7 @@ export default function ClaritySession() {
     ogImage: '/og-clarity-session.png'
   });
 
-  const handleBook = () => window.open('https://pages.razorpay.com/setupcall', '_blank', 'noopener,noreferrer');
+  const handleBook = () => requestParentConsent({ flow: 'clarity-session-razorpay', targetUrl: 'https://pages.razorpay.com/setupcall', newTab: true, label: 'Give Consent & Book for ₹1' });
 
   return (
     <div className="min-h-[100dvh] bg-transparent text-[#1D1E1C] font-sans flex flex-col">

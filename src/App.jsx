@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Analytics from './components/utils/Analytics';
 import ScrollToTop from './components/utils/ScrollToTop';
 const ApplicationModal = React.lazy(() => import('./components/ui/ApplicationModal'));
+const ParentConsentModal = React.lazy(() => import('./components/ui/ParentConsentModal'));
 const LiveNotification = React.lazy(() => import('./components/ui/LiveNotification'));
 const SyllabusPage = React.lazy(() => import('./pages/SyllabusPage'));
 const PrivacyPolicy = React.lazy(() => import('./pages/PrivacyPolicy'));
@@ -32,7 +33,20 @@ function AppRoutes() {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
+  const [consentRequest, setConsentRequest] = useState(null);
+  const [consentOpen, setConsentOpen] = useState(false);
   const timerRef = React.useRef(null);
+
+  useEffect(() => {
+    const onOpenConsent = (e) => {
+      if (e?.detail) {
+        setConsentRequest(e.detail);
+        setConsentOpen(true);
+      }
+    };
+    window.addEventListener('gt:open-parent-consent', onOpenConsent);
+    return () => window.removeEventListener('gt:open-parent-consent', onOpenConsent);
+  }, []);
 
   const openModal = React.useCallback(() => {
     setIsModalOpen(true);
@@ -149,6 +163,15 @@ function AppRoutes() {
       {!isUtilityPortal && hasOpened && (
         <React.Suspense fallback={null}>
           <ApplicationModal isOpen={isModalOpen} onClose={closeModal} />
+        </React.Suspense>
+      )}
+      {consentRequest && (
+        <React.Suspense fallback={null}>
+          <ParentConsentModal
+            isOpen={consentOpen}
+            onClose={() => setConsentOpen(false)}
+            request={consentRequest}
+          />
         </React.Suspense>
       )}
       {!hideLiveToast && (

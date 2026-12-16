@@ -1,128 +1,178 @@
-import Footer from '../components/layout/Footer';
 import React from 'react';
-import { ArrowLeft, Shield } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowLeft, CheckCircle2, Lock, Shield, ShieldCheck } from 'lucide-react';
+import Footer from '../components/layout/Footer';
 import usePageMeta from '../utils/usePageMeta';
 
 export default function PrivacyPolicy() {
   usePageMeta({
     title: 'Privacy Policy | Growtopper Mentors',
-    description: 'Read the privacy policy and data protection guidelines for Growtopper Mentors.',
+    description:
+      'DPDP Act 2023 compliant Privacy Policy & Verifiable Parental Consent framework for Growtopper Education across Mentorship, 1-1 Clarity Call, AI Classroom, Exams & Verification Registry.',
     canonicalPath: '/privacy-policy',
     ogImage: '/og-home.png?v=3'
   });
 
   const sections = [
     {
-      title: '1. Information We Collect',
-      content: `When you submit a request to join our program, we collect the following information:
-• Student's name, class, school, and board of education
-• Parent/guardian name and mobile number
-• Email address (for OTP verification and communication)
-• Preferred call date and time slot
-This information is collected solely to facilitate onboarding and program delivery.`
+      title: '1. Scope & Services Covered',
+      content: `This Privacy Policy governs all digital properties, mentorship programs, and educational tools operated by Growtopper Education ("Growtopper", "we", "our") across growtopper.app and ai.growtopper.app, including:
+• 1-on-1 Mentorship & 30 Days Growth Challenge (/ and /30-days-growth-challenge)
+• 1-1 Clarity Session Call & AI SWOT Analysis (/1-1-clarity-session-call)
+• 1-1 AI Mentor Classroom (/aimentor and ai.growtopper.app — live voice tutoring, notebook scanning, whiteboards, mock tests, and Parent Study Logs)
+• Exams, Scholarships & K–12 Blog Guides (/exams-scholarships and /blog)
+• Digital Certificates & Public QR Verification Registry (/verify)`
     },
     {
-      title: '2. How We Use Your Information',
-      content: `We use the information collected for the following purposes:
-• To contact you regarding your application and program enrollment
-• To personalize the mentor-student experience
-• To send program updates, schedules, and progress reports via email or WhatsApp
-• To improve our services based on feedback
-• To comply with legal obligations under applicable Indian law
-We do not sell, rent, or share your personal data with third parties for marketing purposes.`
+      title: '2. Information We Collect (Strict Data Minimization)',
+      content: `We collect only the minimum personal information required to deliver safe, parent-supervised educational services:
+• Application & Onboarding Details: Parent/legal guardian full name, mobile number (+91), verified email address (via OTP), student first/full name, class/grade (Grades 6–12), school name, education board (CBSE/ICSE/State/Other), city, and preferred mentorship call date/time.
+• Verifiable Parental Consent Audit Log: Consent confirmation status, parent/guardian name, timestamp (ISO-8601), consent policy version (2026-12-DPDP-v1), and onboarding flow identifier stored in our database.
+• 1-1 AI Mentor Classroom Activity (ai.growtopper.app): Google Sign-In profile identifier, selected class/board, live voice/text academic doubts, uploaded homework photos or NCERT chapter PDFs, practice test responses, and daily Parent Study Log summaries.
+• Certificate & Registry Records: Recipient name, class/board, school/city, program/award title, unique Reference ID, issue date, and cryptographically signed verification tokens.
+• Payments: Paid sessions (including ₹1 Clarity Session & mentorship plans) are processed securely via PCI-DSS compliant partner Razorpay. Growtopper does not collect or store card numbers, CVV, net-banking credentials, or UPI PINs.`
     },
     {
-      title: '3. Data Storage & Security',
-      content: `All data is stored securely. We implement industry-standard security measures to protect your personal information from unauthorized access, disclosure, or misuse. Data is stored on servers within India or with providers compliant with Indian data protection laws.`
+      title: '3. Children’s Data & Verifiable Parental Consent (DPDP Act 2023, Sec. 9)',
+      content: `Growtopper serves students in Grades 6–12, who are minors under 18 years of age under Indian law. We strictly uphold Section 9 of the Digital Personal Data Protection Act, 2023:
+• Mandatory Parental Consent Pop-up: Every student data-collection form, clarity-call checkout, or AI Classroom launch displays a Verifiable Parental Consent gate requiring affirmative confirmation from a parent or lawful guardian before any minor student details are accepted or stored.
+• Database Consent Audit Trail: Every confirmed consent is recorded with a Consent ID, guardian confirmation, timestamp, and policy version so parents have transparent proof of authorization.
+• Zero Behavioral Tracking or Targeted Ads for Minors: We strictly prohibit profiling, behavioral monitoring, or targeted commercial advertising directed at children under 18.
+• Right to Immediate Revocation: Any parent/guardian may revoke consent and demand complete erasure of their child's records at any time by writing to Support@growtopper.app.`
     },
     {
-      title: '4. Data Retention',
-      content: `We retain your personal data for as long as necessary to deliver the program and meet legal obligations. Upon request, we will delete your data within 30 days, except where retention is required by law.`
+      title: '4. AI Classroom Voice, Camera & Content Safeguards',
+      content: `When using Growtopper's 1-1 AI Mentor Classroom (ai.growtopper.app):
+• Explicit Hardware Permission Only: Microphone and camera access are activated solely when the user explicitly triggers voice calls or notebook scanning. Growtopper never records audio or video silently in the background.
+• Educational-Only Processing: Questions, uploaded notebook snapshots, and uploaded chapter PDFs are processed strictly to explain concepts step-by-step, draw whiteboard visuals, generate quizzes, and populate the Parent Study Log.
+• No Resale or Third-Party Ad Training: Student voices, camera captures, and academic profiles are never sold, rented, or disclosed to advertisers or data brokers.`
     },
     {
-      title: '5. Children\'s Privacy',
-      content: `Growtopper serves students in Grades 6–12. All data is collected from parents or legal guardians on behalf of minor students. We do not knowingly collect data directly from children under 18 without verified parental consent. By submitting the application form, parents confirm they are providing consent on behalf of their child.`
+      title: '5. How We Use Information (Purpose Limitation)',
+      content: `Collected personal data is used fairly and solely for lawful educational delivery:
+• Conducting OTP email verification and preventing duplicate/fraudulent bookings
+• Scheduling and conducting 1-on-1 clarity calls, SWOT diagnostics, and mentorship cohorts
+• Sharing attendance, progress summaries, and AI Study Logs with verified parents/guardians via email or WhatsApp
+• Issuing authentic digital certificates and enabling public tamper-evident verification at /verify
+• Providing transparent customer support, processing refunds under Consumer Protection rules, and complying with statutory obligations under Indian law`
     },
     {
-      title: '6. Your Rights',
-      content: `Under applicable Indian law, you have the right to:
-• Access the personal data we hold about you
-• Request correction of inaccurate data
-• Request deletion of your data (subject to legal retention requirements)
-• Withdraw consent at any time by contacting us
-To exercise these rights, email us at: privacy@growtopper.app`
+      title: '6. Public Certificate Verification Registry (/verify)',
+      content: `When a Growtopper certificate QR link is scanned on /verify?c=...&s=..., the verification endpoint validates a cryptographic HMAC signature and displays only the minimum credential fields printed on that official certificate (recipient name, class/board context, program title, honor badge, Reference ID, issue date, and issuing signatory). No phone numbers, emails, addresses, or payment details are ever exposed on /verify, and /verify is marked noindex, nofollow to keep student credentials out of search engine indexes.`
     },
     {
-      title: '7. Cookies & Analytics',
-      content: `Our website may use cookies and basic analytics tools (such as Google Analytics) to understand user behavior and improve our service. No personally identifiable information is collected through cookies. You may disable cookies through your browser settings.`
+      title: '7. Cookies, Analytics & Third-Party Service Providers',
+      content: `• Strictly Necessary & Analytics Tools: Public pages use lightweight analytics (Google Analytics / Meta Pixel) to measure aggregated website health and campaign effectiveness. Analytics and marketing scripts are automatically suppressed on utility portals (/certificate and /verify) and never used for targeted advertising to children.
+• Trusted Processors: We partner with reputable, contractually bound service providers solely for core infrastructure—including Supabase (authentication, OTP & database hosting), Vercel (web hosting & edge security), and Razorpay (checkout processing)—under strict confidentiality and data protection safeguards.
+• You may restrict or clear cookies at any time via your browser settings.`
     },
     {
-      title: '8. Third-Party Services',
-      content: `We may use trusted third-party platforms (such as email service providers or CRM tools) to facilitate program delivery and communication. These parties are bound by confidentiality obligations and may not use your data for any other purpose.`
+      title: '8. Security Practices & Data Retention',
+      content: `• Technical Safeguards: All traffic is enforced over HTTPS/TLS with HSTS, Content-Security-Policy (CSP), X-Frame-Options: DENY, secure HTTP-only administrative cookies, server-side HMAC cryptographic verification, and database Row-Level Security (RLS).
+• Fair Retention: Personal data is retained only as long as active mentorship/AI access continues or as required under Indian tax/accounting statutes. Verified deletion requests are honored within 30 calendar days, and consent audit logs are retained solely to demonstrate legal compliance.`
     },
     {
-      title: '9. Changes to This Policy',
-      content: `We may update this Privacy Policy periodically. Any material changes will be communicated via email or prominently displayed on our website. Continued use of our services after such changes constitutes your acceptance of the updated policy.`
+      title: '9. Fair Rights of Parents & Users (DPDP Act 2023)',
+      content: `Every parent/guardian and user has the legal right to:
+• Request a clear summary of personal data held and processing activities performed
+• Correct, complete, or update inaccurate student or parent details
+• Withdraw consent at any time and request permanent erasure of non-statutory personal data
+• Nominate another authorized guardian in the event of incapacity
+• Lodge a grievance directly with our Grievance Officer prior to approaching the Data Protection Board of India`
     },
     {
-      title: '10. Contact Us',
-      content: `If you have any questions, concerns, or requests regarding this Privacy Policy, please reach out to us:
-Growtopper Education
+      title: '10. Grievance Officer & Contact Information',
+      content: `In compliance with the Information Technology Act, 2000, Consumer Protection (E-Commerce) Rules, 2020, and the DPDP Act, 2023, grievances, consent withdrawals, or privacy inquiries may be addressed to:
+
+Grievance Officer — Growtopper Education
 Email: Support@growtopper.app
 Phone: +91 78539 88799
-Address: Bhubaneswar, India`
-    },
+Office: Bhubaneswar, Odisha, India
+
+Response Standard: Every valid parent or user request is acknowledged within 48 hours and resolved fairly within 15 calendar days.`
+    }
   ];
 
   return (
     <>
-
-    <div className="min-h-[100dvh] bg-transparent">
-      {/* Top Bar */}
-      <div className="bg-white/95 border-b border-[#1D1E1C]/8 sticky top-0 z-50 shadow-sm">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <a href="/" className="flex items-center gap-2 text-[#1D1E1C] font-display font-black text-[18px]">
-            <div className="w-8 h-8 rounded-xl bg-[#1CC84C] flex items-center justify-center text-white">
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            </div>
-            growtopper
-          </a>
-          <a href="/" className="flex items-center gap-1.5 text-[#4B504C] hover:text-[#138F36] text-[14px] font-bold transition-colors">
-            <ArrowLeft className="w-4 h-4" /> Back to Home
-          </a>
-        </div>
-      </div>
-
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
-        {/* Header */}
-        <div className="mb-12">
-          <div className="w-14 h-14 bg-brand-purple/10 rounded-2xl flex items-center justify-center mb-6">
-            <Shield className="w-7 h-7 text-brand-purple" />
+      <div className="min-h-[100dvh] bg-transparent overflow-x-hidden">
+        {/* Top Bar */}
+        <div className="bg-white/95 border-b border-[#1D1E1C]/8 sticky top-0 z-50 shadow-sm">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <Link to="/" className="flex items-center gap-2 text-[#1D1E1C] font-display font-black text-[18px]">
+              <div className="w-8 h-8 rounded-xl bg-[#1CC84C] flex items-center justify-center text-white">
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+              </div>
+              growtopper
+            </Link>
+            <Link
+              to="/"
+              className="flex items-center gap-1.5 text-[#4B504C] hover:text-[#138F36] text-[14px] font-bold transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" /> Back to Home
+            </Link>
           </div>
-          <h1 className="text-[36px] md:text-[48px] font-black text-brand-dark leading-tight tracking-tight mb-3">Privacy Policy</h1>
-          <p className="text-gray-500 font-medium text-[15px]">Effective Date: September 2025 &nbsp;•&nbsp; Applies to: growtopper.app</p>
-          <div className="mt-4 p-4 bg-brand-purple/5 border border-brand-purple/15 rounded-2xl">
-            <p className="text-brand-dark font-semibold text-[14px] leading-relaxed">
-              At Growtopper Education, we are committed to protecting the privacy and personal data of our users — especially parents and students. This policy explains how we collect, use, and safeguard your information in accordance with applicable Indian laws including the Information Technology Act, 2000 and the Digital Personal Data Protection Act, 2023.
+        </div>
+
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+          {/* Header */}
+          <div className="mb-10">
+            <div className="w-14 h-14 bg-[#ECFDF5] border border-emerald-200 rounded-2xl flex items-center justify-center mb-5">
+              <Shield className="w-7 h-7 text-[#0F5132]" />
+            </div>
+            <h1 className="text-[32px] sm:text-[44px] font-black text-[#111827] leading-tight tracking-tight mb-2.5">
+              Privacy Policy
+            </h1>
+            <p className="text-slate-500 font-semibold text-[14px] sm:text-[15px]">
+              Last Updated: December 2026 &nbsp;•&nbsp; Consent Version: 2026-12-DPDP-v1 &nbsp;•&nbsp; growtopper.app &amp; ai.growtopper.app
             </p>
-          </div>
-        </div>
 
-        {/* Sections */}
-        <div className="space-y-6">
-          {sections.map((sec, idx) => (
-            <div key={idx} className="bg-white rounded-2xl border border-gray-100 p-6 md:p-8 shadow-sm">
-              <h2 className="text-[18px] font-black text-brand-dark mb-3">{sec.title}</h2>
-              <p className="text-gray-600 text-[14px] sm:text-[15px] font-medium leading-relaxed whitespace-pre-line">{sec.content}</p>
+            {/* Quick Parent & Fairness Summary Box */}
+            <div className="mt-5 p-5 sm:p-6 bg-gradient-to-br from-[#ECFDF5] to-white border border-emerald-200 rounded-2xl shadow-xs space-y-3">
+              <div className="flex items-center gap-2 text-[#0F5132] font-extrabold text-[13px] uppercase tracking-wider">
+                <ShieldCheck className="w-4 h-4 text-[#1CC84C]" />
+                Parent &amp; Student Privacy Promise (DPDP Act 2023)
+              </div>
+              <p className="text-[#1D1E1C] font-semibold text-[14px] leading-relaxed">
+                Growtopper Education is built on mutual fairness and child safety. We never collect student data without verifiable parental/guardian consent, never show behavioral ads to minors, never sell family information, and honor parent access or deletion requests cleanly.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-[12px] font-bold text-[#0F5132]">
+                <div className="flex items-center gap-1.5 bg-white px-3 py-2 rounded-xl border border-emerald-100">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#1CC84C] shrink-0" />
+                  <span>Parental Consent Logged</span>
+                </div>
+                <div className="flex items-center gap-1.5 bg-white px-3 py-2 rounded-xl border border-emerald-100">
+                  <Lock className="w-3.5 h-3.5 text-[#1CC84C] shrink-0" />
+                  <span>Zero Ad Tracking on Kids</span>
+                </div>
+                <div className="flex items-center gap-1.5 bg-white px-3 py-2 rounded-xl border border-emerald-100">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#1CC84C] shrink-0" />
+                  <span>30-Day Data Deletion Right</span>
+                </div>
+              </div>
             </div>
-          ))}
+          </div>
+
+          {/* Sections */}
+          <div className="space-y-5 sm:space-y-6">
+            {sections.map((sec, idx) => (
+              <div key={idx} className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-8 shadow-sm">
+                <h2 className="text-[17px] sm:text-[18.5px] font-black text-[#111827] mb-3">{sec.title}</h2>
+                <p className="text-slate-600 text-[14px] sm:text-[15px] font-medium leading-relaxed whitespace-pre-line">
+                  {sec.content}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-center text-slate-500 text-[13px] mt-12">
+            © {new Date().getFullYear()} Growtopper Education. All rights reserved.
+          </p>
         </div>
-
-        <p className="text-center text-gray-500 text-[13px] mt-12">© {new Date().getFullYear()} Growtopper Education. All rights reserved.</p>
       </div>
-    </div>
-      <Footer  />
-
-      </>
+      <Footer />
+    </>
   );
 }

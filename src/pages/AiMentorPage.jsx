@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import usePageMeta from '../utils/usePageMeta';
+import { requestParentConsent } from '../utils/parentConsent';
 import {
   ArrowRight,
   BadgeCheck,
@@ -818,6 +819,15 @@ export default function AiMentorPage({ onRequestInvite }) {
               <div className="shrink-0">
                 <a
                   href={AI_APP_URL}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    requestParentConsent({
+                      flow: 'ai-mentor-classroom',
+                      targetUrl: AI_APP_URL,
+                      newTab: false,
+                      label: 'Give Consent & Open AI Classroom'
+                    });
+                  }}
                   className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full bg-[#111827] hover:bg-black text-white font-['Outfit',sans-serif] font-extrabold text-[14.5px] shadow-[0_12px_28px_rgba(17,24,39,0.18)] hover:scale-[1.02] active:scale-[0.98] transition-all whitespace-nowrap"
                 >
                   Open AI Classroom Free
@@ -868,6 +878,15 @@ export default function AiMentorPage({ onRequestInvite }) {
       <div className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 px-4 w-full max-w-max pointer-events-none">
         <a
           href={AI_APP_URL}
+          onClick={(e) => {
+            e.preventDefault();
+            requestParentConsent({
+              flow: 'ai-mentor-classroom',
+              targetUrl: AI_APP_URL,
+              newTab: false,
+              label: 'Give Consent & Start 3-Day Free Trial'
+            });
+          }}
           className="pointer-events-auto inline-flex items-center justify-center gap-3 px-7 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#111827] hover:bg-black text-white font-['Outfit',sans-serif] font-extrabold text-[14.5px] sm:text-[15.5px] tracking-tight shadow-[0_16px_42px_rgba(17,24,39,0.36)] ring-4 ring-white/85 hover:scale-[1.02] active:scale-[0.98] transition-all whitespace-nowrap"
         >
           <span className="w-2.5 h-2.5 rounded-full bg-[#1CC84C] animate-pulse shrink-0" />
