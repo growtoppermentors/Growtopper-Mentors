@@ -3,7 +3,6 @@ import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
   CheckCircle2,
-  ChevronDown,
   Clock,
   Download,
   FileCheck2,
@@ -285,22 +284,19 @@ export default function DpdpRightsPage({ onRequestInvite }) {
                   <label htmlFor="dpdp-request-type" className="block text-xs font-extrabold text-slate-700 mb-1.5">
                     Select Request Type <span className="text-rose-500">*</span>
                   </label>
-                  <div className="relative">
-                    <select
-                      id="dpdp-request-type"
-                      required
-                      value={requestType}
-                      onChange={(e) => setRequestType(e.target.value)}
-                      className="w-full appearance-none pl-4 pr-10 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#1CC84C] focus:ring-2 focus:ring-emerald-100 outline-none text-sm font-bold text-[#111827] transition-all cursor-pointer"
-                    >
-                      {REQUEST_OPTIONS.map((opt) => (
-                        <option key={opt.id} value={opt.id}>
-                          {opt.label}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  </div>
+                  <select
+                    id="dpdp-request-type"
+                    required
+                    value={requestType}
+                    onChange={(e) => setRequestType(e.target.value)}
+                    className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#1CC84C] focus:ring-2 focus:ring-emerald-100 outline-none text-sm font-bold text-[#111827] transition-all cursor-pointer"
+                  >
+                    {REQUEST_OPTIONS.map((opt) => (
+                      <option key={opt.id} value={opt.id}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
                   <p className="mt-2 text-[11.5px] font-medium text-[#0F5132] bg-emerald-50/75 border border-emerald-200/70 rounded-xl px-3 py-2 leading-snug">
                     {REQUEST_OPTIONS.find((o) => o.id === requestType)?.desc}
                   </p>
