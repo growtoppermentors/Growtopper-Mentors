@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { ArrowRight, Zap } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 // Base: 500 students as of Sep 8 2026. Compounds at 0.2% per day exactly at 4:15 AM.
 function getDynamicStudentCount() {
@@ -28,17 +28,12 @@ export default function Hero({ onRequestInvite }) {
       
       <div className="max-w-[1200px] mx-auto w-full px-4 sm:px-8 flex flex-col items-center relative z-10">
         
-        {/* Top Speech-Bubble Pill Badge */}
-        <div className="inline-flex items-center gap-2.5 mb-6 mt-2 lg:mt-0 select-none">
-          <div className="w-8 h-8 rounded-xl bg-[#1CC84C] flex items-center justify-center text-white shadow-[0_6px_16px_rgba(28,200,76,0.35)] rotate-[-4deg]">
-            <Zap className="w-4 h-4 fill-current" />
-          </div>
-          <div className="hero-pill-badge px-4 py-1.5 flex items-center gap-2">
-            <div className="hero-pill-dot w-2 h-2 rounded-full animate-pulse"></div>
-            <span className="hero-pill-text text-[11px] font-black tracking-[0.18em] uppercase">
-              Grades 6–12 • Invite Only
-            </span>
-          </div>
+        {/* Top Pill Badge */}
+        <div className="hero-pill-badge px-4 py-1.5 inline-flex items-center gap-2 mb-6 mt-2 lg:mt-0 select-none">
+          <div className="hero-pill-dot w-2 h-2 rounded-full animate-pulse"></div>
+          <span className="hero-pill-text text-[11px] font-black tracking-[0.18em] uppercase">
+            Grades 6–12 • Invite Only
+          </span>
         </div>
 
         {/* Headline */}
@@ -83,7 +78,7 @@ export default function Hero({ onRequestInvite }) {
 
         {/* Bottom Trust & Squared Pastel Stats Bar */}
         <div className="w-full max-w-[1000px] mx-auto mt-12 lg:mt-16">
-          <div className="bg-white/95 backdrop-blur-md border border-[#1D1E1C]/10 shadow-[0_12px_36px_rgba(29,30,28,0.05)] rounded-[28px] sm:rounded-[32px] px-5 py-5 lg:px-7 lg:py-6 flex flex-col lg:flex-row items-center justify-between gap-5 lg:gap-4">
+          <div className="bg-white border border-[#1D1E1C]/10 shadow-[0_12px_36px_rgba(29,30,28,0.05)] rounded-[28px] sm:rounded-[32px] px-5 py-5 lg:px-7 lg:py-6 flex flex-col lg:flex-row items-center justify-between gap-5 lg:gap-4">
 
             {/* 5 Squared Pastel Stat Tiles */}
             <div className="grid grid-cols-3 sm:grid-cols-5 gap-2.5 sm:gap-3 flex-1 w-full">

@@ -67,17 +67,12 @@ export default function Home({ openModal }) {
       <section className="px-4 sm:px-6 w-full flex flex-col items-center justify-evenly md:justify-center min-h-[100dvh] pt-[80px] md:pt-24 pb-6 md:pb-8 max-w-6xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-3 md:mb-6 w-full md:mt-auto">
           
-          {/* Top Speech-Bubble Pill Callout (Brilliant Green Avatar + Lemon Bubble) */}
-          <div className="inline-flex items-center gap-2.5 mb-3.5 md:mb-5 mx-auto select-none">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[#1CC84C] flex items-center justify-center text-white shadow-[0_6px_16px_rgba(28,200,76,0.35)] rotate-[-4deg]">
-              <Zap className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" />
-            </div>
-            <div className="hero-pill-badge px-4 py-1.5 inline-flex items-center gap-2">
-              <span className="hero-pill-dot w-2 h-2 rounded-full animate-pulse"></span>
-              <span className="hero-pill-text text-[10.5px] sm:text-[11px] font-black tracking-[0.18em] uppercase">
-                Grades 6–12 • Invite Only
-              </span>
-            </div>
+          {/* Top Pill Callout */}
+          <div className="hero-pill-badge px-4 py-1.5 inline-flex items-center gap-2 mb-3.5 md:mb-5 mx-auto select-none">
+            <span className="hero-pill-dot w-2 h-2 rounded-full animate-pulse"></span>
+            <span className="hero-pill-text text-[10.5px] sm:text-[11px] font-black tracking-[0.18em] uppercase">
+              Grades 6–12 • Invite Only
+            </span>
           </div>
 
           <h1 className="font-display text-[27px] min-[390px]:text-[30px] sm:text-[35px] md:text-[42px] lg:text-[46px] font-black text-[#1D1E1C] leading-[1.15] tracking-tight mb-2.5 md:mb-3 text-balance pb-1">
