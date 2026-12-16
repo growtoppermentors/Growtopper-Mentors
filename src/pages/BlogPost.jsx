@@ -233,8 +233,8 @@ export default function BlogPost({ onRequestInvite }) {
               .prose-custom h2 { font-size: 1.5rem; }
               .prose-custom h3 { font-size: 1.25rem; }
               .prose-custom blockquote { font-size: 1.05rem; padding: 0.9rem 1rem; }
-              .prose-custom table { font-size: 0.8rem; }
-              .prose-custom th, .prose-custom td { padding: 0.5rem 0.55rem; }
+              .prose-custom table { font-size: 0.76rem; table-layout: fixed; width: 100%; }
+              .prose-custom th, .prose-custom td { padding: 0.45rem 0.4rem; word-break: break-word; }
             }
           `}} />
 

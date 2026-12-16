@@ -93,14 +93,14 @@ export default function Navbar() {
             : 'bg-[#F6FBFA]/95 border-b border-[#1D1E1C]/5 py-4'
         }`}
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-1.5 sm:gap-3">
 
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5 shrink-0 z-10 group" onClick={handleNavClick}>
-            <div className="w-8 h-8 rounded-xl bg-[#1CC84C] flex items-center justify-center text-white shadow-[0_4px_12px_rgba(28,200,76,0.35)] group-hover:scale-105 transition-transform">
-              <svg className="w-4.5 h-4.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <Link to="/" className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 z-10 group" onClick={handleNavClick}>
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-[#1CC84C] flex items-center justify-center text-white shadow-[0_4px_12px_rgba(28,200,76,0.35)] group-hover:scale-105 transition-transform">
+              <svg className="w-4 h-4 sm:w-4.5 sm:h-4.5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             </div>
-            <span className="navbar-logo-text font-display font-black text-[18px] sm:text-[19px] tracking-tight text-[#1D1E1C]">growtopper</span>
+            <span className="navbar-logo-text font-display font-black text-[15.5px] sm:text-[19px] tracking-tight text-[#1D1E1C]">growtopper</span>
           </Link>
 
           {/* Desktop Nav */}
@@ -153,7 +153,7 @@ export default function Navbar() {
           </nav>
 
           {/* Unique Navbar CTA: On /aimentor shows Login + 3-Day Trial -> ai.growtopper.app; elsewhere shows AI Mentor [New] */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {isAiMentorPage ? (
               <a
                 href={AI_APP_URL}
@@ -167,11 +167,11 @@ export default function Navbar() {
                     label: 'Give Consent & Log in'
                   });
                 }}
-                className="nav-aimentor-glow inline-flex items-center gap-1.5 lg:gap-2 px-2.5 lg:px-5 py-1.5 lg:py-2.5 rounded-full text-[11.5px] lg:text-[13.5px] font-extrabold whitespace-nowrap border border-emerald-400/50"
+                className="nav-aimentor-glow inline-flex items-center gap-1 sm:gap-1.5 lg:gap-2 px-2 sm:px-3 lg:px-5 py-1.5 lg:py-2.5 rounded-full text-[11px] sm:text-[12px] lg:text-[13.5px] font-extrabold whitespace-nowrap border border-emerald-400/50"
               >
-                <LogIn className="w-3.5 lg:w-4 h-3.5 lg:h-4 text-[#86EFAC] shrink-0" />
+                <LogIn className="w-3 sm:w-3.5 lg:w-4 h-3 sm:h-3.5 lg:h-4 text-[#86EFAC] shrink-0" />
                 <span>Log in</span>
-                <span className="px-1.5 lg:px-2 py-0.5 rounded-full bg-[#D9F99D] text-[#14532D] text-[9px] lg:text-[9.5px] font-black uppercase tracking-wider leading-none">
+                <span className="px-1 sm:px-1.5 lg:px-2 py-0.5 rounded-full bg-[#D9F99D] text-[#14532D] text-[8px] sm:text-[9px] lg:text-[9.5px] font-black uppercase tracking-wider leading-none">
                   3-Day Trial
                 </span>
                 <ArrowRight className="hidden lg:inline w-4 h-4 text-[#86EFAC] shrink-0" />
@@ -182,11 +182,11 @@ export default function Navbar() {
                 onClick={handleNavClick}
                 onMouseEnter={() => prefetchTarget('/aimentor')}
                 onTouchStart={() => prefetchTarget('/aimentor')}
-                className="nav-aimentor-glow inline-flex items-center gap-1.5 lg:gap-2 px-3 lg:px-5 py-1.5 lg:py-2.5 rounded-full text-[12px] lg:text-[13.5px] font-extrabold whitespace-nowrap border border-emerald-400/50"
+                className="nav-aimentor-glow inline-flex items-center gap-1 sm:gap-1.5 lg:gap-2 px-2.5 sm:px-3 lg:px-5 py-1.5 lg:py-2.5 rounded-full text-[11px] sm:text-[12px] lg:text-[13.5px] font-extrabold whitespace-nowrap border border-emerald-400/50"
               >
-                <Bot className="w-3.5 lg:w-4 h-3.5 lg:h-4 text-[#86EFAC] shrink-0" />
+                <Bot className="w-3 sm:w-3.5 lg:w-4 h-3 sm:h-3.5 lg:h-4 text-[#86EFAC] shrink-0" />
                 <span>AI Mentor</span>
-                <span className="px-1.5 py-0.5 rounded-full bg-[#D9F99D] text-[#14532D] text-[9px] lg:text-[9.5px] font-black uppercase tracking-wider leading-none">
+                <span className="px-1 sm:px-1.5 py-0.5 rounded-full bg-[#D9F99D] text-[#14532D] text-[8px] sm:text-[9px] lg:text-[9.5px] font-black uppercase tracking-wider leading-none">
                   New
                 </span>
                 <ArrowRight className="hidden lg:inline w-4 h-4 text-[#86EFAC] shrink-0" />
@@ -195,7 +195,7 @@ export default function Navbar() {
 
             {/* Mobile Hamburger */}
             <button
-              className="navbar-toggle-btn lg:hidden w-9 h-9 rounded-xl bg-white/80 border border-[#1D1E1C]/10 hover:bg-white flex items-center justify-center transition-colors active:scale-95 shadow-sm"
+              className="navbar-toggle-btn lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/80 border border-[#1D1E1C]/10 hover:bg-white flex items-center justify-center transition-colors active:scale-95 shadow-sm shrink-0"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle menu"
             >
