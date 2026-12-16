@@ -216,7 +216,7 @@ const Jnv2027Page = ({ onRequestInvite }) => {
           <h2 className="text-2xl sm:text-3xl font-black text-gray-900 mb-6 sm:mb-8 text-center">Exam Pattern & Syllabus</h2>
           <div className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden mb-6">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm border-collapse min-w-[700px]">
+              <table className="responsive-exam-table w-full text-left text-xs sm:text-sm border-collapse">
                 <thead>
                   <tr className="bg-gray-50 border-b border-gray-200">
                     <th className="p-4 font-bold text-gray-700">Subject</th>
@@ -381,7 +381,7 @@ const Jnv2027Page = ({ onRequestInvite }) => {
           <h2 className="text-2xl sm:text-3xl font-black text-gray-900 mb-6 sm:mb-8 text-center">AISSEE vs OAV vs JNV</h2>
           <div className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm border-collapse min-w-[700px]">
+              <table className="responsive-exam-table w-full text-left text-xs sm:text-sm border-collapse">
                 <thead>
                   <tr className="bg-gray-50 border-b border-gray-200">
                     <th className="p-4 font-bold text-gray-700">Feature</th>

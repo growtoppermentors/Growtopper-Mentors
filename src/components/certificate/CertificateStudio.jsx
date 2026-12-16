@@ -431,43 +431,46 @@ export default function CertificateStudio({ onLogout }) {
     }
   };
 
-  const scrollToLedger = () => {
-    document.getElementById('certificate-registry-table')?.scrollIntoView({ behavior: 'smooth' });
+  const scrollToSection = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const scrollToLedger = () => scrollToSection('certificate-registry-table');
+
   return (
-    <div className="min-h-screen bg-[#F4FBF8] text-[#111827] pb-20">
+    <div className="min-h-screen bg-[#F4FBF8] text-[#111827] pb-20 overflow-x-hidden">
       {/* Slim Admin Bar */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-emerald-100/90 shadow-sm">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#1CC84C] flex items-center justify-center shadow-sm">
-              <svg viewBox="0 0 24 24" className="w-5 h-5 fill-white" aria-hidden="true">
+        <div className="max-w-[1440px] mx-auto px-3.5 sm:px-6 min-h-14 sm:min-h-16 py-2 flex items-center justify-between gap-2.5 sm:gap-4">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#1CC84C] flex items-center justify-center shadow-sm shrink-0">
+              <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 sm:w-5 sm:h-5 fill-white" aria-hidden="true">
                 <path d="M13 2L4.5 13.5H11.5L10 22L19.5 10.5H12.5L13 2Z" />
               </svg>
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold text-[17px] tracking-tight text-[#111827]">
-                  Growtopper Credential Studio
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="font-extrabold text-[14.5px] sm:text-[17px] tracking-tight text-[#111827] truncate">
+                  Growtopper Studio
+                  <span className="hidden sm:inline"> • Credentials</span>
                 </span>
-                <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
+                <span className="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold shrink-0">
                   <ShieldCheck className="w-3.5 h-3.5" /> Protected Session
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 hidden sm:block">
+              <p className="text-[11px] text-slate-500 hidden sm:block truncate">
                 300 DPI A4 Landscape HD PDF • Tamper-Proof Reference &amp; Excel History Ledger
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={scrollToLedger}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-900 text-xs font-bold transition-colors"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-900 text-xs font-bold transition-colors whitespace-nowrap"
             >
-              <FileSpreadsheet className="w-4 h-4 text-[#0F5132]" />
+              <FileSpreadsheet className="w-4 h-4 text-[#0F5132] shrink-0" />
               <span className="hidden sm:inline">Excel Ledger</span>
               <span className="px-1.5 py-0.5 rounded-md bg-white border border-emerald-200 text-[11px] font-extrabold text-emerald-800">
                 {history.length}
@@ -477,16 +480,41 @@ export default function CertificateStudio({ onLogout }) {
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-black text-white text-xs font-bold transition-colors"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-black text-white text-xs font-bold transition-colors whitespace-nowrap"
             >
-              <LogOut className="w-3.5 h-3.5" />
+              <LogOut className="w-3.5 h-3.5 shrink-0" />
               <span>Sign Out</span>
             </button>
           </div>
         </div>
+
+        {/* Mobile / Tablet Quick-Jump Bar */}
+        <div className="lg:hidden border-t border-slate-100 bg-[#F8FCFA] px-3.5 py-2 grid grid-cols-3 gap-2">
+          <button
+            type="button"
+            onClick={() => scrollToSection('cert-form')}
+            className="py-1.5 px-2 rounded-lg bg-white border border-slate-200 text-[11.5px] font-extrabold text-slate-800 hover:border-emerald-300 transition-colors"
+          >
+            1. Details Form
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToSection('cert-preview')}
+            className="py-1.5 px-2 rounded-lg bg-white border border-slate-200 text-[11.5px] font-extrabold text-slate-800 hover:border-emerald-300 transition-colors"
+          >
+            2. Live Preview
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToSection('certificate-registry-table')}
+            className="py-1.5 px-2 rounded-lg bg-emerald-50 border border-emerald-200 text-[11.5px] font-extrabold text-emerald-900 transition-colors"
+          >
+            3. Ledger ({history.length})
+          </button>
+        </div>
       </header>
 
-      <main className="max-w-[1440px] mx-auto px-4 sm:px-6 pt-6">
+      <main className="max-w-[1440px] mx-auto px-3.5 sm:px-6 pt-5 sm:pt-6">
         {/* Status Toast / Feedback */}
         {statusBanner && (
           <div className="mb-5 rounded-2xl border border-emerald-200 bg-emerald-50/90 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
@@ -514,11 +542,12 @@ export default function CertificateStudio({ onLogout }) {
         )}
 
         {/* Two-Column Builder + Live Preview */}
-        <div className="grid grid-cols-1 lg:grid-cols-[440px_1fr] xl:grid-cols-[470px_1fr] gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[440px_1fr] xl:grid-cols-[470px_1fr] gap-5 sm:gap-6 items-start">
           {/* LEFT: Dynamic Certificate Form */}
           <form
+            id="cert-form"
             onSubmit={handleDownloadPdf}
-            className="bg-white rounded-[26px] border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-6"
+            className="min-w-0 scroll-mt-32 bg-white rounded-[24px] sm:rounded-[26px] border border-slate-200/80 shadow-sm p-4 sm:p-6 space-y-5 sm:space-y-6"
           >
             {/* Presets */}
             <div>
@@ -568,7 +597,7 @@ export default function CertificateStudio({ onLogout }) {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
                     Class / Grade
@@ -714,23 +743,23 @@ export default function CertificateStudio({ onLogout }) {
                 <ShieldCheck className="w-4 h-4 text-[#1CC84C]" /> Verification &amp; Design
               </h2>
 
-              <div className="grid grid-cols-1 sm:grid-cols-[1fr_140px] gap-3">
-                <div>
+              <div className="grid grid-cols-1 sm:grid-cols-[1fr_145px] gap-3">
+                <div className="min-w-0">
                   <label className="block text-xs font-bold text-slate-700 mb-1">
                     Auto Reference Number
                   </label>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1.5 min-w-0">
                     <input
                       type="text"
                       value={form.refNo}
                       onChange={(e) => updateField('refNo', e.target.value.toUpperCase())}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-mono text-xs font-extrabold text-slate-900 outline-none focus:border-[#1CC84C]"
+                      className="min-w-0 flex-1 w-full px-3 py-2.5 sm:py-2 rounded-xl border border-slate-200 bg-slate-50 font-mono text-xs font-extrabold text-slate-900 outline-none focus:border-[#1CC84C]"
                     />
                     <button
                       type="button"
                       onClick={handleRegenerateRef}
                       title="Generate new unique reference number"
-                      className="p-2 rounded-xl border border-slate-200 hover:bg-emerald-50 hover:border-emerald-300 text-slate-700 transition-colors"
+                      className="shrink-0 p-2.5 sm:p-2 rounded-xl border border-slate-200 hover:bg-emerald-50 hover:border-emerald-300 text-slate-700 transition-colors"
                     >
                       <RefreshCw className="w-4 h-4" />
                     </button>
@@ -738,7 +767,7 @@ export default function CertificateStudio({ onLogout }) {
                       type="button"
                       onClick={handleCopyRef}
                       title="Copy reference number"
-                      className="p-2 rounded-xl border border-slate-200 hover:bg-emerald-50 hover:border-emerald-300 text-slate-700 transition-colors"
+                      className="shrink-0 p-2.5 sm:p-2 rounded-xl border border-slate-200 hover:bg-emerald-50 hover:border-emerald-300 text-slate-700 transition-colors"
                     >
                       {copiedRef ? <Check className="w-4 h-4 text-[#1CC84C]" /> : <Copy className="w-4 h-4" />}
                     </button>
@@ -753,7 +782,7 @@ export default function CertificateStudio({ onLogout }) {
                     type="date"
                     value={form.issueDate}
                     onChange={(e) => updateField('issueDate', e.target.value)}
-                    className="w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 text-xs font-semibold text-slate-900 outline-none focus:border-[#1CC84C]"
+                    className="w-full px-3 sm:px-2.5 py-2.5 sm:py-2 rounded-xl border border-slate-200 bg-slate-50/60 text-xs font-semibold text-slate-900 outline-none focus:border-[#1CC84C]"
                   />
                 </div>
               </div>
@@ -763,7 +792,7 @@ export default function CertificateStudio({ onLogout }) {
                 <label className="block text-xs font-bold text-slate-700 mb-1.5">
                   Certificate Edition Theme
                 </label>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {CERTIFICATE_THEMES.map((theme) => {
                     const selected = form.themeId === theme.id;
                     return (
@@ -919,16 +948,17 @@ export default function CertificateStudio({ onLogout }) {
           </form>
 
           {/* RIGHT: Live HD Certificate Preview & Actions */}
-          <div className="lg:sticky lg:top-24 space-y-4">
-            <div className="bg-white rounded-[26px] border border-slate-200/80 shadow-sm p-4 sm:p-5">
+          <div id="cert-preview" className="min-w-0 scroll-mt-32 lg:sticky lg:top-24 space-y-4">
+            <div className="bg-white rounded-[24px] sm:rounded-[26px] border border-slate-200/80 shadow-sm p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#1CC84C]" />
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-slate-600">
-                    Live A4 Landscape Preview ({CERT_WIDTH}×{CERT_HEIGHT} ratio • 300 DPI Export)
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#1CC84C] shrink-0" />
+                  <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-600 truncate">
+                    Live A4 Preview{' '}
+                    <span className="hidden sm:inline">({CERT_WIDTH}×{CERT_HEIGHT} • 300 DPI)</span>
                   </span>
                 </div>
-                <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
+                <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 shrink-0">
                   REF: {form.refNo}
                 </span>
               </div>
@@ -943,35 +973,33 @@ export default function CertificateStudio({ onLogout }) {
               </div>
 
               {/* Primary Action Toolbar */}
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-2.5 flex-1">
-                  <button
-                    type="button"
-                    onClick={handleDownloadPdf}
-                    disabled={isExportingPdf}
-                    className="flex-1 sm:flex-none px-6 py-3.5 rounded-2xl bg-[#111827] hover:bg-black text-white font-extrabold text-sm inline-flex items-center justify-center gap-2.5 shadow-md hover:shadow-lg transition-all disabled:opacity-60"
-                  >
-                    <Download className="w-4 h-4 text-[#1CC84C]" />
-                    {isExportingPdf ? 'Generating HD PDF...' : 'Download HD PDF'}
-                  </button>
+              <div className="mt-4 grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleDownloadPdf}
+                  disabled={isExportingPdf}
+                  className="col-span-2 sm:flex-1 sm:max-w-[260px] px-5 py-3.5 rounded-2xl bg-[#111827] hover:bg-black text-white font-extrabold text-sm inline-flex items-center justify-center gap-2.5 shadow-md hover:shadow-lg transition-all disabled:opacity-60"
+                >
+                  <Download className="w-4 h-4 text-[#1CC84C] shrink-0" />
+                  {isExportingPdf ? 'Generating HD PDF...' : 'Download HD PDF'}
+                </button>
 
-                  <button
-                    type="button"
-                    onClick={handleDownloadPng}
-                    disabled={isExportingPng}
-                    className="px-4 py-3.5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm inline-flex items-center justify-center gap-2 transition-all disabled:opacity-60"
-                  >
-                    <ImageIcon className="w-4 h-4 text-emerald-600" />
-                    {isExportingPng ? 'Exporting PNG...' : '4K PNG'}
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={handleDownloadPng}
+                  disabled={isExportingPng}
+                  className="col-span-1 px-4 py-3 sm:py-3.5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-all disabled:opacity-60"
+                >
+                  <ImageIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  {isExportingPng ? 'Exporting...' : '4K PNG'}
+                </button>
 
                 <button
                   type="button"
                   onClick={handleNextStudent}
-                  className="px-4 py-3.5 rounded-2xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm inline-flex items-center gap-2 transition-all"
+                  className="col-span-1 sm:ml-auto px-4 py-3 sm:py-3.5 rounded-2xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-all"
                 >
-                  <PlusCircle className="w-4 h-4" />
+                  <PlusCircle className="w-4 h-4 shrink-0" />
                   Next Student
                 </button>
               </div>

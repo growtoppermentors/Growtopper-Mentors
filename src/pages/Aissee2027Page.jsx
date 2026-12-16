@@ -231,12 +231,12 @@ const Aissee2027Page = ({ onRequestInvite }) => {
           <h2 className="text-2xl sm:text-3xl font-black text-gray-900 mb-6 sm:mb-8 text-center">Exam Pattern & Syllabus</h2>
           <div className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden mb-6">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm border-collapse min-w-[700px]">
+              <table className="responsive-exam-table w-full text-left text-xs sm:text-sm border-collapse">
                 <thead>
                   <tr className="bg-gray-50 border-b border-gray-200">
                     <th className="p-4 font-bold text-gray-700">Subject</th>
                     <th className="p-4 font-bold text-gray-700">Questions</th>
-                    <th className="p-4 font-bold text-gray-700">Marks per Q.</th>
+                    <th className="p-4 font-bold text-gray-700 hidden sm:table-cell">Marks per Q.</th>
                     <th className="p-4 font-bold text-gray-700">Total Marks</th>
                     <th className="p-4 font-bold text-gray-700">Key Syllabus Topics</th>
                   </tr>
@@ -247,35 +247,35 @@ const Aissee2027Page = ({ onRequestInvite }) => {
                       <tr className="hover:bg-gray-50/50">
                         <td className="p-4 font-medium text-gray-900">Mathematics</td>
                         <td className="p-4 text-gray-600">50</td>
-                        <td className="p-4 text-gray-600">3</td>
+                        <td className="p-4 text-gray-600 hidden sm:table-cell">3</td>
                         <td className="p-4 font-bold text-blue-600">150</td>
                         <td className="p-4 text-xs text-gray-600">Number System, Fractions, Decimals, Percentage, Geometry, Area/Perimeter, Simple Interest, Time & Speed, Profit & Loss.</td>
                       </tr>
                       <tr className="hover:bg-gray-50/50">
                         <td className="p-4 font-medium text-gray-900">Intelligence</td>
                         <td className="p-4 text-gray-600">25</td>
-                        <td className="p-4 text-gray-600">2</td>
+                        <td className="p-4 text-gray-600 hidden sm:table-cell">2</td>
                         <td className="p-4 font-bold text-blue-600">50</td>
                         <td className="p-4 text-xs text-gray-600">Analogies, Coding-Decoding, Pattern Completion, Classification, Series, Blood Relations, Direction Sense.</td>
                       </tr>
                       <tr className="hover:bg-gray-50/50">
                         <td className="p-4 font-medium text-gray-900">Language (Eng/Hin)</td>
                         <td className="p-4 text-gray-600">25</td>
-                        <td className="p-4 text-gray-600">2</td>
+                        <td className="p-4 text-gray-600 hidden sm:table-cell">2</td>
                         <td className="p-4 font-bold text-blue-600">50</td>
                         <td className="p-4 text-xs text-gray-600">Reading Comprehension, Grammar (Tenses, Prepositions, Articles, Verbs), Vocabulary, Synonyms, Antonyms.</td>
                       </tr>
                       <tr className="hover:bg-gray-50/50">
                         <td className="p-4 font-medium text-gray-900">General Knowledge</td>
                         <td className="p-4 text-gray-600">25</td>
-                        <td className="p-4 text-gray-600">2</td>
+                        <td className="p-4 text-gray-600 hidden sm:table-cell">2</td>
                         <td className="p-4 font-bold text-blue-600">50</td>
                         <td className="p-4 text-xs text-gray-600">Science basics (Food, Body, Plants, Water, Force), SST (History, Geography, Civics), Current Affairs, Awards.</td>
                       </tr>
                       <tr className="bg-blue-50/30">
                         <td className="p-4 font-black text-gray-900">Total (150 Minutes)</td>
                         <td className="p-4 font-black text-gray-900">125</td>
-                        <td className="p-4"></td>
+                        <td className="p-4 hidden sm:table-cell"></td>
                         <td className="p-4 font-black text-blue-700">300</td>
                         <td className="p-4 text-xs text-emerald-600 font-bold">No Negative Marking</td>
                       </tr>
@@ -285,42 +285,42 @@ const Aissee2027Page = ({ onRequestInvite }) => {
                       <tr className="hover:bg-gray-50/50">
                         <td className="p-4 font-medium text-gray-900">Mathematics</td>
                         <td className="p-4 text-gray-600">50</td>
-                        <td className="p-4 text-gray-600">4</td>
+                        <td className="p-4 text-gray-600 hidden sm:table-cell">4</td>
                         <td className="p-4 font-bold text-blue-600">200</td>
                         <td className="p-4 text-xs text-gray-600">Rational numbers, Polynomials, Linear Eq, Geometry, Mensuration, Probability, Exponents, SI/CI.</td>
                       </tr>
                       <tr className="hover:bg-gray-50/50">
                         <td className="p-4 font-medium text-gray-900">Intelligence</td>
                         <td className="p-4 text-gray-600">25</td>
-                        <td className="p-4 text-gray-600">1</td>
+                        <td className="p-4 text-gray-600 hidden sm:table-cell">1</td>
                         <td className="p-4 font-bold text-blue-600">25</td>
                         <td className="p-4 text-xs text-gray-600">Verbal/Non-Verbal reasoning, Blood Relations, Direction Sense, Analytical Reasoning.</td>
                       </tr>
                       <tr className="hover:bg-gray-50/50">
                         <td className="p-4 font-medium text-gray-900">English</td>
                         <td className="p-4 text-gray-600">25</td>
-                        <td className="p-4 text-gray-600">2</td>
+                        <td className="p-4 text-gray-600 hidden sm:table-cell">2</td>
                         <td className="p-4 font-bold text-blue-600">50</td>
                         <td className="p-4 text-xs text-gray-600">Comprehension, Active/Passive Voice, Narration, Clauses, Idioms, Sentence Correction, Para Jumbles.</td>
                       </tr>
                       <tr className="hover:bg-gray-50/50">
                         <td className="p-4 font-medium text-gray-900">General Science</td>
                         <td className="p-4 text-gray-600">25</td>
-                        <td className="p-4 text-gray-600">3</td>
+                        <td className="p-4 text-gray-600 hidden sm:table-cell">3</td>
                         <td className="p-4 font-bold text-blue-600">75</td>
                         <td className="p-4 text-xs text-gray-600">Physics (Force, Light, Magnetism), Chem (Matter, Metals), Bio (Cells, Diseases, Human Body).</td>
                       </tr>
                       <tr className="hover:bg-gray-50/50">
                         <td className="p-4 font-medium text-gray-900">Social Science</td>
                         <td className="p-4 text-gray-600">25</td>
-                        <td className="p-4 text-gray-600">3</td>
+                        <td className="p-4 text-gray-600 hidden sm:table-cell">3</td>
                         <td className="p-4 font-bold text-blue-600">75</td>
                         <td className="p-4 text-xs text-gray-600">History (Modern India), Geo (Resources, Climate), Civics (Constitution, Parliament), Economics (Budget, Poverty).</td>
                       </tr>
                       <tr className="bg-blue-50/30">
                         <td className="p-4 font-black text-gray-900">Total (180 Minutes)</td>
                         <td className="p-4 font-black text-gray-900">150</td>
-                        <td className="p-4"></td>
+                        <td className="p-4 hidden sm:table-cell"></td>
                         <td className="p-4 font-black text-blue-700">400</td>
                         <td className="p-4 text-xs text-emerald-600 font-bold">No Negative Marking</td>
                       </tr>
@@ -426,7 +426,7 @@ const Aissee2027Page = ({ onRequestInvite }) => {
           <h2 className="text-2xl sm:text-3xl font-black text-gray-900 mb-6 sm:mb-8 text-center">AISSEE vs OAV vs JNV</h2>
           <div className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm border-collapse min-w-[700px]">
+              <table className="responsive-exam-table w-full text-left text-xs sm:text-sm border-collapse">
                 <thead>
                   <tr className="bg-gray-50 border-b border-gray-200">
                     <th className="p-4 font-bold text-gray-700">Feature</th>

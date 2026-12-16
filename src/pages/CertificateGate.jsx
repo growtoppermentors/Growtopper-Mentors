@@ -98,14 +98,14 @@ export default function CertificateGate() {
   }
 
   return (
-    <div className="min-h-screen bg-[#070B12] text-white flex items-center justify-center px-4 py-12 relative overflow-hidden">
+    <div className="min-h-screen bg-[#070B12] text-white flex items-center justify-center px-4 py-8 sm:py-12 relative overflow-x-hidden overflow-y-auto">
       {/* Subtle Ambient Emerald Vault Glow */}
       <div
         className="pointer-events-none absolute -top-36 left-1/2 -translate-x-1/2 w-[540px] h-[340px] rounded-full opacity-20 blur-[120px]"
         style={{ background: 'radial-gradient(circle, #1CC84C 0%, transparent 70%)' }}
       />
 
-      <div className="relative w-full max-w-[400px] rounded-[28px] bg-[#0F1623]/95 border border-white/10 p-7 sm:p-8 shadow-[0_24px_64px_rgba(0,0,0,0.65)]">
+      <div className="relative w-full max-w-[400px] rounded-[24px] sm:rounded-[28px] bg-[#0F1623]/95 border border-white/10 p-5 sm:p-8 shadow-[0_24px_64px_rgba(0,0,0,0.65)]">
         <div className="flex items-center justify-between mb-6">
           <div className="w-11 h-11 rounded-2xl bg-[#1CC84C]/12 border border-[#1CC84C]/30 flex items-center justify-center">
             <Lock className="w-5 h-5 text-[#1CC84C]" />

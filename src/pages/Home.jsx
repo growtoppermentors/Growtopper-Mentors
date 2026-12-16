@@ -163,42 +163,42 @@ export default function Home({ openModal }) {
         {/* Comparison Table — Crisp Squared Bento Card */}
         <div className="rounded-[28px] md:rounded-[34px] bg-white border border-[#1D1E1C]/10 shadow-[0_18px_50px_rgba(29,30,28,0.06)] overflow-hidden">
           <div className="overflow-x-auto" ref={tableContainerRef}>
-            <table className="w-full text-left border-collapse min-w-[520px] md:min-w-[620px]">
+            <table className="w-full text-left border-collapse table-fixed sm:table-auto">
               <thead>
                 <tr>
-                  <th className="p-3.5 sm:p-5 md:p-6 w-[37%] align-bottom">
-                    <span className="text-[10px] md:text-[11px] font-black text-[#6C726E] uppercase tracking-widest">
+                  <th className="p-2.5 sm:p-5 md:p-6 w-[40%] sm:w-[37%] align-bottom">
+                    <span className="text-[9.5px] sm:text-[10.5px] md:text-[11px] font-black text-[#6C726E] uppercase tracking-wider sm:tracking-widest">
                       CORE FEATURE
                     </span>
                   </th>
-                  <th className="p-3 sm:p-5 md:p-6 w-[21%] text-center align-bottom border-l border-[#1D1E1C]/8">
-                    <div className="flex flex-col items-center gap-2">
-                      <div className="w-9 h-9 rounded-xl bg-[#F2EAD0]/60 border border-[#E3D6AD] flex items-center justify-center text-[#5A5E5B] shadow-sm">
-                        <Building2 className="w-4.5 h-4.5 text-[#5A5E5B]" strokeWidth={1.75} />
+                  <th className="p-2 sm:p-5 md:p-6 w-[19%] sm:w-[21%] text-center align-bottom border-l border-[#1D1E1C]/8">
+                    <div className="flex flex-col items-center gap-1.5 sm:gap-2">
+                      <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-[#F2EAD0]/60 border border-[#E3D6AD] flex items-center justify-center text-[#5A5E5B] shadow-sm">
+                        <Building2 className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 text-[#5A5E5B]" strokeWidth={1.75} />
                       </div>
-                      <span className="text-[11px] md:text-[12px] font-bold text-[#4B504C] leading-tight">Offline<br/>Coaching</span>
+                      <span className="text-[10px] sm:text-[11.5px] md:text-[12px] font-bold text-[#4B504C] leading-tight">Offline<br/>Coaching</span>
                     </div>
                   </th>
-                  <th className="p-3 sm:p-5 md:p-6 w-[21%] text-center align-bottom border-l border-[#1D1E1C]/8">
-                    <div className="flex flex-col items-center gap-2">
-                      <div className="w-9 h-9 rounded-xl bg-[#E8ECFA]/80 border border-[#CCD4F3] flex items-center justify-center text-[#5A5E5B] shadow-sm">
-                        <MonitorPlay className="w-4.5 h-4.5 text-[#5A5E5B]" strokeWidth={1.75} />
+                  <th className="p-2 sm:p-5 md:p-6 w-[19%] sm:w-[21%] text-center align-bottom border-l border-[#1D1E1C]/8">
+                    <div className="flex flex-col items-center gap-1.5 sm:gap-2">
+                      <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-[#E8ECFA]/80 border border-[#CCD4F3] flex items-center justify-center text-[#5A5E5B] shadow-sm">
+                        <MonitorPlay className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 text-[#5A5E5B]" strokeWidth={1.75} />
                       </div>
-                      <span className="text-[11px] md:text-[12px] font-bold text-[#4B504C] leading-tight">Online<br/>Apps</span>
+                      <span className="text-[10px] sm:text-[11.5px] md:text-[12px] font-bold text-[#4B504C] leading-tight">Online<br/>Apps</span>
                     </div>
                   </th>
-                  <th className="p-3 sm:p-5 md:p-6 w-[21%] text-center align-bottom border-l border-[#B4E0D8] growtopper-column-highlight relative">
+                  <th className="p-2 sm:p-5 md:p-6 w-[22%] sm:w-[21%] text-center align-bottom border-l border-[#B4E0D8] growtopper-column-highlight relative">
                     {/* Radiant Top Emerald Accent Bar */}
                     <div className="absolute top-0 inset-x-0 h-1.5 bg-[#1CC84C]"></div>
                     
-                    <div className="flex flex-col items-center gap-2 pt-1">
-                      <span className="badge-all-in-one inline-flex items-center whitespace-nowrap shrink-0 px-2 sm:px-2.5 py-0.5 rounded-full text-[8.5px] sm:text-[9.5px] font-black tracking-wider uppercase bg-[#F7FAD4] text-[#1D1E1C] border border-[#C7EA56] shadow-sm select-none">
+                    <div className="flex flex-col items-center gap-1.5 sm:gap-2 pt-1">
+                      <span className="badge-all-in-one inline-flex items-center whitespace-nowrap shrink-0 px-1.5 sm:px-2.5 py-0.5 rounded-full text-[7.5px] sm:text-[9.5px] font-black tracking-wider uppercase bg-[#F7FAD4] text-[#1D1E1C] border border-[#C7EA56] shadow-sm select-none">
                         ALL-IN-ONE
                       </span>
-                      <div className="w-9 h-9 md:w-10 md:h-10 rounded-2xl bg-[#1CC84C] flex items-center justify-center text-white shadow-[0_6px_16px_rgba(28,200,76,0.35)]">
-                        <Zap className="w-4.5 h-4.5 md:w-5 md:h-5 fill-current" />
+                      <div className="w-7 h-7 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-xl sm:rounded-2xl bg-[#1CC84C] flex items-center justify-center text-white shadow-[0_6px_16px_rgba(28,200,76,0.35)]">
+                        <Zap className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 md:w-5 md:h-5 fill-current" />
                       </div>
-                      <span className="font-display text-[13px] md:text-[14px] font-black text-[#138F36] tracking-tight">Growtopper</span>
+                      <span className="font-display text-[11px] sm:text-[13px] md:text-[14px] font-black text-[#138F36] tracking-tight">Growtopper</span>
                     </div>
                   </th>
                 </tr>
@@ -206,28 +206,28 @@ export default function Home({ openModal }) {
               <tbody className="divide-y divide-[#1D1E1C]/8">
                 {features.map((feature, i) => (
                   <tr key={i} className="hover:bg-[#F6FBFA] transition-colors group/row">
-                    <td className="p-4 md:px-6 md:py-4.5">
-                      <span className="text-[13px] md:text-[14.5px] font-bold text-[#1D1E1C] tracking-tight">{feature.name}</span>
+                    <td className="p-2.5 sm:p-4 md:px-6 md:py-4.5">
+                      <span className="text-[11.5px] sm:text-[13px] md:text-[14.5px] font-bold text-[#1D1E1C] tracking-tight leading-snug block">{feature.name}</span>
                     </td>
-                    <td className="p-4 md:px-5 md:py-4.5 text-center border-l border-[#1D1E1C]/8">
+                    <td className="p-2 sm:p-4 md:px-5 md:py-4.5 text-center border-l border-[#1D1E1C]/8">
                       {feature.offline ? (
                         <div className="w-5 h-5 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center mx-auto text-[#5A5E5B]">
                           <Check className="w-3 h-3" strokeWidth={2.5} />
                         </div>
                       ) : (
-                        <span className="text-gray-300 font-semibold text-[15px]">—</span>
+                        <span className="text-gray-300 font-semibold text-[14px] sm:text-[15px]">—</span>
                       )}
                     </td>
-                    <td className="p-4 md:px-5 md:py-4.5 text-center border-l border-[#1D1E1C]/8">
+                    <td className="p-2 sm:p-4 md:px-5 md:py-4.5 text-center border-l border-[#1D1E1C]/8">
                       {feature.online ? (
                         <div className="w-5 h-5 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center mx-auto text-[#5A5E5B]">
                           <Check className="w-3 h-3" strokeWidth={2.5} />
                         </div>
                       ) : (
-                        <span className="text-gray-300 font-semibold text-[15px]">—</span>
+                        <span className="text-gray-300 font-semibold text-[14px] sm:text-[15px]">—</span>
                       )}
                     </td>
-                    <td className="p-4 md:px-5 md:py-4.5 text-center border-l border-[#B4E0D8] growtopper-column-highlight transition-all">
+                    <td className="p-2 sm:p-4 md:px-5 md:py-4.5 text-center border-l border-[#B4E0D8] growtopper-column-highlight transition-all">
                       <div className="w-6 h-6 rounded-full bg-[#1CC84C] flex items-center justify-center mx-auto shadow-[0_3px_10px_rgba(28,200,76,0.35)]">
                         <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />
                       </div>

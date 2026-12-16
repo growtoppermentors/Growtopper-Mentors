@@ -276,7 +276,7 @@ const ExamsScholarshipsPage = ({ onRequestInvite }) => {
                         <span className="text-[#6C726E] block text-[9px] uppercase font-bold tracking-wider mb-1">
                           {activeTab === 'exams' ? 'Classes' : 'Eligibility'}
                         </span>
-                        <span className="text-[#1D1E1C] text-[12px] font-bold line-clamp-1" title={item.classes}>
+                        <span className="text-[#1D1E1C] text-[12px] font-bold leading-snug block" title={item.classes}>
                           {item.classes}
                         </span>
                       </div>
@@ -284,7 +284,7 @@ const ExamsScholarshipsPage = ({ onRequestInvite }) => {
                         <span className="text-[#6C726E] block text-[9px] uppercase font-bold tracking-wider mb-1">
                           {activeTab === 'exams' ? 'App Fee' : 'Grant Amount'}
                         </span>
-                        <span className="text-[#1D1E1C] text-[12px] font-bold line-clamp-1" title={item.fee}>
+                        <span className="text-[#1D1E1C] text-[12px] font-bold leading-snug block" title={item.fee}>
                           {item.fee}
                         </span>
                       </div>

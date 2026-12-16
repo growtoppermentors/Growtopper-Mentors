@@ -327,3 +327,14 @@
   transform: translateY(-1px);
   filter: brightness(1.06);
 }
+
+@media (max-width: 639px) {
+  .responsive-exam-table th,
+  .responsive-exam-table td {
+    padding: 0.625rem 0.45rem !important;
+    font-size: 0.72rem !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+    word-break: break-word;
+  }
+}

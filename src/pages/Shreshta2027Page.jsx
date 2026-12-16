@@ -234,7 +234,7 @@ const Shreshta2027Page = ({ onRequestInvite }) => {
 
                 <div className="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden w-full">
                   <div className="overflow-x-auto w-full">
-                    <table className="w-full text-left border-collapse">
+                    <table className="responsive-exam-table w-full text-left text-xs sm:text-sm border-collapse">
                       <thead>
                         <tr className="bg-gray-50 border-b border-gray-200">
                           <th className="py-4 px-6 font-bold text-gray-900 text-sm">Admission Class</th>
@@ -351,7 +351,7 @@ const Shreshta2027Page = ({ onRequestInvite }) => {
                     <Info className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5" /> Syllabus is based on NCERT (Class 8 for 9th admission, Class 10 for 11th admission).
                   </div>
                   <div className="overflow-x-auto w-full">
-                    <table className="w-full text-left border-collapse">
+                    <table className="responsive-exam-table w-full text-left text-xs sm:text-sm border-collapse">
                       <thead>
                         <tr className="bg-white border-b border-gray-200">
                           <th className="py-4 px-6 font-bold text-gray-900 text-sm">Subject Section</th>

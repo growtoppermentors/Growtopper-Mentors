@@ -56,8 +56,8 @@ export default function VerifyCertificate() {
   }, [c, s, fallbackRef]);
 
   return (
-    <div className="min-h-screen bg-[#F5FBF9] flex flex-col items-center justify-center px-4 py-12 text-[#111827]">
-      <div className="w-full max-w-lg rounded-[28px] bg-white border border-slate-200/90 shadow-lg p-7 sm:p-8">
+    <div className="min-h-screen bg-[#F5FBF9] flex flex-col items-center justify-center px-4 py-8 sm:py-12 text-[#111827] overflow-x-hidden">
+      <div className="w-full max-w-lg rounded-[24px] sm:rounded-[28px] bg-white border border-slate-200/90 shadow-lg p-5 sm:p-8">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-[#1CC84C] flex items-center justify-center shadow-sm">
@@ -129,14 +129,14 @@ export default function VerifyCertificate() {
                 </div>
               )}
 
-              <div className="grid grid-cols-2 gap-3 pt-2 border-t border-slate-200/70">
-                <div className="flex items-start gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200/70">
+                <div className="flex items-start gap-2.5 min-w-0">
                   <Hash className="w-4 h-4 text-slate-400 mt-0.5 shrink-0" />
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                       Reference ID
                     </div>
-                    <div className="font-mono font-extrabold text-xs text-slate-900">
+                    <div className="font-mono font-extrabold text-xs text-slate-900 break-all">
                       {state.data.refNo}
                     </div>
                   </div>

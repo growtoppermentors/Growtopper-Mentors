@@ -209,6 +209,33 @@ export default function BlogPost({ onRequestInvite }) {
               border-bottom-color: #1CC84C;
               background-color: #D5EFEA;
             }
+            .prose-custom table {
+              width: 100%;
+              border-collapse: collapse;
+              margin: 1.5rem 0;
+              font-size: 0.875rem;
+            }
+            .prose-custom th,
+            .prose-custom td {
+              padding: 0.625rem 0.75rem;
+              border: 1px solid rgba(29, 30, 28, 0.12);
+              text-align: left;
+              vertical-align: top;
+              overflow-wrap: anywhere;
+            }
+            .prose-custom th {
+              background: #F3FBF7;
+              font-weight: 800;
+              color: #1D1E1C;
+            }
+            @media (max-width: 640px) {
+              .prose-custom { font-size: 16px; }
+              .prose-custom h2 { font-size: 1.5rem; }
+              .prose-custom h3 { font-size: 1.25rem; }
+              .prose-custom blockquote { font-size: 1.05rem; padding: 0.9rem 1rem; }
+              .prose-custom table { font-size: 0.8rem; }
+              .prose-custom th, .prose-custom td { padding: 0.5rem 0.55rem; }
+            }
           `}} />
 
           {/* Bottom CTA within Article */}
