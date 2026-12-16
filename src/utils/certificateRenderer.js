@@ -66,24 +66,24 @@ export const CERTIFICATE_THEMES = [
     sealBg: '#111827'
   },
   {
-    id: 'scholar-indigo',
-    name: 'Scholar Indigo',
-    badge: 'Academic Excellence',
-    paperBgStart: '#FFFFFF',
-    paperBgEnd: '#F3F4FF',
-    outerBorder: '#4F46E5',
-    innerBorder: '#1E1B4B',
-    accent: '#4F46E5',
-    accentDark: '#312E81',
-    inkPrimary: '#1E1B4B',
+    id: 'obsidian-gold',
+    name: 'Obsidian & Gold',
+    badge: 'Executive Prestige',
+    paperBgStart: '#FFFEFB',
+    paperBgEnd: '#F5F3EE',
+    outerBorder: '#D4AF37',
+    innerBorder: '#0B1320',
+    accent: '#1CC84C',
+    accentDark: '#065F46',
+    inkPrimary: '#0B1320',
     inkSecondary: '#475569',
-    pillBg: '#EEF2FF',
-    pillBorder: '#C7D2FE',
-    pillText: '#3730A3',
-    goldLight: '#E0E7FF',
-    goldMid: '#6366F1',
-    goldDark: '#312E81',
-    sealBg: '#312E81'
+    pillBg: '#111827',
+    pillBorder: '#D4AF37',
+    pillText: '#FEF3C7',
+    goldLight: '#FDE68A',
+    goldMid: '#C89B3C',
+    goldDark: '#7C580C',
+    sealBg: '#0B1320'
   }
 ];
 
@@ -313,10 +313,10 @@ function drawCornerFiligree(ctx, x, y, flipX, flipY, colorPrimary, colorGold) {
 function drawGoldSeal(ctx, cx, cy, theme) {
   ctx.save();
 
-  // Outer scalloped / notched starburst ring
-  const points = 32;
-  const outerR = 64;
-  const innerR = 57;
+  // Outer scalloped / notched starburst ring (36 foil teeth)
+  const points = 36;
+  const outerR = 67;
+  const innerR = 59;
   const goldGrad = ctx.createLinearGradient(cx - outerR, cy - outerR, cx + outerR, cy + outerR);
   goldGrad.addColorStop(0, theme.goldLight);
   goldGrad.addColorStop(0.45, theme.goldMid);
@@ -332,9 +332,9 @@ function drawGoldSeal(ctx, cx, cy, theme) {
     else ctx.lineTo(px, py);
   }
   ctx.closePath();
-  ctx.shadowColor = 'rgba(15, 23, 42, 0.14)';
-  ctx.shadowBlur = 14;
-  ctx.shadowOffsetY = 4;
+  ctx.shadowColor = 'rgba(15, 23, 42, 0.16)';
+  ctx.shadowBlur = 16;
+  ctx.shadowOffsetY = 5;
   ctx.fillStyle = goldGrad;
   ctx.fill();
 
@@ -342,28 +342,38 @@ function drawGoldSeal(ctx, cx, cy, theme) {
 
   // Inner dark medallion ring
   ctx.beginPath();
-  ctx.arc(cx, cy, 48, 0, Math.PI * 2);
+  ctx.arc(cx, cy, 50, 0, Math.PI * 2);
   ctx.fillStyle = theme.sealBg;
   ctx.fill();
 
   ctx.beginPath();
-  ctx.arc(cx, cy, 43, 0, Math.PI * 2);
+  ctx.arc(cx, cy, 45, 0, Math.PI * 2);
   ctx.strokeStyle = theme.goldLight;
   ctx.lineWidth = 1.4;
   ctx.stroke();
 
+  // Laurel wreath arc accents left & right
+  ctx.strokeStyle = theme.goldMid;
+  ctx.lineWidth = 1.3;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 38, Math.PI * 0.68, Math.PI * 1.32);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(cx, cy, 38, -Math.PI * 0.32, Math.PI * 0.32);
+  ctx.stroke();
+
   // Small bolt icon inside center of seal
-  drawGrowtopperMark(ctx, cx - 12, cy - 21, 24);
+  drawGrowtopperMark(ctx, cx - 12, cy - 22, 24);
 
   // Seal text
   ctx.fillStyle = '#FFFFFF';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.font = '800 8.5px "Outfit", sans-serif';
-  ctx.fillText('VERIFIED', cx, cy + 14);
+  ctx.fillText('VERIFIED', cx, cy + 13);
   ctx.fillStyle = theme.goldLight;
   ctx.font = '700 7px "Outfit", sans-serif';
-  ctx.fillText('GROWTOPPER', cx, cy + 25);
+  ctx.fillText('GROWTOPPER', cx, cy + 24);
 
   ctx.restore();
 }
@@ -819,6 +829,20 @@ export async function drawCertificateToCanvas(canvas, data, options = {}) {
     );
   }
 
+  // Bottom Inner Security Micro-Strip
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = theme.inkSecondary;
+  ctx.globalAlpha = 0.72;
+  ctx.font = '700 9.5px "Outfit", sans-serif';
+  ctx.fillText(
+    'GROWTOPPER MENTORS  •  MENTOR FOR EVERYTHING  •  VERIFIABLE ACADEMIC CREDENTIAL  •  WWW.GROWTOPPER.APP',
+    CERT_WIDTH / 2,
+    CERT_HEIGHT - 64
+  );
+  ctx.restore();
+
   ctx.restore();
 }
 
@@ -885,5 +909,160 @@ export async function exportCertificatePng(data, options = {}) {
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
+  return fileName;
+}
+
+function escapeCsvCell(val) {
+  const s = String(val ?? '');
+  if (/[",\r\n]/.test(s)) {
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+  return s;
+}
+
+function escapeXml(val) {
+  return String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function formatDownloadParts(isoTs) {
+  if (!isoTs) return { date: '', time: '' };
+  const d = new Date(isoTs);
+  if (Number.isNaN(d.getTime())) return { date: isoTs, time: '' };
+  return {
+    date: d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+    time: d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+  };
+}
+
+const REGISTRY_HEADERS = [
+  'S.No',
+  'Reference ID',
+  'Student Name',
+  'Class / Grade',
+  'Board',
+  'School & City',
+  'Certificate Heading',
+  'Program / Track',
+  'Honor Badge',
+  'Cohort / Duration',
+  'Theme Edition',
+  'Signatory',
+  'Issued Date',
+  'Downloaded Date',
+  'Downloaded Time',
+  'Format',
+  'Verification URL'
+];
+
+function mapRowValues(row, idx) {
+  const dl = formatDownloadParts(row.downloadedAt || row.createdAt);
+  const themeObj = CERTIFICATE_THEMES.find((t) => t.id === (row.themeId || row.snapshot?.themeId));
+  return [
+    String(idx + 1),
+    row.refNo || '',
+    row.studentName || '',
+    row.grade || '',
+    row.board || '',
+    row.school || '',
+    row.heading || row.snapshot?.heading || '',
+    row.programTitle || '',
+    row.honor || row.snapshot?.honor || '',
+    row.cohort || row.snapshot?.cohort || '',
+    themeObj?.name || 'Emerald Prestige',
+    row.signatoryName || row.snapshot?.signatoryName || '',
+    formatReadableDate(row.issueDate) || row.issueDate || '',
+    dl.date,
+    dl.time,
+    row.format || 'PDF (300 DPI)',
+    row.verifyUrl || ''
+  ];
+}
+
+export function exportRegistryToCsv(rows) {
+  const csvLines = [
+    REGISTRY_HEADERS.map(escapeCsvCell).join(','),
+    ...rows.map((row, idx) => mapRowValues(row, idx).map(escapeCsvCell).join(','))
+  ];
+  const bom = '\uFEFF';
+  const blob = new Blob([bom + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const stamp = new Date().toISOString().slice(0, 10);
+  const fileName = `Growtopper-Certificate-History-${stamp}.csv`;
+
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  return fileName;
+}
+
+export function exportRegistryToExcelXml(rows) {
+  const headerXml = REGISTRY_HEADERS.map(
+    (h) => `<Cell ss:StyleID="Header"><Data ss:Type="String">${escapeXml(h)}</Data></Cell>`
+  ).join('');
+
+  const bodyXml = rows
+    .map((row, idx) => {
+      const style = idx % 2 === 1 ? 'RowAlt' : 'Row';
+      const cells = mapRowValues(row, idx)
+        .map((val, colIdx) => {
+          const type = colIdx === 0 ? 'Number' : 'String';
+          return `<Cell ss:StyleID="${style}"><Data ss:Type="${type}">${escapeXml(val)}</Data></Cell>`;
+        })
+        .join('');
+      return `<Row ss:Height="22">${cells}</Row>`;
+    })
+    .join('');
+
+  const xml = `<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Styles>
+  <Style ss:ID="Header">
+   <Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#0F5132" ss:Pattern="Solid"/>
+   <Alignment ss:Vertical="Center"/>
+   <Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#064E3B"/></Borders>
+  </Style>
+  <Style ss:ID="Row">
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Color="#111827"/>
+   <Alignment ss:Vertical="Center"/>
+  </Style>
+  <Style ss:ID="RowAlt">
+   <Font ss:FontName="Calibri" ss:Size="10" ss:Color="#111827"/>
+   <Interior ss:Color="#F4FBF7" ss:Pattern="Solid"/>
+   <Alignment ss:Vertical="Center"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="Certificates Issued">
+  <Table>
+   <Row ss:Height="26">${headerXml}</Row>
+   ${bodyXml}
+  </Table>
+ </Worksheet>
+</Workbook>`;
+
+  const blob = new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const stamp = new Date().toISOString().slice(0, 10);
+  const fileName = `Growtopper-Certificate-Registry-${stamp}.xls`;
+
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
   return fileName;
 }

@@ -7,11 +7,14 @@ const EXPECTED_PW_HASH = '941cf661af5bf3663a08395c71b9acc8bba23dc1f716dee94374ca
 
 const DERIVED_FALLBACK_SECRET = crypto
   .createHash('sha256')
-  .update(`gt-cert-signing-v1:${EXPECTED_ID_HASH}:${EXPECTED_PW_HASH}`)
+  .update(`gt-cert-signing-v2:${EXPECTED_ID_HASH}:${EXPECTED_PW_HASH}`)
   .digest('hex');
 
 export const SESSION_COOKIE_NAME = 'gt_cert_session';
-export const SESSION_TTL_SECONDS = 12 * 60 * 60; // 12 hours
+export const RATE_LIMIT_COOKIE_NAME = 'gt_cert_rl';
+export const SESSION_TTL_SECONDS = 8 * 60 * 60; // 8 hours
+export const MAX_LOGIN_ATTEMPTS = 6;
+export const LOCKOUT_SECONDS = 15 * 60; // 15 minutes
 
 function getSigningSecret() {
   return process.env.CERT_SIGNING_SECRET || DERIVED_FALLBACK_SECRET;
@@ -25,17 +28,31 @@ function safeEqualStrings(a, b) {
   const bufA = Buffer.from(String(a ?? ''), 'utf8');
   const bufB = Buffer.from(String(b ?? ''), 'utf8');
   if (bufA.length !== bufB.length) {
-    // Burn comparable time before returning false
     crypto.timingSafeEqual(bufA, bufA);
     return false;
   }
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
+export function getClientUaFingerprint(req) {
+  const ua = String(req?.headers?.['user-agent'] || 'unknown').slice(0, 200);
+  return sha256Hex(`ua:${ua}`).slice(0, 12);
+}
+
+export function getClientIp(req) {
+  const fwd = req?.headers?.['x-forwarded-for'];
+  if (typeof fwd === 'string' && fwd.trim()) {
+    return fwd.split(',')[0].trim();
+  }
+  return req?.socket?.remoteAddress || 'unknown';
+}
+
 export function verifyAdminCredentials(userId, password) {
   const normalizedId = String(userId ?? '').trim();
   const rawPassword = String(password ?? '');
-  if (!normalizedId || !rawPassword) return false;
+  if (!normalizedId || !rawPassword || normalizedId.length > 64 || rawPassword.length > 128) {
+    return false;
+  }
 
   const envId = process.env.CERT_ADMIN_ID;
   const envPw = process.env.CERT_ADMIN_PASSWORD;
@@ -54,13 +71,16 @@ function signHmac(data) {
   return crypto.createHmac('sha256', getSigningSecret()).update(data).digest('base64url');
 }
 
-export function createSessionToken(userId) {
-  const exp = Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS;
+export function createSessionToken(userId, req) {
+  const now = Math.floor(Date.now() / 1000);
+  const exp = now + SESSION_TTL_SECONDS;
   const payload = Buffer.from(
     JSON.stringify({
       sub: sha256Hex(`${ID_SALT}${userId}`).slice(0, 16),
+      iat: now,
       exp,
-      nonce: crypto.randomBytes(8).toString('hex')
+      ua: getClientUaFingerprint(req),
+      jti: crypto.randomBytes(10).toString('hex')
     }),
     'utf8'
   ).toString('base64url');
@@ -69,7 +89,7 @@ export function createSessionToken(userId) {
   return `${payload}.${sig}`;
 }
 
-export function verifySessionToken(token) {
+export function verifySessionToken(token, req) {
   if (!token || typeof token !== 'string') return null;
   const parts = token.split('.');
   if (parts.length !== 2) return null;
@@ -82,9 +102,35 @@ export function verifySessionToken(token) {
     const parsed = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf8'));
     if (!parsed || typeof parsed.exp !== 'number') return null;
     if (Math.floor(Date.now() / 1000) > parsed.exp) return null;
+    if (req && parsed.ua && !safeEqualStrings(parsed.ua, getClientUaFingerprint(req))) {
+      return null;
+    }
     return parsed;
   } catch {
     return null;
+  }
+}
+
+export function createRateLimitToken(count, lockedUntil) {
+  const payload = Buffer.from(JSON.stringify({ c: count, l: lockedUntil }), 'utf8').toString('base64url');
+  const sig = signHmac(`rl:${payload}`);
+  return `${payload}.${sig}`;
+}
+
+export function parseRateLimitToken(token) {
+  if (!token || typeof token !== 'string') return { c: 0, l: 0 };
+  const parts = token.split('.');
+  if (parts.length !== 2) return { c: 0, l: 0 };
+  const [payloadB64, sig] = parts;
+  if (!safeEqualStrings(sig, signHmac(`rl:${payloadB64}`))) return { c: 0, l: 0 };
+  try {
+    const parsed = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf8'));
+    return {
+      c: Number(parsed?.c) || 0,
+      l: Number(parsed?.l) || 0
+    };
+  } catch {
+    return { c: 0, l: 0 };
   }
 }
 
@@ -108,9 +154,9 @@ export function isHttpsRequest(req) {
   return !host.includes('localhost') && !host.includes('127.0.0.1');
 }
 
-export function buildSessionCookieHeader(token, secure, maxAge = SESSION_TTL_SECONDS) {
+export function buildCookieHeader(name, value, secure, maxAge) {
   const attrs = [
-    `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}`,
+    `${name}=${encodeURIComponent(value)}`,
     'Path=/',
     'HttpOnly',
     'SameSite=Strict',
@@ -133,7 +179,7 @@ export async function readJsonBody(req) {
     let raw = '';
     req.on('data', (chunk) => {
       raw += chunk;
-      if (raw.length > 64 * 1024) raw = raw.slice(0, 64 * 1024);
+      if (raw.length > 32 * 1024) raw = raw.slice(0, 32 * 1024);
     });
     req.on('end', () => {
       try {
@@ -146,22 +192,26 @@ export async function readJsonBody(req) {
   });
 }
 
+function clampField(value, maxLen) {
+  return String(value ?? '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, maxLen);
+}
+
 export function signCertificatePayload(certSummary) {
   const canonical = JSON.stringify({
-    r: String(certSummary.r || '').trim(),
-    n: String(certSummary.n || '').trim(),
-    g: String(certSummary.g || '').trim(),
-    p: String(certSummary.p || '').trim(),
-    h: String(certSummary.h || '').trim(),
-    d: String(certSummary.d || '').trim(),
-    s: String(certSummary.s || '').trim()
+    r: clampField(certSummary.r, 48),
+    n: clampField(certSummary.n, 120),
+    g: clampField(certSummary.g, 140),
+    p: clampField(certSummary.p, 160),
+    h: clampField(certSummary.h, 64),
+    d: clampField(certSummary.d, 32),
+    s: clampField(certSummary.s, 80)
   });
   const encoded = Buffer.from(canonical, 'utf8').toString('base64url');
   const sig = crypto
     .createHmac('sha256', getSigningSecret())
     .update(`cert:${encoded}`)
     .digest('base64url')
-    .slice(0, 22);
+    .slice(0, 24);
   return { c: encoded, s: sig };
 }
 
@@ -169,11 +219,14 @@ export function verifyCertificateToken(encoded, sig) {
   if (!encoded || !sig || typeof encoded !== 'string' || typeof sig !== 'string') {
     return { valid: false, data: null };
   }
+  if (encoded.length > 2048 || sig.length > 64) {
+    return { valid: false, data: null };
+  }
   const expectedSig = crypto
     .createHmac('sha256', getSigningSecret())
     .update(`cert:${encoded}`)
     .digest('base64url')
-    .slice(0, 22);
+    .slice(0, 24);
 
   if (!safeEqualStrings(sig, expectedSig)) {
     return { valid: false, data: null };

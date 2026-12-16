@@ -7,20 +7,22 @@ import {
   verifySessionToken
 } from './_certCrypto.js';
 
-function setNoStoreHeaders(res) {
+function setSecurityHeaders(res) {
   res.setHeader('Cache-Control', 'no-store, private, max-age=0');
   res.setHeader('Pragma', 'no-cache');
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 }
 
 export default async function handler(req, res) {
-  setNoStoreHeaders(res);
+  setSecurityHeaders(res);
 
   const method = (req.method || 'GET').toUpperCase();
 
   if (method === 'POST') {
     const cookies = parseCookies(req.headers?.cookie || '');
-    const session = verifySessionToken(cookies[SESSION_COOKIE_NAME]);
+    const session = verifySessionToken(cookies[SESSION_COOKIE_NAME], req);
     if (!session) {
       return res.status(401).json({ error: 'Unauthorized' });
     }

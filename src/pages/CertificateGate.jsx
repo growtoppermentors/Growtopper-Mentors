@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Eye, EyeOff, Lock, ArrowRight } from 'lucide-react';
+import { Eye, EyeOff, Lock, ArrowRight, ShieldCheck } from 'lucide-react';
 
 const CertificateStudio = React.lazy(() => import('../components/certificate/CertificateStudio'));
 
@@ -13,12 +13,12 @@ export default function CertificateGate() {
 
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = authState === 'authenticated' ? 'Growtopper Certificate Studio' : 'Restricted Access';
+    document.title = authState === 'authenticated' ? 'Growtopper Credential Studio' : 'Authorized Access';
 
-    let robotsMeta = document.querySelector('meta[name="robots"]');
+    const robotsMeta = document.querySelector('meta[name="robots"]');
     const prevRobots = robotsMeta?.getAttribute('content') || '';
     if (robotsMeta) {
-      robotsMeta.setAttribute('content', 'noindex, nofollow');
+      robotsMeta.setAttribute('content', 'noindex, nofollow, noarchive');
     }
 
     return () => {
@@ -77,7 +77,7 @@ export default function CertificateGate() {
 
   if (authState === 'checking') {
     return (
-      <div className="min-h-screen bg-[#0B0F17] flex items-center justify-center">
+      <div className="min-h-screen bg-[#070B12] flex items-center justify-center">
         <div className="w-8 h-8 rounded-full border-2 border-white/15 border-t-[#1CC84C] animate-spin" />
       </div>
     );
@@ -87,7 +87,7 @@ export default function CertificateGate() {
     return (
       <React.Suspense
         fallback={
-          <div className="min-h-screen bg-[#F5FBF9] flex items-center justify-center">
+          <div className="min-h-screen bg-[#F4FBF8] flex items-center justify-center">
             <div className="w-8 h-8 rounded-full border-2 border-emerald-200 border-t-[#1CC84C] animate-spin" />
           </div>
         }
@@ -98,17 +98,28 @@ export default function CertificateGate() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0B0F17] text-white flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-[380px] rounded-3xl bg-[#111827] border border-white/10 p-7 shadow-2xl">
-        <div className="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-5">
-          <Lock className="w-5 h-5 text-[#1CC84C]" />
+    <div className="min-h-screen bg-[#070B12] text-white flex items-center justify-center px-4 py-12 relative overflow-hidden">
+      {/* Subtle Ambient Emerald Vault Glow */}
+      <div
+        className="pointer-events-none absolute -top-36 left-1/2 -translate-x-1/2 w-[540px] h-[340px] rounded-full opacity-20 blur-[120px]"
+        style={{ background: 'radial-gradient(circle, #1CC84C 0%, transparent 70%)' }}
+      />
+
+      <div className="relative w-full max-w-[400px] rounded-[28px] bg-[#0F1623]/95 border border-white/10 p-7 sm:p-8 shadow-[0_24px_64px_rgba(0,0,0,0.65)]">
+        <div className="flex items-center justify-between mb-6">
+          <div className="w-11 h-11 rounded-2xl bg-[#1CC84C]/12 border border-[#1CC84C]/30 flex items-center justify-center">
+            <Lock className="w-5 h-5 text-[#1CC84C]" />
+          </div>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-slate-300">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#1CC84C]" /> Protected Vault
+          </span>
         </div>
 
         <h1 className="text-xl font-extrabold tracking-tight text-white mb-1">
           Authorized Access
         </h1>
-        <p className="text-xs text-slate-400 mb-6">
-          Sign in with administrator credentials to continue.
+        <p className="text-xs text-slate-400 mb-6 leading-relaxed">
+          Enter administrator credentials to open the protected workspace.
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4" autoComplete="off">
@@ -126,7 +137,7 @@ export default function CertificateGate() {
               value={userId}
               onChange={(e) => setUserId(e.target.value)}
               placeholder="Enter User ID"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0F17] border border-white/15 focus:border-[#1CC84C] outline-none text-sm text-white placeholder:text-slate-600 transition-colors"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#070B12] border border-white/15 focus:border-[#1CC84C] focus:ring-2 focus:ring-[#1CC84C]/20 outline-none text-sm text-white placeholder:text-slate-600 transition-all"
             />
           </div>
 
@@ -144,7 +155,7 @@ export default function CertificateGate() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter Password"
-                className="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-[#0B0F17] border border-white/15 focus:border-[#1CC84C] outline-none text-sm text-white placeholder:text-slate-600 transition-colors"
+                className="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-[#070B12] border border-white/15 focus:border-[#1CC84C] focus:ring-2 focus:ring-[#1CC84C]/20 outline-none text-sm text-white placeholder:text-slate-600 transition-all"
               />
               <button
                 type="button"
@@ -158,7 +169,7 @@ export default function CertificateGate() {
           </div>
 
           {error && (
-            <div className="rounded-xl bg-rose-500/10 border border-rose-500/25 px-3 py-2 text-xs font-semibold text-rose-300">
+            <div className="rounded-xl bg-rose-500/10 border border-rose-500/30 px-3.5 py-2.5 text-xs font-semibold text-rose-300">
               {error}
             </div>
           )}
@@ -166,9 +177,9 @@ export default function CertificateGate() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3 rounded-xl bg-[#1CC84C] hover:bg-[#17b242] text-[#052E16] font-extrabold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+            className="w-full py-3 rounded-xl bg-[#1CC84C] hover:bg-[#17b242] text-[#052E16] font-extrabold text-sm inline-flex items-center justify-center gap-2 shadow-[0_10px_28px_rgba(28,200,76,0.28)] transition-all disabled:opacity-60"
           >
-            {submitting ? 'Verifying...' : 'Continue'}
+            {submitting ? 'Verifying...' : 'Unlock Workspace'}
             {!submitting && <ArrowRight className="w-4 h-4" />}
           </button>
         </form>

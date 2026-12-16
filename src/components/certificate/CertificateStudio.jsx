@@ -6,14 +6,13 @@ import {
   Download,
   ExternalLink,
   FileCheck2,
-  History,
+  FileSpreadsheet,
   Image as ImageIcon,
   LogOut,
   PlusCircle,
   RefreshCw,
   ShieldCheck,
   Sparkles,
-  Trash2,
   Upload,
   UserCheck
 } from 'lucide-react';
@@ -28,6 +27,7 @@ import {
   exportCertificatePng,
   generateCertificateRefNo
 } from '../../utils/certificateRenderer';
+import CertificateRegistryTable from './CertificateRegistryTable';
 
 const HISTORY_STORAGE_KEY = 'gt_admin_cert_history_v1';
 
@@ -78,7 +78,6 @@ export default function CertificateStudio({ onLogout }) {
   const [statusBanner, setStatusBanner] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
   const [copiedRef, setCopiedRef] = useState(false);
-  const [showHistory, setShowHistory] = useState(false);
   const [history, setHistory] = useState(() => {
     try {
       const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
@@ -90,6 +89,27 @@ export default function CertificateStudio({ onLogout }) {
 
   const canvasRef = useRef(null);
   const fileInputRef = useRef(null);
+
+  // Auto-lock portal after 30 minutes of inactivity for admin safety
+  useEffect(() => {
+    const IDLE_MS = 30 * 60 * 1000;
+    let idleTimer;
+    const resetIdle = () => {
+      if (idleTimer) clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => {
+        fetch('/api/certificate-auth', { method: 'DELETE', credentials: 'same-origin' }).catch(() => {});
+        onLogout?.();
+      }, IDLE_MS);
+    };
+
+    const events = ['mousemove', 'keydown', 'click', 'scroll'];
+    events.forEach((ev) => window.addEventListener(ev, resetIdle, { passive: true }));
+    resetIdle();
+    return () => {
+      if (idleTimer) clearTimeout(idleTimer);
+      events.forEach((ev) => window.removeEventListener(ev, resetIdle));
+    };
+  }, [onLogout]);
 
   useEffect(() => {
     let active = true;
@@ -218,22 +238,31 @@ export default function CertificateStudio({ onLogout }) {
     }
   };
 
-  const saveToHistory = (signedUrl) => {
+  const saveToHistory = (signedUrl, format = 'PDF', overrideForm = null) => {
+    const src = overrideForm || form;
+    const nowIso = new Date().toISOString();
     const entry = {
       id: `${Date.now()}`,
-      createdAt: new Date().toISOString(),
-      refNo: form.refNo.trim(),
-      studentName: form.studentName.trim(),
-      grade: form.grade,
-      board: form.board,
-      school: form.school,
-      programTitle: form.programTitle.trim(),
-      issueDate: form.issueDate,
-      verifyUrl: signedUrl || '',
-      snapshot: { ...form, verifyUrl: signedUrl || '' }
+      createdAt: nowIso,
+      downloadedAt: nowIso,
+      format,
+      refNo: String(src.refNo || '').trim(),
+      studentName: String(src.studentName || '').trim(),
+      grade: src.grade || '',
+      board: src.board || '',
+      school: src.school || '',
+      heading: src.heading || '',
+      programTitle: String(src.programTitle || '').trim(),
+      honor: src.honor || '',
+      cohort: src.cohort || '',
+      themeId: src.themeId || 'emerald-prestige',
+      signatoryName: src.signatoryName || '',
+      issueDate: src.issueDate || '',
+      verifyUrl: signedUrl || src.verifyUrl || '',
+      snapshot: { ...src, verifyUrl: signedUrl || src.verifyUrl || '' }
     };
 
-    const next = [entry, ...history.filter((h) => h.refNo !== entry.refNo)].slice(0, 25);
+    const next = [entry, ...history.filter((h) => h.refNo !== entry.refNo)].slice(0, 250);
     setHistory(next);
     try {
       localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(next));
@@ -278,7 +307,7 @@ export default function CertificateStudio({ onLogout }) {
         }
       );
 
-      saveToHistory(signedUrl);
+      saveToHistory(signedUrl, 'PDF');
       setStatusBanner({
         text: `Downloaded ${fileName}`,
         verifyUrl: signedUrl
@@ -319,7 +348,7 @@ export default function CertificateStudio({ onLogout }) {
         }
       );
 
-      saveToHistory(signedUrl);
+      saveToHistory(signedUrl, 'PNG');
       setStatusBanner({
         text: `Downloaded ${fileName}`,
         verifyUrl: signedUrl
@@ -356,8 +385,40 @@ export default function CertificateStudio({ onLogout }) {
   const handleLoadHistoryItem = (item) => {
     if (item?.snapshot) {
       setForm({ ...item.snapshot });
-      setShowHistory(false);
       setErrorMsg('');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleRedownloadFromTable = async (row) => {
+    const snap = row?.snapshot || row;
+    if (!snap?.studentName) return;
+    setIsExportingPdf(true);
+    try {
+      const qrToUse =
+        row.verifyUrl ||
+        `https://www.growtopper.app/verify?ref=${encodeURIComponent(row.refNo || 'GT-CERT')}`;
+      const fileName = await exportCertificatePdf(
+        { ...snap, verifyUrl: qrToUse },
+        { qrValue: qrToUse, signatureImg }
+      );
+      saveToHistory(row.verifyUrl, 'PDF', snap);
+      setStatusBanner({ text: `Re-downloaded ${fileName}`, verifyUrl: row.verifyUrl || '' });
+      setTimeout(() => setStatusBanner(null), 6000);
+    } catch (err) {
+      setErrorMsg(err?.message || 'Unable to re-download PDF.');
+    } finally {
+      setIsExportingPdf(false);
+    }
+  };
+
+  const handleDeleteHistoryItem = (refNo) => {
+    const next = history.filter((h) => h.refNo !== refNo);
+    setHistory(next);
+    try {
+      localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore
     }
   };
 
@@ -370,26 +431,32 @@ export default function CertificateStudio({ onLogout }) {
     }
   };
 
+  const scrollToLedger = () => {
+    document.getElementById('certificate-registry-table')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <div className="min-h-screen bg-[#F5FBF9] text-[#111827] pb-16">
+    <div className="min-h-screen bg-[#F4FBF8] text-[#111827] pb-20">
       {/* Slim Admin Bar */}
-      <header className="sticky top-0 z-30 bg-white border-b border-emerald-100/90 shadow-sm">
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-emerald-100/90 shadow-sm">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-[#1CC84C] flex items-center justify-center shadow-sm">
-              <Award className="w-5 h-5 text-white" />
+              <svg viewBox="0 0 24 24" className="w-5 h-5 fill-white" aria-hidden="true">
+                <path d="M13 2L4.5 13.5H11.5L10 22L19.5 10.5H12.5L13 2Z" />
+              </svg>
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-extrabold text-[17px] tracking-tight text-[#111827]">
-                  Growtopper Certificate Studio
+                  Growtopper Credential Studio
                 </span>
                 <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
-                  <ShieldCheck className="w-3.5 h-3.5" /> Admin Verified
+                  <ShieldCheck className="w-3.5 h-3.5" /> Protected Session
                 </span>
               </div>
               <p className="text-[11px] text-slate-500 hidden sm:block">
-                300 DPI A4 Landscape HD PDF • Tamper-Proof Reference &amp; QR Verification
+                300 DPI A4 Landscape HD PDF • Tamper-Proof Reference &amp; Excel History Ledger
               </p>
             </div>
           </div>
@@ -397,12 +464,12 @@ export default function CertificateStudio({ onLogout }) {
           <div className="flex items-center gap-2.5">
             <button
               type="button"
-              onClick={() => setShowHistory((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors"
+              onClick={scrollToLedger}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-900 text-xs font-bold transition-colors"
             >
-              <History className="w-4 h-4 text-emerald-600" />
-              <span className="hidden sm:inline">Issued History</span>
-              <span className="px-1.5 py-0.5 rounded-md bg-slate-100 text-[11px] font-extrabold">
+              <FileSpreadsheet className="w-4 h-4 text-[#0F5132]" />
+              <span className="hidden sm:inline">Excel Ledger</span>
+              <span className="px-1.5 py-0.5 rounded-md bg-white border border-emerald-200 text-[11px] font-extrabold text-emerald-800">
                 {history.length}
               </span>
             </button>
@@ -443,61 +510,6 @@ export default function CertificateStudio({ onLogout }) {
         {errorMsg && (
           <div className="mb-5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-rose-800 text-sm font-semibold">
             {errorMsg}
-          </div>
-        )}
-
-        {/* Recent History Collapsible Panel */}
-        {showHistory && (
-          <div className="mb-6 rounded-3xl bg-white border border-slate-200/90 p-5 shadow-sm">
-            <div className="flex items-center justify-between mb-3">
-              <div>
-                <h2 className="text-sm font-extrabold text-slate-900">
-                  Recently Generated Certificates (This Browser)
-                </h2>
-                <p className="text-xs text-slate-500">
-                  Click any entry to reload all fields and reference ID into the editor.
-                </p>
-              </div>
-              {history.length > 0 && (
-                <button
-                  type="button"
-                  onClick={handleClearHistory}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-rose-600 hover:text-rose-700"
-                >
-                  <Trash2 className="w-3.5 h-3.5" /> Clear List
-                </button>
-              )}
-            </div>
-
-            {history.length === 0 ? (
-              <p className="text-xs text-slate-500 py-4 text-center bg-slate-50 rounded-2xl">
-                No certificates generated yet in this browser.
-              </p>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-64 overflow-y-auto pr-1">
-                {history.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleLoadHistoryItem(item)}
-                    className="text-left rounded-2xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 p-3.5 transition-all"
-                  >
-                    <div className="flex items-center justify-between gap-2 mb-1">
-                      <span className="font-extrabold text-sm text-slate-900 truncate">
-                        {item.studentName}
-                      </span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
-                        {item.grade}
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-600 truncate">{item.programTitle}</p>
-                    <p className="text-[11px] font-mono font-bold text-slate-500 mt-1.5">
-                      {item.refNo}
-                    </p>
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
         )}
 
@@ -966,6 +978,15 @@ export default function CertificateStudio({ onLogout }) {
             </div>
           </div>
         </div>
+
+        {/* Full-Width Excel-Style History Table */}
+        <CertificateRegistryTable
+          records={history}
+          onEditRecord={handleLoadHistoryItem}
+          onRedownloadPdf={handleRedownloadFromTable}
+          onDeleteRecord={handleDeleteHistoryItem}
+          onClearAll={handleClearHistory}
+        />
       </main>
     </div>
   );
