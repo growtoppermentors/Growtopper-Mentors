@@ -508,33 +508,35 @@ const Aissee2027Page = ({ onRequestInvite }) => {
           </GradientCard>
         </div>
 
-        {/* Preparation Strategy */}
-        <div className="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-3xl p-8 sm:p-12 text-white shadow-lg text-center relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-          <h2 className="text-2xl sm:text-3xl font-black mb-4 relative z-10">90-Day Strategy to Crack AISSEE</h2>
-          <p className="text-blue-100 max-w-2xl mx-auto mb-8 relative z-10">
-            Mathematics holds <strong>50% weightage</strong> (150 marks for Class VI, 200 for Class IX). Focus strictly on NCERT books and solving previous years' OMR papers.
+        {/* Preparation Strategy — Bright Pastel Bento Card */}
+        <div className="bg-gradient-to-br from-[#FFFFFF] via-[#F2FAF8] to-[#D5EFEA] rounded-[32px] p-8 sm:p-12 border border-[#B4E0D8] shadow-[0_14px_40px_rgba(29,30,28,0.06)] text-center relative overflow-hidden">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bubble-prompt text-[10px] font-black uppercase tracking-widest mb-4 relative z-10">
+            90-DAY MASTERPLAN
+          </div>
+          <h2 className="font-display text-2xl sm:text-3xl font-black text-[#1D1E1C] mb-3 relative z-10">90-Day Strategy to Crack AISSEE</h2>
+          <p className="text-[#4B504C] font-medium max-w-2xl mx-auto mb-8 relative z-10">
+            Mathematics holds <strong className="text-[#1D1E1C]">50% weightage</strong> (150 marks for Class VI, 200 for Class IX). Focus strictly on NCERT books and solving previous years' OMR papers.
           </p>
-          <div className="grid sm:grid-cols-3 gap-4 relative z-10">
-            <div className="bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/20">
-              <h4 className="font-bold mb-1">Days 1-30</h4>
-              <p className="text-sm text-blue-100">Clear NCERT concepts (Math, GK, Science).</p>
+          <div className="grid sm:grid-cols-3 gap-4 relative z-10 text-left">
+            <div className="bento-lavender p-5 rounded-2xl border shadow-sm">
+              <h4 className="font-display font-black text-[#3B5BDB] mb-1.5">Days 1-30</h4>
+              <p className="text-sm text-[#4B504C] font-medium leading-relaxed">Clear NCERT concepts (Math, GK, Science).</p>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/20">
-              <h4 className="font-bold mb-1">Days 31-60</h4>
-              <p className="text-sm text-blue-100">Practice 2000+ MCQs & resolve weak areas.</p>
+            <div className="bento-sand p-5 rounded-2xl border shadow-sm">
+              <h4 className="font-display font-black text-[#B45309] mb-1.5">Days 31-60</h4>
+              <p className="text-sm text-[#4B504C] font-medium leading-relaxed">Practice 2000+ MCQs & resolve weak areas.</p>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/20">
-              <h4 className="font-bold mb-1">Days 61-90</h4>
-              <p className="text-sm text-blue-100">Full OMR mock tests 3x a week for speed.</p>
+            <div className="bento-mint p-5 rounded-2xl border shadow-sm">
+              <h4 className="font-display font-black text-[#138F36] mb-1.5">Days 61-90</h4>
+              <p className="text-sm text-[#4B504C] font-medium leading-relaxed">Full OMR mock tests 3x a week for speed.</p>
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center items-center relative z-10 w-full pb-4">
-            <button onClick={onRequestInvite} className="bg-white text-blue-700 px-8 py-3.5 rounded-full font-black shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all w-full sm:w-auto text-center border-2 border-transparent">
+          <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center relative z-10 w-full">
+            <button onClick={onRequestInvite} className="pill-btn-ink px-8 py-4 rounded-full font-bold w-full sm:w-auto text-center active:scale-95">
               Request an Invite to Start Preparing
             </button>
-            <a href="/1-1-clarity-session-call" className="bg-transparent text-white border-2 border-white/40 hover:bg-white/10 px-8 py-3.5 rounded-full font-bold shadow-sm transition-all w-full sm:w-auto text-center">
+            <a href="/1-1-clarity-session-call" className="bg-white text-[#1D1E1C] border border-[#1D1E1C]/15 hover:bg-[#E8ECFA] px-8 py-4 rounded-full font-bold shadow-sm transition-all w-full sm:w-auto text-center">
               Book 1-1 Strategy Call
             </a>
           </div>

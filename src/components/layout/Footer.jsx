@@ -62,18 +62,18 @@ export default function Footer({ onRequestInvite }) {
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 md:pt-12 pb-6 md:pb-8 relative z-10">
 
-          {/* Top row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-8 mb-10 md:mb-16 text-center lg:text-left">
+          {/* Top row — Balanced 1-col Mobile, 2x2 Grid Tablet, 4-col Desktop */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mb-10 md:mb-14 text-center sm:text-left">
 
             {/* Brand */}
-            <div className="sm:col-span-2 lg:col-span-1 flex flex-col items-center lg:items-start">
-              <div className="flex items-center justify-center lg:justify-start gap-2.5 mb-4">
+            <div className="flex flex-col items-center sm:items-start">
+              <div className="flex items-center justify-center sm:justify-start gap-2.5 mb-4">
                 <div className="w-10 h-10 rounded-xl bg-[#1CC84C] flex items-center justify-center text-white shadow-[0_6px_16px_rgba(28,200,76,0.3)]">
                   <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
                 </div>
                 <span className="font-display font-black text-[22px] tracking-tight text-[#1D1E1C]">growtopper</span>
               </div>
-              <p className="text-[#5A5E5B] text-[13px] font-medium leading-relaxed mb-6 max-w-[240px] mx-auto lg:mx-0">
+              <p className="text-[#5A5E5B] text-[13px] font-medium leading-relaxed mb-5 max-w-[240px]">
                 India's first invite-only 30-day student growth program for Grades 6—12.
               </p>
               <Link to="/" className="text-[13px] text-[#138F36] font-bold tracking-wide hover:underline">
@@ -82,9 +82,9 @@ export default function Footer({ onRequestInvite }) {
             </div>
 
             {/* Explore */}
-            <div>
-              <h2 className="font-display font-black text-[#1D1E1C] text-[13px] uppercase tracking-widest mb-6">Explore</h2>
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-3 max-w-[280px] mx-auto lg:mx-0 text-center lg:text-left">
+            <div className="flex flex-col items-center sm:items-start">
+              <h2 className="font-display font-black text-[#1D1E1C] text-[13px] uppercase tracking-widest mb-5">Explore</h2>
+              <ul className="grid grid-cols-2 gap-x-5 gap-y-3 max-w-[280px] text-center sm:text-left">
                 {[
                   { label: '30 Days Growth Challenge', href: '/30-days-growth-challenge' },
                   { label: '1-1 Clarity Session Call',  href: '/1-1-clarity-session-call' },
@@ -101,9 +101,9 @@ export default function Footer({ onRequestInvite }) {
             </div>
 
             {/* Legal */}
-            <div>
-              <h2 className="font-display font-black text-[#1D1E1C] text-[13px] uppercase tracking-widest mb-6">Legal</h2>
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-3 max-w-[280px] mx-auto lg:mx-0 text-center lg:text-left">
+            <div className="flex flex-col items-center sm:items-start">
+              <h2 className="font-display font-black text-[#1D1E1C] text-[13px] uppercase tracking-widest mb-5">Legal</h2>
+              <ul className="flex flex-col sm:grid sm:grid-cols-2 gap-x-5 gap-y-3 max-w-[280px] text-center sm:text-left">
                 {[
                   { label: 'Privacy Policy', href: '/privacy-policy' },
                   { label: 'Terms of Service', href: '/terms-of-service' },
@@ -116,9 +116,9 @@ export default function Footer({ onRequestInvite }) {
             </div>
 
             {/* Contact */}
-            <div>
-              <h2 className="font-display font-black text-[#1D1E1C] text-[13px] uppercase tracking-widest mb-6">Contact</h2>
-              <ul className="space-y-3 flex flex-col items-center lg:items-start">
+            <div className="flex flex-col items-center sm:items-start">
+              <h2 className="font-display font-black text-[#1D1E1C] text-[13px] uppercase tracking-widest mb-5">Contact</h2>
+              <ul className="space-y-3 flex flex-col items-center sm:items-start">
                 <li className="flex items-center gap-2.5 text-[13px] text-[#5A5E5B] font-bold">
                   <Mail className="w-4 h-4 shrink-0 text-[#138F36]" />
                   Support@growtopper.app
@@ -128,7 +128,7 @@ export default function Footer({ onRequestInvite }) {
                   +91 78539 88799
                 </li>
               </ul>
-              <div className="flex items-center justify-center lg:justify-start gap-3 mt-8">
+              <div className="flex items-center justify-center sm:justify-start gap-3 mt-6">
                 {[
                   { Icon: Linkedin, href: 'https://linkedin.com/company/growtopper', label: 'Follow us on LinkedIn' },
                   { Icon: Instagram, href: 'https://instagram.com/growtopper', label: 'Follow us on Instagram' },

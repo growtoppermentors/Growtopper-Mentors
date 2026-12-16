@@ -825,9 +825,9 @@ export default function Home({ openModal }) {
           </div>
         </div>
 
-        {/* Trust Banner — Warm Sand & Snow Bento */}
-        <div className="bg-gradient-to-br from-white via-[#FAF5E8] to-[#F2EAD0] rounded-[32px] p-8 md:p-12 mb-8 border border-[#E3D6AD] shadow-sm flex flex-col lg:flex-row items-center justify-between gap-10">
-          <div className="lg:w-1/2 text-center lg:text-left">
+        {/* Trust Banner — Warm Sand & Snow Bento (Balanced Tablet, Mobile & Desktop) */}
+        <div className="bg-gradient-to-br from-white via-[#FAF5E8] to-[#F2EAD0] rounded-[32px] p-8 md:p-12 mb-8 border border-[#E3D6AD] shadow-sm flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-10">
+          <div className="w-full lg:w-1/2 text-center lg:text-left">
             <h3 className="font-display text-[28px] md:text-[36px] font-black text-[#1D1E1C] leading-[1.1] tracking-tight mb-4">
               Trusted by Parents.<br/>
               <span className="text-[#D97706] italic font-serif">Loved by Students.</span>
@@ -837,8 +837,8 @@ export default function Home({ openModal }) {
             </p>
           </div>
           
-          <div className="lg:w-1/2 flex flex-col sm:flex-row items-center lg:justify-end gap-10 sm:gap-12 w-full">
-            <div className="flex flex-col items-center sm:items-start">
+          <div className="w-full lg:w-1/2 flex flex-col sm:flex-row items-center justify-center lg:justify-end gap-8 sm:gap-12">
+            <div className="flex flex-col items-center lg:items-start">
               <div className="flex items-baseline gap-1 mb-1">
                 <span className="font-display text-[48px] md:text-[56px] font-black text-[#1D1E1C] leading-none">4.8</span>
                 <span className="text-[20px] font-bold text-[#6C726E]">/5</span>
@@ -850,9 +850,9 @@ export default function Home({ openModal }) {
             </div>
 
             <div className="hidden sm:block w-px h-24 bg-[#1D1E1C]/10"></div>
-            <div className="sm:hidden w-full h-px bg-[#1D1E1C]/10"></div>
+            <div className="sm:hidden w-24 h-px bg-[#1D1E1C]/10"></div>
 
-            <div className="flex flex-col items-center sm:items-start">
+            <div className="flex flex-col items-center lg:items-start">
               <div className="flex items-baseline gap-1 mb-1">
                 <span className="font-display text-[48px] md:text-[56px] font-black text-[#1D1E1C] leading-none">4.7</span>
                 <span className="text-[20px] font-bold text-[#6C726E]">/5</span>

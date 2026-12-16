@@ -1,26 +1,27 @@
 import React, { useState, useEffect } from 'react';
 import { CalendarDays, Users, Crown } from 'lucide-react';
 
+function getCohortTimeLeft() {
+  const now = new Date();
+  let target = new Date(2027, 1, 1, 0, 0, 0); // February 1st, 2027
+  if (now > target) {
+    target = new Date(now.getFullYear() + 1, 1, 1, 0, 0, 0);
+  }
+  const diff = Math.max(0, target - now);
+  return {
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / 1000 / 60) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+  };
+}
+
 export default function CohortSection({ onRequestInvite }) {
-  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [timeLeft, setTimeLeft] = useState(() => getCohortTimeLeft());
 
   useEffect(() => {
-    const now = new Date();
-    let target = new Date(now.getFullYear(), 9, 1);
-    if (now > target) {
-      target = new Date(now.getFullYear() + 1, 9, 1);
-    }
-
     const interval = setInterval(() => {
-      const diff = target - new Date();
-      if (diff > 0) {
-        setTimeLeft({
-          days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-          minutes: Math.floor((diff / 1000 / 60) % 60),
-          seconds: Math.floor((diff / 1000) % 60),
-        });
-      }
+      setTimeLeft(getCohortTimeLeft());
     }, 1000);
 
     return () => clearInterval(interval);
@@ -37,7 +38,7 @@ export default function CohortSection({ onRequestInvite }) {
             Admissions Open
           </div>
           <h2 className="font-display text-[34px] md:text-[46px] font-black text-[#1D1E1C] leading-[1.1] tracking-tight mb-4">
-            The October <span className="brand-shimmer-hero font-black">Cohort.</span>
+            The February <span className="brand-shimmer-hero font-black">Cohort.</span>
           </h2>
           <p className="text-[#5A5E5B] text-[16px] md:text-[18px] font-medium max-w-2xl mx-auto text-balance">
             We intentionally keep our cohorts small to ensure high-quality personalized mentorship. Secure your spot before it fills up.
@@ -49,11 +50,11 @@ export default function CohortSection({ onRequestInvite }) {
           <div className="relative p-8 sm:p-12 md:p-14 flex flex-col lg:flex-row items-center justify-between gap-12">
             
             {/* Left: Info */}
-            <div className="lg:w-1/2 relative z-10 text-center lg:text-left">
+            <div className="w-full lg:w-1/2 relative z-10 text-center lg:text-left">
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-7">
                 <div className="flex items-center gap-2 text-[#1D1E1C] font-bold bg-white px-4 py-2 rounded-xl border border-[#CCD4F3] shadow-sm text-[13px]">
                   <CalendarDays className="w-4 h-4 text-[#3B5BDB]" />
-                  Starts Oct 1st
+                  Starts Feb 1st, 2027
                 </div>
                 <div className="flex items-center gap-2 text-[#1D1E1C] font-bold bento-mint px-4 py-2 rounded-xl border shadow-sm text-[13px]">
                   <Users className="w-4 h-4 text-[#138F36]" />
@@ -93,7 +94,7 @@ export default function CohortSection({ onRequestInvite }) {
             </div>
 
             {/* Right: Why Apply Early Card */}
-            <div className="lg:w-1/2 flex justify-center lg:justify-end relative z-10 w-full">
+            <div className="w-full lg:w-1/2 flex justify-center lg:justify-end relative z-10">
               <div className="bg-white border border-[#CCD4F3] rounded-[26px] p-6 sm:p-8 w-full max-w-md shadow-lg relative">
                 <div className="absolute -top-3.5 -right-3.5 w-12 h-12 rounded-2xl bg-[#1CC84C] text-white flex items-center justify-center shadow-lg transform rotate-12 border-2 border-white">
                   <Crown className="w-6 h-6 fill-current" />

@@ -94,8 +94,8 @@ const Shreshta2027Page = ({ onRequestInvite }) => {
               <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#138F36] fill-[#1CC84C]" /> Scheme for Residential Education (SC Students)
             </div>
             
-            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-brand-dark mb-3 sm:mb-4 leading-tight tracking-tight">
-              SHRESHTA NETS <br className="hidden lg:block"/> Admissions <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">2026-27</span>
+            <h1 className="font-display text-2xl sm:text-4xl lg:text-5xl font-black text-[#1D1E1C] mb-3 sm:mb-4 leading-tight tracking-tight">
+              SHRESHTA NETS <br className="hidden lg:block"/> Admissions <span className="brand-shimmer-hero font-black">2026-27</span>
             </h1>
             
             <p className="text-sm sm:text-base text-gray-600 mb-6 max-w-2xl mx-auto font-medium px-2">
