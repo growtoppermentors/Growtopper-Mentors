@@ -237,6 +237,44 @@ export default function BlogPost({ onRequestInvite }) {
               font-weight: 800;
               color: #1D1E1C;
             }
+            .prose-custom .gt-summary-box {
+              background: linear-gradient(135deg, #EEFBF7 0%, #F7FAD4 100%);
+              border: 1.5px solid #B4E0D8;
+              border-radius: 1.25rem;
+              padding: 1.25rem 1.4rem;
+              margin-bottom: 2rem;
+            }
+            .prose-custom .gt-summary-title {
+              font-family: 'Outfit', 'Satoshi', system-ui, sans-serif;
+              font-size: 0.85rem;
+              font-weight: 900;
+              text-transform: uppercase;
+              letter-spacing: 0.08em;
+              color: #0F5132;
+              margin-bottom: 0.65rem;
+            }
+            .prose-custom .gt-summary-box ul {
+              margin-top: 0;
+              margin-bottom: 0;
+              font-size: 0.95rem;
+            }
+            .prose-custom .gt-action-card {
+              background: #F8FAFC;
+              border: 1.5px solid #CBD3F2;
+              border-radius: 1.25rem;
+              padding: 1.25rem 1.4rem;
+              margin-top: 2rem;
+            }
+            .prose-custom .gt-action-card h3 {
+              margin-top: 0 !important;
+              color: #1E3A8A;
+              font-size: 1.15rem;
+            }
+            .prose-custom .gt-action-card ol,
+            .prose-custom .gt-action-card ul {
+              margin-bottom: 0;
+              font-size: 0.95rem;
+            }
             @media (max-width: 640px) {
               .prose-custom { font-size: 16px; }
               .prose-custom h2 { font-size: 1.5rem; }
@@ -260,6 +298,51 @@ export default function BlogPost({ onRequestInvite }) {
               Request Invite Only Access
             </button>
           </div>
+
+          {/* Related K-12 Updates */}
+          {(() => {
+            const related = blogs
+              .filter((b) => b.slug !== blog.slug)
+              .sort((a, b) => (a.category === blog.category ? -1 : b.category === blog.category ? 1 : 0))
+              .slice(0, 3);
+            if (!related.length) return null;
+            return (
+              <section className="mt-14">
+                <div className="flex items-center justify-between gap-3 mb-5">
+                  <h2 className="font-display text-xl sm:text-2xl font-black text-[#1D1E1C]">
+                    More K–12 Updates
+                  </h2>
+                  <Link to="/blog" className="text-xs font-extrabold text-[#138F36] hover:underline">
+                    View All →
+                  </Link>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {related.map((item) => (
+                    <Link
+                      key={item.slug}
+                      to={`/blog/${item.slug}`}
+                      className="group bg-white rounded-2xl border border-[#1D1E1C]/10 p-3 shadow-xs hover:shadow-md hover:border-[#1CC84C] transition-all flex flex-col"
+                    >
+                      <div className="w-full aspect-[1200/630] rounded-xl overflow-hidden bg-slate-50 border border-[#1D1E1C]/8 mb-3">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                      <span className="text-[10px] font-black uppercase tracking-wider text-[#138F36] mb-1">
+                        {item.category}
+                      </span>
+                      <h3 className="font-display font-extrabold text-sm text-[#1D1E1C] leading-snug line-clamp-2 group-hover:text-[#138F36]">
+                        {item.title}
+                      </h3>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            );
+          })()}
 
         </div>
       </main>

@@ -1,10 +1,19 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import { blogs } from '../data/blogs';
 import { ArrowUpRight } from 'lucide-react';
 import usePageMeta from '../utils/usePageMeta';
+
+const FILTER_BUCKETS = [
+  { id: 'all', label: 'All Updates' },
+  { id: 'boards', label: 'Board Exams', match: ['Board Exams', 'Board Updates'] },
+  { id: 'curriculum', label: 'Curriculum & AI', match: ['Curriculum Update', 'Curriculum Updates', 'AI & Education', 'Policy & Tech', 'Technology'] },
+  { id: 'exams', label: 'Exams & Scholarships', match: ['Competitive Exams', 'Scholarships', 'College Admissions'] },
+  { id: 'news', label: 'K–12 Education News', match: ['Education News', 'Indian Education', 'Mentorship', 'Mental Wellness'] },
+  { id: 'global', label: 'Global Education', match: ['Global Education', 'Global Education News', 'Global Opportunities'] },
+];
 
 const cardPastels = [
   { bg: 'bg-white border-[#B4E0D8] hover:border-[#1CC84C]', chip: 'bg-[#D5EFEA] text-[#1D1E1C] border-[#B4E0D8]', time: 'text-[#138F36]' },
@@ -23,12 +32,21 @@ export default function BlogList({ onRequestInvite }) {
     ogImage: '/og-blog.png'
   });
 
+  const [activeBucket, setActiveBucket] = useState('all');
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const featuredBlog = blogs[0];
-  const remainingBlogs = blogs.slice(1);
+  const filteredBlogs = useMemo(() => {
+    if (activeBucket === 'all') return blogs;
+    const bucket = FILTER_BUCKETS.find((b) => b.id === activeBucket);
+    if (!bucket?.match) return blogs;
+    return blogs.filter((b) => bucket.match.includes(b.category));
+  }, [activeBucket]);
+
+  const featuredBlog = filteredBlogs[0] || blogs[0];
+  const remainingBlogs = filteredBlogs.slice(1);
 
   return (
     <div className="min-h-[100dvh] bg-transparent font-sans allow-select">
@@ -48,6 +66,30 @@ export default function BlogList({ onRequestInvite }) {
           <p className="text-[15px] md:text-[16px] font-medium text-[#4B504C] max-w-2xl">
             Expert strategies, current education news, and actionable advice to help your child navigate the modern academic landscape and build essential life skills.
           </p>
+
+          {/* Clean Structured Category Filter Pills */}
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mt-6">
+            {FILTER_BUCKETS.map((bucket) => {
+              const isActive = activeBucket === bucket.id;
+              return (
+                <button
+                  key={bucket.id}
+                  type="button"
+                  onClick={() => setActiveBucket(bucket.id)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition-all ${
+                    isActive
+                      ? 'bg-[#1D1E1C] text-white border-[#1D1E1C] shadow-sm'
+                      : 'bg-white text-[#4B504C] border-[#1D1E1C]/12 hover:border-[#1CC84C] hover:text-[#138F36]'
+                  }`}
+                >
+                  {bucket.label}
+                </button>
+              );
+            })}
+            <span className="text-xs font-bold text-[#6C726E] ml-1">
+              ({filteredBlogs.length} {filteredBlogs.length === 1 ? 'article' : 'articles'})
+            </span>
+          </div>
         </div>
 
         {/* Featured Blog (Large Card — Mint + White Split) */}
