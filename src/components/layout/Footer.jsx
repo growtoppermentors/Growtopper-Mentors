@@ -89,12 +89,12 @@ export default function Footer({ onRequestInvite }) {
                   { label: '1-1 AI Mentor', href: '/aimentor' },
                   { label: '30 Days Growth Challenge', href: '/30-days-growth-challenge' },
                   { label: '1-1 Clarity Session Call',  href: '/1-1-clarity-session-call' },
-                  { label: 'Pricing',          href: '/pricing' },
+                  { label: 'Exams & Scholarships', href: '/exams-scholarships' },
                   { label: 'Blog',             href: '/blog' },
                   { label: 'Syllabus',         href: '/syllabus' },
-                  { label: 'Exams & Scholarships', href: '/exams-scholarships' },
+                  { label: 'Pricing',          href: '/pricing', className: 'col-span-2 sm:col-span-1' },
                 ].map(l => (
-                  <li key={l.label}>
+                  <li key={l.label} className={l.className || ''}>
                     <Link to={l.href} className="text-[13px] font-bold text-[#5A5E5B] hover:text-[#138F36] transition-colors">{l.label}</Link>
                   </li>
                 ))}
