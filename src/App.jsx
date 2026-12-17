@@ -24,6 +24,7 @@ const GuideDetailPage = React.lazy(() => import('./pages/GuideDetailPage'));
 const CertificateGate = React.lazy(() => import('./pages/CertificateGate'));
 const VerifyCertificate = React.lazy(() => import('./pages/VerifyCertificate'));
 const AiMentorPage = React.lazy(() => import('./pages/AiMentorPage'));
+const PitchDeckPage = React.lazy(() => import('./pages/PitchDeckPage'));
 const NotFound = React.lazy(() => import('./pages/NotFound'));
 
 function AppRoutes() {
@@ -151,6 +152,7 @@ function AppRoutes() {
           <Route path="/aissee2027" element={<Aissee2027Page onRequestInvite={openModal} />} />
           <Route path="/shreshta2027" element={<Shreshta2027Page onRequestInvite={openModal} />} />
           <Route path="/aimentor" element={<AiMentorPage onRequestInvite={openModal} />} />
+          <Route path="/pitchdeck" element={<PitchDeckPage onRequestInvite={openModal} />} />
           <Route path="/certificate" element={<CertificateGate />} />
           <Route path="/verify" element={<VerifyCertificate />} />
           <Route path="*" element={<NotFound onRequestInvite={openModal} />} />

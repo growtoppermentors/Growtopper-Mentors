@@ -215,6 +215,13 @@ const generateHtml = (meta) => {
 // --- 1. GENERATE STATIC PAGES FOR MAIN ROUTES ---
 const mainPages = [
   {
+    path: '/pitchdeck',
+    title: 'Pitch Deck | Growtopper Mentors',
+    description: "Official open pitch deck for Growtopper Mentors — India's 1-on-1 mentorship & live AI Classroom platform for Grades 6–12.",
+    urlPath: '/pitchdeck',
+    image: 'https://www.growtopper.app/og-home.png'
+  },
+  {
     path: '/aimentor',
     title: '1-1 AI Mentor | Grades 6–12 Live Voice & Whiteboard Learning | Growtopper',
     description: 'Growtopper 1-1 AI Mentor for Grades 6–12 (CBSE, ICSE, NCERT). Live voice tutoring, notebook camera help, auto whiteboard, and chapter quizzes.',
