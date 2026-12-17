@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import usePageMeta from '../utils/usePageMeta';
@@ -9,12 +10,19 @@ import {
   BookOpen,
   Camera,
   CheckCircle2,
+  ChevronDown,
   ClipboardCheck,
+  Clock,
+  Eye,
   FileText,
+  HelpCircle,
   Lightbulb,
+  Lock,
   Mic,
   ShieldCheck,
   Sparkles,
+  Star,
+  Users,
   Volume2,
   XCircle
 } from 'lucide-react';
@@ -74,6 +82,87 @@ const SESSION_FLOW = [
 
 const BOARD_ORDER = ['maths', 'physics', 'chemistry'];
 const BOARD_CYCLE_MS = 3600;
+
+const SAFETY_GUARDRAILS = [
+  {
+    title: 'Zero Ads or Social Distractions',
+    desc: 'Strictly built for Grades 6–12 study—no ad pixels, autoplay reels, or off-topic feeds.',
+    Icon: ShieldCheck,
+    bg: 'bg-[#EEFBF7] border-[#BDE8D9] text-[#0F5132]'
+  },
+  {
+    title: 'Camera & Mic Off by Default',
+    desc: 'Microphone and notebook camera stay inactive until your child taps Join Call or Camera.',
+    Icon: Lock,
+    bg: 'bg-[#FAF5E8] border-[#E6D7B2] text-[#7C4A03]'
+  },
+  {
+    title: 'School-Aligned NCERT Guardrails',
+    desc: 'Answers stay anchored to CBSE, ICSE, and NCERT steps—never open-web distractions.',
+    Icon: BookOpen,
+    bg: 'bg-[#EFF2FC] border-[#CBD3F2] text-[#1E3A8A]'
+  },
+  {
+    title: 'DPDP Act 2023 Parent Control',
+    desc: 'Signed verifiable parental consent with 1-click data summary or erasure anytime.',
+    Icon: Eye,
+    bg: 'bg-[#FDF2F8] border-[#FBCFE8] text-[#9D174D]'
+  }
+];
+
+const FAMILY_STORIES = [
+  {
+    tag: 'Parent · Grade 8 CBSE',
+    quote: '“We finally see what our child actually revised each evening instead of guessing before unit tests.”',
+    name: 'Priya Mehta',
+    note: 'Uses Parent Study Log & Maths Whiteboard',
+    cardBg: 'bg-[#EEFBF7] border-[#BDE8D9]',
+    tagCls: 'text-[#0F5132] border-[#BDE8D9]'
+  },
+  {
+    tag: 'Student · Grade 10',
+    quote: '“Instead of copying solutions, the whiteboard breaks sums down step-by-step like a calm tutor sitting beside me.”',
+    name: 'Rohan K.',
+    note: 'Uses Voice Doubt Solving & Quick Checks',
+    cardBg: 'bg-[#EFF2FC] border-[#CBD3F2]',
+    tagCls: 'text-[#1E3A8A] border-[#CBD3F2]'
+  },
+  {
+    tag: 'Parent · Grade 9 ICSE',
+    quote: '“Nighttime homework stress dropped in week one. Even late 10 PM doubts get solved cleanly without tuition travel.”',
+    name: 'Sandeep Rao',
+    note: 'Uses Physics & Chemistry Voice Help',
+    cardBg: 'bg-[#FAF5E8] border-[#E6D7B2]',
+    tagCls: 'text-[#7C4A03] border-[#E6D7B2]'
+  }
+];
+
+const AIMENTOR_FAQS = [
+  {
+    q: 'Does AI Mentor give away homework answers to copy, or make my child think?',
+    a: 'It teaches through guided Socratic steps. Mentors explain one logical step at a time on the whiteboard and run 5-second Quick Checks so students understand concepts rather than copy-pasting solutions.'
+  },
+  {
+    q: 'Do I need a card or UPI autopay for the 3-day free trial? What happens on Day 4?',
+    a: 'No card or payment mandate is collected to start the 3-day trial, and there is zero automatic charge on Day 4. You can review all transparent mentorship options upfront on our Pricing page and continue only if your family finds value.'
+  },
+  {
+    q: 'Which classes and school boards are supported?',
+    a: 'Growtopper AI Mentor supports students in Grades 6–12 across CBSE, ICSE, NCERT, and major Indian state boards, alongside 6 life and future-skill mentors covering AI, Coding, Financial Literacy, Focus, and Career Clarity.'
+  },
+  {
+    q: 'How is this safer and more effective than free AI chatbots like ChatGPT?',
+    a: 'General chatbots are unguided text boxes that dump direct answers and allow off-topic distractions. Growtopper combines live voice, a visual whiteboard, NCERT/school alignment, DPDP parental consent controls, and a Parent Study Log built specifically for Indian school families.'
+  },
+  {
+    q: 'Is my child’s voice, camera, and study data safe under India’s DPDP Act 2023?',
+    a: 'Yes. Microphone and notebook camera permissions remain off until explicitly tapped by the student, behavioral ad tracking of minors is disabled, and parents can inspect consent receipts or request full erasure anytime via /privacy-rights.'
+  },
+  {
+    q: 'Can we combine AI Classroom with a real 1-on-1 human Growtopper mentor?',
+    a: 'Yes. Families can pair daily AI Classroom study with Growtopper’s 1-on-1 Clarity Session or 30-Day Growth Challenge for weekly human accountability, mindset coaching, and personalized academic roadmaps.'
+  }
+];
 
 const PARENT_COMPARISON = [
   {
@@ -387,6 +476,7 @@ export default function AiMentorPage({ onRequestInvite }) {
   const [boardPaused, setBoardPaused] = useState(false);
   const [mentorCategory, setMentorCategory] = useState('academic');
   const [activeChip, setActiveChip] = useState('simpler');
+  const [openFaq, setOpenFaq] = useState(0);
 
   useEffect(() => {
     if (boardPaused) return;
@@ -690,6 +780,114 @@ export default function AiMentorPage({ onRequestInvite }) {
           </div>
         </section>
 
+        {/* 3B. PARENT STUDY LOG PREVIEW & CHILD SAFETY GUARDRAILS */}
+        <section className="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pb-16 sm:pb-20 lg:pb-24">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-slate-200 text-[#0F5132] text-[11px] font-extrabold uppercase tracking-wider mb-3 shadow-sm">
+              <ShieldCheck className="w-3.5 h-3.5" /> Built for Parent Peace of Mind
+            </div>
+            <h2 className="font-['Outfit',sans-serif] text-[26px] sm:text-[36px] font-extrabold text-[#111827] tracking-[-0.02em] leading-tight mb-2">
+              See What Your Child{' '}
+              <span className="font-['Instrument_Serif',Georgia,serif] italic font-normal text-[#0F7A3A]">
+                Actually Learned
+              </span>
+            </h2>
+            <p className="text-sm sm:text-[15px] text-[#4B5563] font-medium">
+              Every session updates a clear Parent Study Log—backed by strict child-safety and DPDP Act 2023 guardrails.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+            {/* Left 6 cols: Tangible Parent Study Log UI Preview */}
+            <div className="lg:col-span-6 rounded-[26px] bg-white border border-slate-200/90 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200/80">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center text-[#0F5132] font-['Outfit',sans-serif] font-extrabold text-sm">
+                      A
+                    </div>
+                    <div>
+                      <div className="font-['Outfit',sans-serif] font-extrabold text-sm text-[#111827]">
+                        Sample Parent Study Log
+                      </div>
+                      <div className="text-[11px] font-semibold text-[#6B7280]">
+                        Aarav · Class 9 CBSE · Evening Revision
+                      </div>
+                    </div>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#0F5132] text-[10.5px] font-extrabold">
+                    Safe Mode Active
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2.5 my-4">
+                  <div className="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3 text-center">
+                    <div className="inline-flex items-center justify-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-[#6B7280] mb-0.5">
+                      <Clock className="w-3 h-3 text-[#0F7A3A]" /> Time
+                    </div>
+                    <div className="font-['Outfit',sans-serif] font-black text-lg text-[#111827]">24 min</div>
+                  </div>
+                  <div className="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3 text-center">
+                    <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#6B7280] mb-0.5">
+                      Quick Check
+                    </div>
+                    <div className="font-['Outfit',sans-serif] font-black text-lg text-[#0F7A3A]">4 / 5</div>
+                  </div>
+                  <div className="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3 text-center">
+                    <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#6B7280] mb-0.5">
+                      Hints Used
+                    </div>
+                    <div className="font-['Outfit',sans-serif] font-black text-lg text-[#1E3A8A]">2 Steps</div>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5 text-xs">
+                  <div className="rounded-xl bg-[#EEFBF7] border border-[#BDE8D9] px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <span className="font-bold text-[#111827]">Chapter: Quadratic Equations</span>
+                    <span className="font-extrabold text-[#0F5132] shrink-0">Concept Solid</span>
+                  </div>
+                  <div className="rounded-xl bg-[#FAF5E8] border border-[#E6D7B2] px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <span className="font-bold text-[#111827]">Flagged for Tomorrow: Sign Convention</span>
+                    <span className="font-extrabold text-[#7C4A03] shrink-0">Review Ready</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-4 pt-3.5 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11.5px] font-bold text-[#4B5563]">
+                <span>Guided logic verified — zero answer copying</span>
+                <Link to="/privacy-rights" className="text-[#0F7A3A] hover:underline">
+                  Manage Child Data →
+                </Link>
+              </div>
+            </div>
+
+            {/* Right 6 cols: 4 Child-Safety & DPDP Guardrails */}
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {SAFETY_GUARDRAILS.map((item) => {
+                const Icon = item.Icon;
+                return (
+                  <div
+                    key={item.title}
+                    className={`rounded-[22px] border p-5 flex flex-col justify-between shadow-sm ${item.bg}`}
+                  >
+                    <div>
+                      <div className="w-9 h-9 rounded-xl bg-white/90 border border-current/15 flex items-center justify-center mb-3">
+                        <Icon className="w-4.5 h-4.5" />
+                      </div>
+                      <h3 className="font-['Outfit',sans-serif] font-extrabold text-[15.5px] text-[#111827] mb-1.5 leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="text-[12.5px] text-[#374151] font-medium leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
         {/* 4. CRYSTAL-CLEAR PARENT COMPARISON TABLE */}
         <section className="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pb-16 sm:pb-20 lg:pb-24">
           <div className="text-center max-w-2xl mx-auto mb-8">
@@ -796,6 +994,129 @@ export default function AiMentorPage({ onRequestInvite }) {
           </div>
         </section>
 
+        {/* SECTION 5B: FAMILY TRUST, RATINGS & HUMAN MENTOR BRIDGE */}
+        <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div className="text-center md:text-left">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-[#0F5132] text-[11px] font-extrabold uppercase tracking-wider mb-2.5 shadow-sm">
+                <Users className="w-3.5 h-3.5" /> Trusted Across India (Grades 6–12)
+              </div>
+              <h2 className="font-['Outfit',sans-serif] text-[26px] sm:text-[34px] font-extrabold text-[#111827] tracking-[-0.02em] leading-tight">
+                Loved by Students.{' '}
+                <span className="font-['Instrument_Serif',Georgia,serif] italic font-normal text-[#0F7A3A]">
+                  Verified by Parents.
+                </span>
+              </h2>
+            </div>
+
+            <div className="flex items-center justify-center gap-4 bg-white rounded-2xl border border-slate-200/90 px-4 py-2.5 shadow-xs shrink-0">
+              <div className="text-center px-2">
+                <div className="flex items-center justify-center gap-1 font-['Outfit',sans-serif] font-black text-lg text-[#111827]">
+                  4.8<span className="text-xs font-bold text-[#6B7280]">/5</span>
+                  <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                </div>
+                <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#6B7280]">Parent Review</div>
+              </div>
+              <div className="w-px h-7 bg-slate-200" />
+              <div className="text-center px-2">
+                <div className="flex items-center justify-center gap-1 font-['Outfit',sans-serif] font-black text-lg text-[#111827]">
+                  4.7<span className="text-xs font-bold text-[#6B7280]">/5</span>
+                  <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                </div>
+                <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#6B7280]">Student Review</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+            {FAMILY_STORIES.map((story) => (
+              <div
+                key={story.name}
+                className={`rounded-[24px] border p-5 sm:p-6 shadow-sm flex flex-col justify-between ${story.cardBg}`}
+              >
+                <div>
+                  <span
+                    className={`inline-block px-3 py-1 rounded-full bg-white border text-[10px] font-extrabold uppercase tracking-wider mb-3.5 ${story.tagCls}`}
+                  >
+                    {story.tag}
+                  </span>
+                  <p className="font-['Outfit',sans-serif] font-bold text-[15px] sm:text-[15.5px] text-[#111827] leading-snug mb-4">
+                    {story.quote}
+                  </p>
+                </div>
+                <div className="pt-3.5 border-t border-black/10">
+                  <div className="font-['Outfit',sans-serif] font-extrabold text-sm text-[#111827]">{story.name}</div>
+                  <div className="text-[11.5px] font-semibold text-[#4B5563]">{story.note}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Human Mentor Escalation Bridge */}
+          <div className="rounded-2xl bg-white/95 border border-[#B4E0D8] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+            <div className="text-xs sm:text-[13px] font-semibold text-[#374151]">
+              <span className="font-extrabold text-[#0F5132]">Backed by Real Mentors:</span> Want weekly 1-on-1 human guidance alongside AI Classroom?
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0 text-xs font-extrabold">
+              <Link to="/1-1-clarity-session-call" className="text-[#111827] hover:text-[#0F7A3A] underline underline-offset-4">
+                Book 1-1 Clarity Session
+              </Link>
+              <span className="text-slate-300">•</span>
+              <Link to="/30-days-growth-challenge" className="text-[#0F7A3A] hover:underline underline-offset-4">
+                Explore 30-Day Challenge →
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 5C: PARENT & STUDENT FAQ ACCORDION */}
+        <section id="faq" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
+          <div className="text-center max-w-xl mx-auto mb-8">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-slate-200 text-[#0F5132] text-[11px] font-extrabold uppercase tracking-wider mb-3 shadow-sm">
+              <HelpCircle className="w-3.5 h-3.5" /> Common Parent Questions
+            </div>
+            <h2 className="font-['Outfit',sans-serif] text-[26px] sm:text-[34px] font-extrabold text-[#111827] tracking-[-0.02em] leading-tight">
+              Clear Answers Before{' '}
+              <span className="font-['Instrument_Serif',Georgia,serif] italic font-normal text-[#0F7A3A]">
+                You Begin
+              </span>
+            </h2>
+          </div>
+
+          <div className="space-y-3">
+            {AIMENTOR_FAQS.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={item.q}
+                  className="rounded-2xl bg-white border border-slate-200/90 shadow-xs overflow-hidden transition-all"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    className="w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left"
+                  >
+                    <span className="font-['Outfit',sans-serif] font-extrabold text-[14.5px] sm:text-[15.5px] text-[#111827] leading-snug">
+                      {item.q}
+                    </span>
+                    <ChevronDown
+                      className={`w-4.5 h-4.5 text-[#4B5563] shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-[#0F7A3A]' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 sm:px-6 pb-4 pt-0 text-[13.5px] text-[#4B5563] font-medium leading-relaxed border-t border-slate-100">
+                      <div className="pt-3">{item.a}</div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
         {/* SECTION 5: PARENT GUARANTEE & 3-STEP FREE TRIAL CLOSING CTA */}
         <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
           <div className="rounded-[28px] sm:rounded-[34px] border border-emerald-200 bg-gradient-to-br from-[#ECFDF5] via-white to-[#F3EEFF] p-6 sm:p-10 shadow-[0_18px_48px_rgba(17,24,39,0.06)]">
@@ -816,7 +1137,7 @@ export default function AiMentorPage({ onRequestInvite }) {
                 </p>
               </div>
 
-              <div className="shrink-0 w-full sm:w-auto">
+              <div className="shrink-0 w-full sm:w-auto flex flex-col items-center sm:items-end gap-2">
                 <a
                   href={AI_APP_URL}
                   onClick={(e) => {
@@ -833,6 +1154,12 @@ export default function AiMentorPage({ onRequestInvite }) {
                   Open AI Classroom Free
                   <ArrowRight className="w-4 h-4 text-[#4ADE80]" />
                 </a>
+                <div className="text-[11px] font-bold text-[#4B5563] text-center sm:text-right">
+                  Zero auto-charge on Day 4 ·{' '}
+                  <Link to="/pricing" className="text-[#047857] hover:underline">
+                    View Pricing Plans
+                  </Link>
+                </div>
               </div>
             </div>
 

@@ -63,6 +63,7 @@ const buildRouteJsonLd = (meta, absoluteImage) => {
   };
 
   let primarySchema;
+  let extraSchema = null;
   if (meta.type === 'article') {
     primarySchema = {
       '@context': 'https://schema.org',
@@ -99,6 +100,44 @@ const buildRouteJsonLd = (meta, absoluteImage) => {
         description: '3-Day Free Trial for Grades 6-12'
       }
     };
+    extraSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Does AI Mentor give away homework answers to copy, or make my child think?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'It teaches through guided Socratic steps. Mentors explain one logical step at a time on the whiteboard and run 5-second Quick Checks so students understand concepts rather than copy-pasting solutions.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'Do I need a card or UPI autopay for the 3-day free trial? What happens on Day 4?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'No card or payment mandate is collected to start the 3-day trial, and there is zero automatic charge on Day 4. You can review mentorship options upfront on the Pricing page.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'Which classes and school boards are supported?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Growtopper AI Mentor supports students in Grades 6–12 across CBSE, ICSE, NCERT, and major Indian state boards, alongside 6 life and future-skill mentors.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'Is my child’s voice, camera, and study data safe under India’s DPDP Act 2023?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Microphone and notebook camera permissions remain off until explicitly tapped by the student, behavioral ad tracking of minors is disabled, and parents can manage consent or request erasure via /privacy-rights.'
+          }
+        }
+      ]
+    };
   } else {
     primarySchema = {
       '@context': 'https://schema.org',
@@ -110,7 +149,7 @@ const buildRouteJsonLd = (meta, absoluteImage) => {
     };
   }
 
-  return `<script type="application/ld+json">${safeJsonLd(primarySchema)}</script>\n    <script type="application/ld+json">${safeJsonLd(breadcrumbSchema)}</script>`;
+  return `<script type="application/ld+json">${safeJsonLd(primarySchema)}</script>\n    <script type="application/ld+json">${safeJsonLd(breadcrumbSchema)}</script>${extraSchema ? `\n    <script type="application/ld+json">${safeJsonLd(extraSchema)}</script>` : ''}`;
 };
 
 const generateHtml = (meta) => {
