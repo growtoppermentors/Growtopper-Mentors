@@ -31,7 +31,8 @@ function AppRoutes() {
   const location = useLocation();
   const isUtilityPortal =
     location.pathname.startsWith('/certificate') || location.pathname.startsWith('/verify');
-  const hideLiveToast = isUtilityPortal || location.pathname === '/aimentor';
+  const isPitchDeck = location.pathname.startsWith('/pitchdeck');
+  const hideLiveToast = isUtilityPortal || location.pathname === '/aimentor' || isPitchDeck;
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
@@ -56,7 +57,7 @@ function AppRoutes() {
   }, []);
 
   const schedulePopup = React.useCallback(() => {
-    if (isUtilityPortal) return;
+    if (isUtilityPortal || isPitchDeck) return;
     if (timerRef.current) clearTimeout(timerRef.current);
 
     const count = parseInt(sessionStorage.getItem('gt_popup_count') || '0', 10);
@@ -90,7 +91,7 @@ function AppRoutes() {
       setHasOpened(true);
       sessionStorage.setItem('gt_popup_count', (count + 1).toString());
     }, timeToWait);
-  }, [isUtilityPortal]);
+  }, [isUtilityPortal, isPitchDeck]);
 
   const closeModal = React.useCallback(() => {
     setIsModalOpen(false);
@@ -99,7 +100,7 @@ function AppRoutes() {
   }, [schedulePopup]);
 
   useEffect(() => {
-    if (isUtilityPortal) {
+    if (isUtilityPortal || isPitchDeck) {
       if (timerRef.current) clearTimeout(timerRef.current);
       return;
     }
@@ -121,7 +122,7 @@ function AppRoutes() {
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [schedulePopup, isUtilityPortal]);
+  }, [schedulePopup, isUtilityPortal, isPitchDeck]);
 
   return (
     <>

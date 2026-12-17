@@ -38,7 +38,7 @@ export default function PitchDeckPage({ onRequestInvite }) {
     <div className="min-h-[100dvh] bg-transparent text-[#1D1E1C] font-sans flex flex-col overflow-x-hidden allow-select">
       <Navbar onRequestInvite={onRequestInvite} />
 
-      <main className="flex-1 pt-24 sm:pt-28 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
+      <main className="relative z-0 flex-1 pt-24 sm:pt-28 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
         {/* Centered Header */}
         <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-9">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#B4E0D8] shadow-sm mb-4">
@@ -81,7 +81,7 @@ export default function PitchDeckPage({ onRequestInvite }) {
         {/* Embedded Slide Viewer — Strictly aligned inside growtopper.app/pitchdeck */}
         <div
           ref={viewerRef}
-          className="max-w-5xl mx-auto rounded-[24px] sm:rounded-[30px] bg-white border border-[#B4E0D8] shadow-[0_22px_65px_rgba(29,30,28,0.09)] overflow-hidden"
+          className="relative z-0 isolate max-w-5xl mx-auto rounded-[24px] sm:rounded-[30px] bg-white border border-[#B4E0D8] shadow-[0_22px_65px_rgba(29,30,28,0.09)] overflow-hidden"
         >
           <div className="px-4 sm:px-6 py-3 bg-[#F6FBFA] border-b border-[#1D1E1C]/10 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
@@ -90,10 +90,10 @@ export default function PitchDeckPage({ onRequestInvite }) {
               </div>
               <div className="min-w-0">
                 <div className="font-display font-extrabold text-[13px] sm:text-[14px] text-[#1D1E1C] truncate">
-                  Growtopper Mentors — Open Pitch Deck
+                  Growtopper AI Mentors Pitch Deck.pdf
                 </div>
                 <div className="text-[11px] font-semibold text-[#5A5E5B]">
-                  Live Embedded Presentation • growtopper.app/pitchdeck
+                  Open Embedded Presentation • growtopper.app/pitchdeck
                 </div>
               </div>
             </div>
