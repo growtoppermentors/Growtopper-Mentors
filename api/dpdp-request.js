@@ -4,6 +4,7 @@ import {
   getClientIp,
   getClientUaFingerprint,
   insertSupabaseRow,
+  isAllowedOrigin,
   isHttpsRequest,
   parseCookies,
   parseRateLimitToken,
@@ -51,6 +52,9 @@ export default async function handler(req, res) {
   if (method !== 'POST') {
     res.setHeader('Allow', 'GET, POST');
     return res.status(405).json({ error: 'Method not allowed' });
+  }
+  if (!isAllowedOrigin(req)) {
+    return res.status(403).json({ error: 'Cross-site request blocked.' });
   }
 
   const nowSec = Math.floor(Date.now() / 1000);

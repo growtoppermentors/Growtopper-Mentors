@@ -246,7 +246,7 @@ export default function SyllabusPage({ onRequestInvite }) {
             <div className="w-8 h-8 rounded-xl bg-[#1CC84C] flex items-center justify-center text-white shadow-sm">
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             </div>
-            growtopper
+            Growtopper
           </a>
           <a href="/" className="flex items-center gap-1.5 text-[#4B504C] hover:text-[#138F36] text-[14px] font-bold transition-colors">
             <ArrowLeft className="w-4 h-4" /> Back to Home

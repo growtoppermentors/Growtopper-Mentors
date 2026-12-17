@@ -1,5 +1,6 @@
 import {
   SESSION_COOKIE_NAME,
+  isAllowedOrigin,
   parseCookies,
   readJsonBody,
   signCertificatePayload,
@@ -21,6 +22,9 @@ export default async function handler(req, res) {
   const method = (req.method || 'GET').toUpperCase();
 
   if (method === 'POST') {
+    if (!isAllowedOrigin(req)) {
+      return res.status(403).json({ error: 'Cross-site request blocked.' });
+    }
     const cookies = parseCookies(req.headers?.cookie || '');
     const session = verifySessionToken(cookies[SESSION_COOKIE_NAME], req);
     if (!session) {

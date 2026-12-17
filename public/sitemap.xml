@@ -76,16 +76,22 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- Legal Pages -->
+  <!-- Legal & DPDP Compliance -->
+  <url>
+    <loc>https://www.growtopper.app/privacy-rights</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
   <url>
     <loc>https://www.growtopper.app/terms-of-service</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.growtopper.app/privacy-policy</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

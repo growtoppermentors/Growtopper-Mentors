@@ -227,7 +227,7 @@ export default function DpdpRightsPage({ onRequestInvite }) {
                   <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
                 </svg>
               </div>
-              growtopper
+              Growtopper
             </Link>
             <div className="flex items-center gap-4 text-[13px] font-bold">
               <Link to="/privacy-policy" className="hidden sm:inline text-[#4B504C] hover:text-[#138F36]">

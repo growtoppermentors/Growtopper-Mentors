@@ -65,7 +65,7 @@ export default function VerifyCertificate() {
                 <path d="M13 2L4.5 13.5H11.5L10 22L19.5 10.5H12.5L13 2Z" />
               </svg>
             </div>
-            <span className="font-extrabold text-lg tracking-tight">growtopper</span>
+            <span className="font-extrabold text-lg tracking-tight">Growtopper</span>
           </div>
           <Link
             to="/"

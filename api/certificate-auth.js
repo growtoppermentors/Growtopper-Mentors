@@ -8,6 +8,7 @@ import {
   createRateLimitToken,
   createSessionToken,
   getClientIp,
+  isAllowedOrigin,
   isHttpsRequest,
   parseCookies,
   parseRateLimitToken,
@@ -43,6 +44,9 @@ export default async function handler(req, res) {
   }
 
   if (method === 'POST') {
+    if (!isAllowedOrigin(req)) {
+      return res.status(403).json({ authenticated: false, error: 'Cross-site request blocked.' });
+    }
     const nowSec = Math.floor(Date.now() / 1000);
     const clientIp = getClientIp(req);
 
@@ -111,6 +115,9 @@ export default async function handler(req, res) {
   }
 
   if (method === 'DELETE') {
+    if (!isAllowedOrigin(req)) {
+      return res.status(403).json({ authenticated: false, error: 'Cross-site request blocked.' });
+    }
     res.setHeader('Set-Cookie', buildCookieHeader(SESSION_COOKIE_NAME, '', secure, 0));
     return res.status(200).json({ authenticated: false });
   }

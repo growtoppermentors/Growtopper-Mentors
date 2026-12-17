@@ -166,6 +166,37 @@ export function buildCookieHeader(name, value, secure, maxAge) {
   return attrs.join('; ');
 }
 
+const ALLOWED_WEB_HOSTS = new Set([
+  'www.growtopper.app',
+  'growtopper.app',
+  'ai.growtopper.app',
+  'localhost',
+  '127.0.0.1'
+]);
+
+function isTrustedOriginUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') return false;
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+    const host = parsed.hostname.toLowerCase();
+    return ALLOWED_WEB_HOSTS.has(host) || host.endsWith('.vercel.app');
+  } catch {
+    return false;
+  }
+}
+
+export function isAllowedOrigin(req) {
+  const origin = req.headers?.origin;
+  const referer = req.headers?.referer;
+  const fetchSite = String(req.headers?.['sec-fetch-site'] || '').toLowerCase();
+
+  if (origin && !isTrustedOriginUrl(origin)) return false;
+  if (!origin && referer && !isTrustedOriginUrl(referer)) return false;
+  if (fetchSite === 'cross-site' && !isTrustedOriginUrl(origin || referer)) return false;
+  return true;
+}
+
 export async function readJsonBody(req) {
   if (req.body && typeof req.body === 'object') return req.body;
   if (typeof req.body === 'string') {

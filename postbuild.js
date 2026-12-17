@@ -25,6 +25,94 @@ const baseHtml = fs.readFileSync(indexPath, 'utf-8');
 
 const SITE_ORIGIN = 'https://www.growtopper.app';
 
+const escapeHtml = (str = '') =>
+  String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+const safeJsonLd = (obj) => JSON.stringify(obj).replace(/<\//g, '<\\/');
+
+const buildRouteJsonLd = (meta, absoluteImage) => {
+  const pageUrl = `${SITE_ORIGIN}${meta.urlPath}`;
+  const cleanTitle = (meta.title || '').replace(/\s*\|\s*Growtopper(\s*Mentors)?$/i, '').trim() || meta.title;
+  const breadcrumbItems = [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` }
+  ];
+
+  if (meta.urlPath.startsWith('/blog/') && meta.urlPath !== '/blog') {
+    breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_ORIGIN}/blog` });
+    breadcrumbItems.push({ '@type': 'ListItem', position: 3, name: cleanTitle, item: pageUrl });
+  } else if (meta.urlPath.startsWith('/exams-scholarships/guide/')) {
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Exams & Scholarships',
+      item: `${SITE_ORIGIN}/exams-scholarships`
+    });
+    breadcrumbItems.push({ '@type': 'ListItem', position: 3, name: cleanTitle, item: pageUrl });
+  } else if (meta.urlPath !== '/') {
+    breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: cleanTitle, item: pageUrl });
+  }
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbItems
+  };
+
+  let primarySchema;
+  if (meta.type === 'article') {
+    primarySchema = {
+      '@context': 'https://schema.org',
+      '@type': meta.urlPath.startsWith('/blog/') ? 'BlogPosting' : 'Article',
+      headline: cleanTitle,
+      description: meta.description,
+      image: absoluteImage ? [absoluteImage] : [`${SITE_ORIGIN}/og-home.png`],
+      mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+      ...(meta.datePublished ? { datePublished: meta.datePublished, dateModified: meta.datePublished } : {}),
+      author: {
+        '@type': meta.author ? 'Person' : 'Organization',
+        name: meta.author || 'Growtopper Academic Research'
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Growtopper Mentors',
+        logo: { '@type': 'ImageObject', url: `${SITE_ORIGIN}/logo.png` }
+      }
+    };
+  } else if (meta.urlPath === '/aimentor') {
+    primarySchema = {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'Growtopper 1-1 AI Mentor',
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Web',
+      url: pageUrl,
+      description: meta.description,
+      audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'INR',
+        description: '3-Day Free Trial for Grades 6-12'
+      }
+    };
+  } else {
+    primarySchema = {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: meta.title,
+      description: meta.description,
+      url: pageUrl,
+      isPartOf: { '@type': 'WebSite', name: 'Growtopper', url: `${SITE_ORIGIN}/` }
+    };
+  }
+
+  return `<script type="application/ld+json">${safeJsonLd(primarySchema)}</script>\n    <script type="application/ld+json">${safeJsonLd(breadcrumbSchema)}</script>`;
+};
+
 const generateHtml = (meta) => {
   let html = baseHtml;
   
@@ -67,6 +155,20 @@ const generateHtml = (meta) => {
 
   // Replace Canonical
   html = html.replace(/<link\s+rel="canonical"\s+href=".*?"\s*\/?>/gi, `<link rel="canonical" href="${SITE_ORIGIN}${meta.urlPath}" />`);
+
+  // Replace Home Course/FAQ/Breadcrumb schema on subpages with route-specific Schema.org JSON-LD
+  if (meta.urlPath !== '/') {
+    const schemaBlockRegex = /<!-- ===== STRUCTURED DATA: Course \/ EducationalOccupationalProgram ===== -->[\s\S]*?<!-- ===== STRUCTURED DATA: BreadcrumbList ===== -->[\s\S]*?<\/script>/i;
+    html = html.replace(schemaBlockRegex, buildRouteJsonLd(meta, absoluteImage));
+  }
+
+  // Provide clean semantic <noscript> fallback inside #root for non-JS crawlers (zero visual flash)
+  const heading = escapeHtml((meta.title || '').replace(/\s*\|\s*Growtopper(\s*Mentors)?$/i, '').trim() || meta.title);
+  const summary = escapeHtml(meta.description || '');
+  html = html.replace(
+    '<div id="root"></div>',
+    `<div id="root"><noscript><main style="max-width:720px;margin:48px auto;padding:0 20px;font-family:system-ui,sans-serif"><h1>${heading}</h1><p>${summary}</p><nav><a href="https://www.growtopper.app/">Home</a> · <a href="https://www.growtopper.app/aimentor">1-1 AI Mentor</a> · <a href="https://www.growtopper.app/30-days-growth-challenge">30 Days Growth Challenge</a> · <a href="https://www.growtopper.app/pricing">Pricing</a> · <a href="https://www.growtopper.app/exams-scholarships">Exams &amp; Scholarships</a> · <a href="https://www.growtopper.app/blog">Blog</a> · <a href="https://www.growtopper.app/privacy-rights">DPDP Parent Rights</a></nav></main></noscript></div>`
+  );
 
   return html;
 };
@@ -200,6 +302,8 @@ blogs.forEach(blog => {
     title: `${blog.title} | Growtopper Mentors`,
     description: blog.excerpt,
     image: blog.image,
+    author: blog.author,
+    datePublished: blog.date ? new Date(blog.date).toISOString().split('T')[0] : undefined,
     urlPath: `/blog/${blog.slug}`
   };
 
@@ -219,6 +323,7 @@ dynamicGuides.forEach(guide => {
     fs.mkdirSync(specificDir, { recursive: true });
   }
   const meta = {
+    type: 'article',
     title: `${guide.title} 2027 Guide | Growtopper`,
     description: guide.tagline || `${guide.title} eligibility, 2026-2027 dates, syllabus/benefits, and step-by-step application guide.`,
     image: 'https://www.growtopper.app/images/exams-preview.jpg',
@@ -291,6 +396,13 @@ try {
       };
       
       // Inline in main index.html
+      if (fs.existsSync(indexPath)) {
+        const homeHtml = fs.readFileSync(indexPath, 'utf8').replace(
+          '<div id="root"></div>',
+          '<div id="root"><noscript><main style="max-width:720px;margin:48px auto;padding:0 20px;font-family:system-ui,sans-serif"><h1>Growtopper Mentors — Mentor for Everything (Grades 6–12)</h1><p>India\'s first mentor-led student growth and 1-on-1 AI tutoring platform for Grades 6–12 across CBSE, ICSE, and NCERT.</p><nav><a href="https://www.growtopper.app/aimentor">1-1 AI Mentor</a> · <a href="https://www.growtopper.app/30-days-growth-challenge">30 Days Growth Challenge</a> · <a href="https://www.growtopper.app/1-1-clarity-session-call">1-1 Clarity Session</a> · <a href="https://www.growtopper.app/pricing">Pricing</a> · <a href="https://www.growtopper.app/exams-scholarships">Exams &amp; Scholarships</a> · <a href="https://www.growtopper.app/blog">Blog</a> · <a href="https://www.growtopper.app/privacy-rights">DPDP Parent Rights</a></nav></main></noscript></div>'
+        );
+        fs.writeFileSync(indexPath, homeHtml);
+      }
       inlineCssInFile(indexPath);
       
       // Inline in generated main routes

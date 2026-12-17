@@ -5,6 +5,15 @@ import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import { blogs } from '../data/blogs';
 
+function sanitizeArticleHtml(rawHtml) {
+  if (!rawHtml || typeof rawHtml !== 'string') return '';
+  return rawHtml
+    .replace(/<\s*(script|iframe|object|embed|form|meta|link)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, '')
+    .replace(/<\s*(script|iframe|object|embed|form|meta|link)\b[^>]*\/?>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/\b(href|src)\s*=\s*(?:"\s*javascript:[^"]*"|'\s*javascript:[^']*')/gi, '$1="#"');
+}
+
 export default function BlogPost({ onRequestInvite }) {
   const { slug } = useParams();
   const navigate = useNavigate();
@@ -127,7 +136,7 @@ export default function BlogPost({ onRequestInvite }) {
           <div className="bg-white/95 rounded-[32px] border border-[#1D1E1C]/10 shadow-sm p-6 sm:p-10 md:p-12">
             <article 
               className="prose-custom text-[17px] md:text-[18.5px] leading-[1.8] text-[#1D1E1C]"
-              dangerouslySetInnerHTML={{ __html: blog.content }}
+              dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(blog.content) }}
             />
           </div>
 

@@ -100,7 +100,7 @@ We may update these Terms periodically to reflect new platform services or statu
                   <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
                 </svg>
               </div>
-              growtopper
+              Growtopper
             </Link>
             <Link
               to="/"

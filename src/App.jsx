@@ -106,20 +106,14 @@ function AppRoutes() {
     schedulePopup();
 
     const prefetchRoutes = () => {
-      import('./components/ui/ApplicationModal');
-      import('./pages/OldHomePage');
-      import('./pages/PricingPage');
-      import('./pages/ClaritySession');
-      import('./pages/ExamsScholarshipsPage');
-      import('./pages/BlogList');
       import('./components/layout/Footer');
     };
 
     if (typeof window !== 'undefined') {
       if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(prefetchRoutes);
+        window.requestIdleCallback(prefetchRoutes, { timeout: 2500 });
       } else {
-        setTimeout(prefetchRoutes, 500);
+        setTimeout(prefetchRoutes, 1500);
       }
     }
 

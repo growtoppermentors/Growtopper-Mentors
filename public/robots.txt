@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /logo-export.html
 
 Sitemap: https://www.growtopper.app/sitemap.xml
